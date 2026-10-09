@@ -1,0 +1,95 @@
+Mình thanh toán không được
+! Tài khoản bị trừ tiền mà đơn báo chưa thanh toán
+Shop có những hình thức thanh toán nào
+Thanh toán bằng thẻ bị lỗi hoài
+! Mình bị trừ tiền 2 lần cho một đơn hàng
+Có trả góp không shop
+Shop có nhận thanh toán khi nhận hàng không
+Mình chuyển khoản rồi, shop kiểm tra giúp
+Cho mình xin số tài khoản để chuyển khoản
+Thanh toán qua ví điện tử được không
+Em muốn xuất hóa đơn VAT cho đơn {DH}
+Xuất hóa đơn đỏ cho công ty thì cần thông tin gì
+Quét mã QR thanh toán báo lỗi
+! Đã chuyển khoản đơn {DH} mà shop vẫn nhắc thanh toán
+Trả góp qua thẻ tín dụng lãi suất bao nhiêu
+Thẻ của mình bị từ chối khi thanh toán
+Mình chuyển khoản thiếu tiền thì làm sao
+Thanh toán xong nhưng không thấy đơn hàng đâu
+Mua {SP} trả góp 0% được không shop
+Em chuyển nhầm số tiền, chuyển dư 100 nghìn
+Cho hỏi nội dung chuyển khoản ghi thế nào
+Shop có nhận thẻ quốc tế không
+Mình muốn đổi từ COD sang chuyển khoản trước
+! Trang thanh toán treo, tiền thì đã bị trừ
+Hóa đơn điện tử gửi về email nào vậy shop
+Mình chưa nhận được hóa đơn của đơn {DH}
+Trả góp cần giấy tờ gì
+Thanh toán bằng thẻ có mất phí không
+Có được thanh toán một nửa trước, một nửa khi nhận không
+! Bị trừ tiền trong tài khoản nhưng giao dịch báo thất bại
+Mình nhập mã OTP ngân hàng xong thì báo lỗi giao dịch
+Cổng thanh toán báo hết thời gian chờ
+Shop hỗ trợ trả góp qua công ty tài chính không
+Em cần hóa đơn ghi tên công ty, gửi về {EMAIL}
+Đơn {DH} mình thanh toán rồi sao vẫn ghi chờ thanh toán
+Sửa thông tin trên hóa đơn VAT được không shop
+Thanh toán bằng điểm thưởng kết hợp tiền mặt được không
+Mình muốn thanh toán nốt phần còn lại của đơn {DH}
+Chuyển khoản xong thì gửi ảnh cho ai xác nhận
+Có giới hạn số tiền thanh toán khi nhận hàng không
+! Thanh toán online mấy lần đều lỗi, bực quá
+Shop cho mình hỏi phí chuyển đổi trả góp
+Mình thanh toán nhầm sang đơn khác rồi
+Thẻ ATM nội địa có thanh toán trên web được không
+Hóa đơn của mình ghi sai mã số thuế
+Em thanh toán lúc 9 giờ tối qua, shop nhận được tiền chưa
+Kỳ hạn trả góp tối đa bao nhiêu tháng
+Thanh toán bị lỗi ở bước xác thực 3D Secure
+Shop có xuất hóa đơn cho cá nhân không
+! Tiền đã rời tài khoản mà shop nói chưa nhận, vậy tiền đi đâu
+Mình muốn đổi thẻ thanh toán cho đơn trả góp
+Số tiền thanh toán hiển thị cao hơn giá sản phẩm, vì sao vậy
+Nhận hàng rồi mới trả tiền được không shop
+Thanh toán lỗi
+Thanh toán bị lỗi shop ơi
+Không thanh toán được
+Trả tiền không được
+Mình trả tiền kiểu gì
+Thanh toán thế nào shop
+Trả tiền bằng cách nào
+Có COD không
+Shop có ship COD không
+Có cho trả tiền khi nhận không
+Chuyển khoản được không
+Mình chuyển khoản nha
+Số tài khoản shop là gì
+Mình ck rồi nha shop
+Em chuyển khoản rồi, shop check giúp
+Đã chuyển tiền đơn {DH}
+Mình vừa chuyển khoản cho đơn {DH}, shop xác nhận giúp
+Chuyển khoản rồi mà chưa thấy xác nhận
+Quẹt thẻ được không
+Thanh toán bằng thẻ tín dụng được không
+Dùng thẻ visa được không shop
+Thẻ bị lỗi khi thanh toán
+Giao dịch thất bại
+Giao dịch bị từ chối
+! Bị trừ tiền rồi mà không có đơn
+! Trừ tiền 2 lần
+! Thanh toán 1 lần mà trừ 2 lần tiền
+Tài khoản bị trừ tiền nhưng web báo lỗi
+Tiền bị trừ mà đơn không thành công
+Trả góp được không
+Mua trả góp thế nào
+Có trả góp 0% không
+Trả góp cần điều kiện gì
+Mình muốn mua trả góp bằng thẻ
+Xuất hóa đơn giúp mình
+Cho mình xin hóa đơn
+Mình cần hóa đơn VAT
+Hóa đơn đỏ có không shop
+Hóa đơn đơn {DH} chưa có
+Gửi hóa đơn đơn {DH} qua email giúp mình
+Mã QR không quét được
+Thanh toán qua ví bị lỗi

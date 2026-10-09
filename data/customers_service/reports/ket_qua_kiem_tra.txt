@@ -1,0 +1,115 @@
+
+======================================================================
+1. Số lượng
+======================================================================
+split                  test  train  cau_goc  buc_xuc_%
+intent                                                
+bao_hanh                 56    222       94          4
+cam_on_tam_biet          45    167       80          0
+chao_hoi                 38    159       74          0
+doi_tra_hang             55    218       95          0
+gap_nhan_vien            50    200       88          1
+giao_hang_cham           55    227       98         37
+hang_loi_sai_thieu       56    212      104         27
+hoan_tien                55    213       95         17
+huy_don_hang             52    212       94          3
+khieu_nai                54    219       98        100
+khuyen_mai               52    204       94          2
+ngoai_pham_vi            53    222      103          0
+phi_va_thoi_gian_giao    52    202       94          0
+tai_khoan                55    216       94          9
+thanh_toan               53    223       95         11
+thay_doi_don_hang        55    216       94          0
+thong_tin_cua_hang       52    199       88          0
+thong_tin_san_pham       50    214      100          0
+tra_cuu_don_hang         57    225       98          0
+
+Tổng: 4965 dòng, 1780 câu gốc, 19 nhóm
+Biến thể: {'goc': np.int64(1780), 'khong_dau': np.int64(1382), 'viet_tat': np.int64(858), 'khong_dau_viet_tat': np.int64(806), 'chu_thuong': np.int64(139)}
+
+======================================================================
+2. Trùng lặp và rò rỉ train/test
+======================================================================
+Câu gốc nằm ở cả train và test: 0
+Câu trùng nhau mang 2 nhãn khác nhau: 0
+Câu trùng nhau nằm ở cả train và test: 0
+
+======================================================================
+3. Trích xuất thông tin (slot) bằng regex và từ điển
+======================================================================
+ma_don_hang     bắt đúng 514/514   bắt nhầm ở 0 câu
+so_dien_thoai   bắt đúng 81/81   bắt nhầm ở 0 câu
+email           bắt đúng 18/18   bắt nhầm ở 0 câu
+ma_giam_gia     bắt đúng 37/37   bắt nhầm ở 0 câu
+ten_san_pham    bắt đúng 282/282
+khu_vuc         bắt đúng 77/77
+
+======================================================================
+4. Mô hình cơ sở: TF-IDF + Logistic Regression (chưa tách từ, chưa chuẩn hóa viết tắt)
+======================================================================
+                       precision    recall  f1-score   support
+
+             bao_hanh      0.949     1.000     0.974        56
+      cam_on_tam_biet      0.975     0.867     0.918        45
+             chao_hoi      0.917     0.868     0.892        38
+         doi_tra_hang      0.652     0.782     0.711        55
+        gap_nhan_vien      0.820     1.000     0.901        50
+       giao_hang_cham      0.895     0.927     0.911        55
+   hang_loi_sai_thieu      0.846     0.786     0.815        56
+            hoan_tien      0.836     0.927     0.879        55
+         huy_don_hang      1.000     0.923     0.960        52
+            khieu_nai      0.880     0.815     0.846        54
+           khuyen_mai      0.843     0.827     0.835        52
+        ngoai_pham_vi      0.857     0.792     0.824        53
+phi_va_thoi_gian_giao      0.860     0.712     0.779        52
+            tai_khoan      0.918     0.818     0.865        55
+           thanh_toan      0.719     0.868     0.786        53
+    thay_doi_don_hang      0.759     0.745     0.752        55
+   thong_tin_cua_hang      0.915     0.827     0.869        52
+   thong_tin_san_pham      0.740     0.740     0.740        50
+     tra_cuu_don_hang      0.897     0.912     0.904        57
+
+             accuracy                          0.849       995
+            macro avg      0.857     0.849     0.851       995
+         weighted avg      0.855     0.849     0.850       995
+
+F1 macro theo kiểu biến thể:
+   chu_thuong           0.849  (30 câu)
+   goc                  0.858  (360 câu)
+   khong_dau            0.864  (281 câu)
+   khong_dau_viet_tat   0.821  (160 câu)
+   viet_tat             0.811  (164 câu)
+
+Các cặp hay nhầm nhất (đúng -> đoán):
+     9  doi_tra_hang -> thay_doi_don_hang
+     6  thay_doi_don_hang -> thanh_toan
+     6  khuyen_mai -> thanh_toan
+     6  phi_va_thoi_gian_giao -> thong_tin_san_pham
+     5  thanh_toan -> hoan_tien
+     5  ngoai_pham_vi -> thong_tin_san_pham
+     4  tai_khoan -> thay_doi_don_hang
+     3  chao_hoi -> gap_nhan_vien
+
+Ngưỡng tin cậy -> tỉ lệ câu bot dám trả lời / độ chính xác trên các câu đó:
+   0.3: trả lời  95.3%   đúng  87.3%
+   0.4: trả lời  89.7%   đúng  89.5%
+   0.5: trả lời  81.1%   đúng  92.3%
+   0.6: trả lời  71.8%   đúng  94.8%
+   0.7: trả lời  64.0%   đúng  96.7%
+
+Phát hiện khách bực (buc_xuc): F1 = 0.638
+
+======================================================================
+5. Kho câu hỏi thường gặp: tìm câu trả lời bằng TF-IDF + cosine
+======================================================================
+49 mục, 294 câu hỏi lập chỉ mục, 98 câu kiểm tra
+   Tìm trên toàn kho                             đúng vị trí 1: 89/98   trong 3 vị trí đầu: 94/98
+   Lọc theo nhóm do mô hình đoán, rồi mới tìm    đúng vị trí 1: 88/98   trong 3 vị trí đầu: 89/98
+   Lọc theo nhóm đúng (mức trần)                 đúng vị trí 1: 95/98   trong 3 vị trí đầu: 97/98
+   Mô hình đoán đúng nhóm của 90/98 câu kiểm tra
+Nhóm chưa có mục FAQ: []
+
+======================================================================
+KẾT LUẬN
+======================================================================
+Không có lỗi.

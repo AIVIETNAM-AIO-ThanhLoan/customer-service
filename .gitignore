@@ -1,0 +1,8 @@
+.env
+.venv/
+__pycache__/
+# OS / runtime artifacts
+.DS_Store
+logs/
+frontend/node_modules/
+frontend/dist/

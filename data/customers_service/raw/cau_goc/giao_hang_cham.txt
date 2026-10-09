@@ -1,0 +1,98 @@
+! Sao đơn hàng của mình lâu thế vẫn chưa giao
+! Đặt cả tuần rồi mà chưa nhận được hàng
+Đơn {DH} quá ngày dự kiến rồi mà vẫn chưa tới
+! Shop giao hàng chậm quá, mình chờ 5 ngày rồi
+Hệ thống báo đã giao thành công nhưng mình chưa nhận được gì
+! Đơn {DH} báo giao rồi mà tôi có nhận được đâu
+Hàng hẹn giao hôm qua mà nay chưa thấy đâu shop
+Đơn của em đứng im ở kho 3 ngày rồi không nhúc nhích
+! Chờ mãi không thấy shipper gọi
+Đơn {DH} trễ 2 ngày rồi shop ơi
+! Mình cần hàng gấp mà đơn giao trễ thế này thì sao dùng
+Sao đơn hàng cứ nằm ở bưu cục hoài không phát vậy
+! Đã quá hạn giao mà chưa ai liên hệ mình
+Shop hứa giao trong 2 ngày mà giờ 6 ngày rồi
+Đơn {DH} trạng thái không cập nhật mấy hôm nay
+! Shipper báo giao không thành công trong khi mình ở nhà cả ngày
+Chưa nhận được hàng dù app ghi đã giao
+! Giao hàng gì mà lâu kinh khủng vậy
+Mình đợi đơn {DH} từ tuần trước tới giờ
+Hàng mình bị kẹt ở đâu mà mãi không tới vậy shop
+! Đơn đặt {SP} hơn 10 ngày chưa thấy đâu
+Đơn hàng bị trễ, shop xử lý giúp mình
+! Ship kiểu gì mà một tuần chưa tới {TINH}
+Shipper hẹn giao lại mà 2 hôm rồi không thấy
+Đơn {DH} bị giao nhầm cho người khác rồi hay sao mà báo đã nhận
+! Mình chưa hề nhận hàng mà trạng thái lại là giao thành công
+Tại sao đơn của tôi bị hoãn giao nhiều lần vậy
+! Quá lâu rồi shop ơi, bao giờ mới giao đơn {DH}
+Đơn hàng trễ hẹn, mình cần cho sinh nhật ngày mai
+Hàng chưa về tới mà đã quá thời gian cam kết
+! Em đợi mỏi cổ luôn rồi mà đơn vẫn chưa tới
+Đơn {DH} cứ báo đang vận chuyển suốt 4 ngày
+! Shop làm ăn kiểu gì mà giao trễ cả tuần
+Không ai giao hàng cho mình dù đã quá ngày hẹn
+Mình bị trễ đơn, shop hối bên vận chuyển giúp
+! Đơn của số {SDT} đặt từ đầu tháng giờ chưa nhận
+Shipper không gọi mà tự báo khách không nghe máy
+! Hàng báo đã phát nhưng nhà mình không ai ký nhận cả
+Đơn {DH} lẽ ra phải tới hôm thứ ba rồi
+Sao lâu giao thế shop, đơn {DH} ấy
+! Chưa nhận được hàng, đã trễ 3 ngày so với dự kiến
+Đơn bị hoàn về kho trong khi mình chưa nhận cuộc gọi nào
+! Đợi {SP} gần hai tuần rồi vẫn bặt vô âm tín
+Giao chậm quá, shop thúc bên ship giúp em đơn {DH}
+Hàng của tôi thất lạc rồi hay sao mà không thấy cập nhật
+! Trễ hẹn giao hàng lần thứ hai rồi đó shop
+Mình vẫn chưa nhận được đơn dù shop nói hôm nay giao
+Đơn {DH} giao thất bại 2 lần mà mình có thấy ai tới đâu
+! Giao hàng trễ mà không một lời thông báo
+Đã 1 tuần kể từ khi đặt, đơn vẫn chưa được giao
+Bên vận chuyển giữ đơn {DH} của mình lâu quá
+! Mình ở {TINH}, đơn đi 8 ngày chưa tới là sao
+Đơn hàng chậm trễ, mong shop kiểm tra gấp
+Báo giao thành công lúc 9 giờ sáng nhưng mình không nhận được kiện nào
+Sao chưa giao hàng cho mình
+Sao đơn {DH} chưa tới
+! Lâu quá shop ơi
+! Đơn mình lâu quá rồi
+Hàng chưa tới shop ơi
+Mình chưa nhận được hàng
+! Chưa nhận được hàng, đặt 9 ngày rồi
+Đơn {DH} trễ rồi
+Đơn bị trễ
+Giao trễ quá
+! Trễ hẹn rồi shop
+Quá hạn giao rồi mà chưa có hàng
+Đơn {DH} quá hạn 3 ngày
+! Hàng đâu rồi, sao mãi không tới
+Đơn hàng của em bị chậm
+Shop giao chậm hơn dự kiến rồi
+! Shop bảo 3 ngày có mà giờ cả tuần
+Dự kiến hôm kia tới mà tới giờ chưa thấy
+! Chờ hoài chờ mãi chưa thấy hàng đâu
+Đơn {DH} mấy ngày rồi không thấy động tĩnh gì
+Đơn không cập nhật trạng thái 5 ngày nay
+Sao đơn em cứ đứng yên một chỗ vậy
+Đơn kẹt ở kho trung chuyển lâu quá
+! Hàng nằm ở bưu cục cả tuần không ai phát
+Shipper chưa giao cho mình dù hẹn hôm qua
+Shipper hẹn rồi không tới
+! Shipper không tới mà báo giao thất bại
+Trạng thái ghi giao thành công nhưng mình không nhận được
+! Ghi đã giao mà có ai giao đâu
+App báo đã nhận hàng trong khi mình chưa cầm được gì
+Đơn {DH} báo đã giao nhưng mình đi làm cả ngày, không ai nhận
+Mình không nhận được kiện hàng nào dù hệ thống báo hoàn tất
+! Đơn {DH} giao kiểu gì mà chậm thế
+Giao hàng chậm, mình cần gấp
+! Mình cần hàng trước thứ bảy mà giờ chưa thấy
+Đơn trễ thế này có kịp trước tết không
+Shop kiểm tra giúp vì sao đơn {DH} giao chậm
+Nhờ shop giục bên vận chuyển, đơn trễ 4 ngày rồi
+! Đặt từ tuần trước nữa mà giờ chưa nhận
+Đơn của mình bị delay à shop
+Hàng đi {TINH} gì mà lâu vậy
+! Đơn về {TINH} hơn 10 ngày chưa tới
+Bị trễ đơn {DH}, shop xem giúp
+Chưa thấy giao, đơn {DH}

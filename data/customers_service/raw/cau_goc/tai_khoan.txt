@@ -1,0 +1,94 @@
+Mình quên mật khẩu rồi
+Không đăng nhập được vào tài khoản
+Làm sao để đổi mật khẩu
+Mình không nhận được mã OTP
+! Tài khoản của mình bị khóa
+Em muốn đổi số điện thoại đăng ký thành {SDT}
+Đăng ký tài khoản mà không được
+Mình muốn đổi email tài khoản sang {EMAIL}
+Tài khoản báo sai mật khẩu dù mình nhập đúng
+Lấy lại mật khẩu bằng cách nào vậy shop
+! Có người lạ đăng nhập tài khoản của tôi
+Mình muốn xóa tài khoản
+Mã xác nhận gửi về điện thoại không tới
+Đăng nhập bằng Google bị lỗi
+Em quên luôn email đã đăng ký
+Số điện thoại {SDT} báo đã tồn tại khi đăng ký
+Mình muốn đổi tên hiển thị trên tài khoản
+Làm sao cập nhật địa chỉ mặc định trong tài khoản
+! Tài khoản bị khóa vô cớ, shop mở lại giúp
+Link đặt lại mật khẩu không hoạt động
+Mình không nhận được email xác minh
+Đăng nhập xong bị thoát ra liên tục
+Tài khoản của mình bị mất lịch sử đơn hàng
+Mình có 2 tài khoản, gộp lại được không
+Đổi mật khẩu xong không đăng nhập lại được
+OTP nhập đúng mà hệ thống báo sai
+Mình đổi số điện thoại mới, số cũ không dùng nữa, làm sao đăng nhập
+Tài khoản đăng ký bằng {EMAIL} không vào được
+! Nghi ngờ tài khoản bị hack, có đơn lạ mình không đặt
+Cách bật xác thực hai lớp cho tài khoản
+Em muốn hủy liên kết tài khoản Facebook
+Reset mật khẩu giúp mình với
+App báo tài khoản không tồn tại
+Mình muốn thay ảnh đại diện mà không lưu được
+Không sửa được ngày sinh trong hồ sơ
+Tại sao tài khoản của tôi bị tạm ngưng
+Mình bị khóa tài khoản do nhập sai mật khẩu nhiều lần
+Đăng nhập trên máy tính được mà điện thoại thì không
+Làm thế nào để đăng xuất khỏi tất cả thiết bị
+Mình không nhớ đã đăng ký bằng số nào
+Tạo tài khoản mới có cần email không shop
+! Tài khoản của tôi tự nhiên đổi mật khẩu, tôi không làm
+Mã OTP gửi chậm quá, hết hạn mới tới
+Shop xóa giúp mình thông tin thẻ đã lưu trong tài khoản
+Mình muốn ngừng nhận email quảng cáo
+Sao mình không thấy mục quản lý tài khoản
+Đổi tên đăng nhập được không shop
+Tài khoản khách hàng thân thiết của mình bị mất hạng
+Em nhập số {SDT} để đăng nhập mà không nhận được tin nhắn
+Mình cần khôi phục tài khoản đã xóa
+Xác minh email mãi không xong
+Tài khoản mình hiện sai tên, sửa ở đâu vậy
+Quên mật khẩu
+Quên pass
+Mình quên pass rồi
+Lấy lại mật khẩu
+Đổi mật khẩu
+Đặt lại mật khẩu giúp mình
+Không đăng nhập được
+Đăng nhập không được
+Không vào được tài khoản
+Mình không login được
+Đăng nhập bị lỗi
+Tài khoản bị khóa
+! Sao khóa tài khoản của mình
+Mở khóa tài khoản giúp mình
+Mở lại tài khoản cho em với
+Không nhận được OTP
+OTP không về
+Không có mã xác nhận
+Mã OTP sai
+Mã xác thực không gửi về số {SDT}
+Đăng ký không được
+Không tạo được tài khoản
+Lỗi khi đăng ký tài khoản
+Đăng ký tài khoản thế nào
+Đổi số điện thoại tài khoản
+Đổi email tài khoản
+Cập nhật thông tin cá nhân ở đâu
+Sửa thông tin tài khoản
+Xóa tài khoản giúp mình
+Mình muốn khóa tài khoản
+! Tài khoản bị hack
+! Ai đó vào tài khoản của mình
+Tài khoản có đăng nhập lạ
+Tài khoản {EMAIL} bị khóa
+Mình dùng email {EMAIL} mà không đăng nhập được
+Tài khoản số {SDT} không vào được
+App cứ bắt đăng nhập lại hoài
+Quên tên đăng nhập
+Mật khẩu đúng mà báo sai
+Đổi pass không được
+Không nhận được email đặt lại mật khẩu
+Tài khoản mình bị lỗi

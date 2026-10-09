@@ -1,0 +1,838 @@
+{
+  "_ghi_chu": "Kho câu hỏi thường gặp của một shop điện tử - phụ kiện GIẢ ĐỊNH. Mọi con số (phí ship, số ngày, hotline, giờ làm việc) là ví dụ tự soạn để chạy thử, không phải chính sách của shop thật nào; hãy thay bằng chính sách thật khi triển khai. 'cau_hoi' và 'cau_hoi_tuong_tu' dùng để lập chỉ mục tìm kiếm; 'cau_hoi_kiem_tra' để riêng ra, chỉ dùng đánh giá độ chính xác tìm kiếm: mỗi mục có một câu diễn đạt tự do và một câu không dấu.",
+  "faq": [
+    {
+      "id": "faq_001",
+      "intent": "phi_va_thoi_gian_giao",
+      "cau_hoi": "Phí vận chuyển được tính như thế nào?",
+      "cau_hoi_tuong_tu": [
+        "Phí ship bao nhiêu tiền?",
+        "Cước giao hàng của shop là bao nhiêu?",
+        "Tiền ship là bao nhiêu",
+        "Shop tính phí giao hàng ra sao",
+        "Ship hết bao nhiêu tiền"
+      ],
+      "cau_hoi_kiem_tra": [
+        "ship tính tiền sao shop",
+        "gửi hàng về nhà mình tốn bao nhiêu phí"
+      ],
+      "tra_loi": "Phí giao hàng tiêu chuẩn là 20.000đ cho nội thành Hà Nội và TP.HCM, 30.000đ cho các tỉnh thành khác. Đơn từ 300.000đ được miễn phí giao hàng tiêu chuẩn."
+    },
+    {
+      "id": "faq_002",
+      "intent": "phi_va_thoi_gian_giao",
+      "cau_hoi": "Đơn hàng bao nhiêu thì được miễn phí vận chuyển?",
+      "cau_hoi_tuong_tu": [
+        "Shop có freeship không?",
+        "Điều kiện để được miễn phí ship là gì?",
+        "Mua bao nhiêu thì được freeship",
+        "Đơn tối thiểu để miễn phí giao hàng",
+        "Có miễn phí vận chuyển không"
+      ],
+      "cau_hoi_kiem_tra": [
+        "đơn mấy trăm thì khỏi tốn tiền ship",
+        "shop co free ship cho don lon ko"
+      ],
+      "tra_loi": "Đơn hàng từ 300.000đ được miễn phí giao hàng tiêu chuẩn trên toàn quốc. Giao hỏa tốc không nằm trong chương trình miễn phí."
+    },
+    {
+      "id": "faq_003",
+      "intent": "phi_va_thoi_gian_giao",
+      "cau_hoi": "Thời gian giao hàng mất bao lâu?",
+      "cau_hoi_tuong_tu": [
+        "Đặt hàng bao lâu thì nhận được?",
+        "Giao hàng về tỉnh mất mấy ngày?",
+        "Mấy ngày thì nhận được hàng",
+        "Giao nội thành mất bao lâu",
+        "Bao lâu thì hàng tới"
+      ],
+      "cau_hoi_kiem_tra": [
+        "đặt xong mấy bữa có hàng",
+        "hang ve tinh thi doi bao lau"
+      ],
+      "tra_loi": "Nội thành Hà Nội và TP.HCM: 1-2 ngày. Các tỉnh thành khác: 3-5 ngày. Huyện đảo, vùng sâu vùng xa có thể thêm 2-3 ngày. Thời gian tính từ lúc shop xác nhận đơn, không kể chủ nhật và ngày lễ."
+    },
+    {
+      "id": "faq_004",
+      "intent": "phi_va_thoi_gian_giao",
+      "cau_hoi": "Shop có giao hỏa tốc trong ngày không?",
+      "cau_hoi_tuong_tu": [
+        "Có giao nhanh trong 2 giờ không?",
+        "Phí giao hỏa tốc là bao nhiêu?",
+        "Giao nhanh trong ngày được không",
+        "Mình cần hàng gấp hôm nay có giao không",
+        "Ship hỏa tốc bao nhiêu tiền"
+      ],
+      "cau_hoi_kiem_tra": [
+        "mình cần lấy liền trong buổi chiều, shop giao kịp không",
+        "co ship sieu toc 2 tieng ko"
+      ],
+      "tra_loi": "Shop có giao hỏa tốc trong 2 giờ tại nội thành Hà Nội và TP.HCM, phí 40.000đ, áp dụng cho đơn đặt trước 18:00."
+    },
+    {
+      "id": "faq_005",
+      "intent": "phi_va_thoi_gian_giao",
+      "cau_hoi": "Shop giao hàng qua đơn vị vận chuyển nào?",
+      "cau_hoi_tuong_tu": [
+        "Bên nào giao hàng cho shop?",
+        "Mình có được chọn hãng vận chuyển không?",
+        "Shop ship bằng hãng nào",
+        "Đơn vị giao hàng là bên nào",
+        "Hàng được gửi qua bên vận chuyển nào"
+      ],
+      "cau_hoi_kiem_tra": [
+        "shop gửi qua bưu điện hay hãng nào",
+        "minh muon chon hang van chuyen thi sao"
+      ],
+      "tra_loi": "Shop hợp tác với nhiều đơn vị vận chuyển và hệ thống tự chọn đơn vị phù hợp nhất với địa chỉ của bạn. Hiện shop chưa hỗ trợ khách tự chọn đơn vị vận chuyển."
+    },
+    {
+      "id": "faq_006",
+      "intent": "phi_va_thoi_gian_giao",
+      "cau_hoi": "Có được kiểm tra hàng trước khi nhận không?",
+      "cau_hoi_tuong_tu": [
+        "Shop có cho đồng kiểm không?",
+        "Mình mở hộp xem hàng rồi mới trả tiền được không?",
+        "Được xem hàng trước khi thanh toán không",
+        "Cho kiểm hàng không shop",
+        "Nhận hàng có được mở ra kiểm tra không"
+      ],
+      "cau_hoi_kiem_tra": [
+        "cho coi hàng trước rồi mới nhận được không",
+        "shipper có cho mở kiện ra xem không"
+      ],
+      "tra_loi": "Bạn được kiểm tra ngoại quan sản phẩm (đúng mẫu, đúng màu, đủ số lượng, không móp vỡ) cùng nhân viên giao hàng trước khi nhận. Việc dùng thử sản phẩm khi nhận hàng chưa được hỗ trợ."
+    },
+    {
+      "id": "faq_007",
+      "intent": "phi_va_thoi_gian_giao",
+      "cau_hoi": "Shop có giao hàng vào chủ nhật và ngày lễ không?",
+      "cau_hoi_tuong_tu": [
+        "Cuối tuần shop có giao hàng không?",
+        "Lễ tết có ship hàng không?",
+        "Thứ bảy chủ nhật có ship không",
+        "Ngày nghỉ lễ shop có giao không",
+        "Tết có giao hàng không"
+      ],
+      "cau_hoi_kiem_tra": [
+        "chủ nhật có ai giao hàng không",
+        "may ngay le shop co gui hang ko"
+      ],
+      "tra_loi": "Shop giao hàng từ thứ hai đến thứ bảy. Chủ nhật và ngày lễ chỉ giao đơn hỏa tốc tại nội thành Hà Nội và TP.HCM."
+    },
+    {
+      "id": "faq_008",
+      "intent": "phi_va_thoi_gian_giao",
+      "cau_hoi": "Shop có giao hàng ra nước ngoài không?",
+      "cau_hoi_tuong_tu": [
+        "Có ship quốc tế không?",
+        "Mình ở nước ngoài có đặt hàng được không?",
+        "Gửi hàng đi nước ngoài được không",
+        "Shop có giao sang Mỹ không",
+        "Ship ra nước ngoài không shop"
+      ],
+      "cau_hoi_kiem_tra": [
+        "mình đang ở Nhật, đặt hàng gửi qua được không",
+        "co ship quoc te ko shop"
+      ],
+      "tra_loi": "Hiện shop chỉ giao hàng trong lãnh thổ Việt Nam, chưa hỗ trợ giao hàng quốc tế."
+    },
+    {
+      "id": "faq_009",
+      "intent": "tra_cuu_don_hang",
+      "cau_hoi": "Làm sao để theo dõi đơn hàng?",
+      "cau_hoi_tuong_tu": [
+        "Xem hành trình đơn hàng ở đâu?",
+        "Cách tra cứu tình trạng đơn hàng?",
+        "Kiểm tra đơn hàng ở đâu",
+        "Mình muốn biết đơn hàng đang ở đâu",
+        "Xem đơn đã đi tới đâu bằng cách nào"
+      ],
+      "cau_hoi_kiem_tra": [
+        "coi đơn mình tới đâu rồi thì vào đâu",
+        "cach xem ma van don"
+      ],
+      "tra_loi": "Bạn vào mục Đơn hàng của tôi trong tài khoản, chọn đơn cần xem để thấy trạng thái và mã vận đơn. Bạn cũng có thể gửi mã đơn hàng (dạng DH + 8 chữ số) ngay tại đây để mình tra giúp."
+    },
+    {
+      "id": "faq_010",
+      "intent": "tra_cuu_don_hang",
+      "cau_hoi": "Các trạng thái đơn hàng có nghĩa là gì?",
+      "cau_hoi_tuong_tu": [
+        "Đơn ghi đang xử lý nghĩa là sao?",
+        "Trạng thái chờ xác nhận là thế nào?",
+        "Đang vận chuyển nghĩa là gì",
+        "Đơn hiện chờ xác nhận lâu vậy là sao",
+        "Ý nghĩa các trạng thái của đơn"
+      ],
+      "cau_hoi_kiem_tra": [
+        "đơn ghi chờ xác nhận hoài là sao",
+        "trang thai dang xu ly nghia la gi"
+      ],
+      "tra_loi": "Chờ xác nhận: shop chưa duyệt đơn. Đang xử lý: shop đang đóng gói. Đang vận chuyển: đơn đã giao cho đơn vị vận chuyển. Đã giao: đơn đã phát thành công. Đã hủy: đơn không còn hiệu lực."
+    },
+    {
+      "id": "faq_011",
+      "intent": "giao_hang_cham",
+      "cau_hoi": "Đơn hàng giao trễ so với dự kiến thì phải làm gì?",
+      "cau_hoi_tuong_tu": [
+        "Quá ngày giao mà chưa nhận được hàng thì sao?",
+        "Đơn hàng bị chậm, shop xử lý thế nào?",
+        "Giao hàng chậm quá thì làm sao",
+        "Hàng trễ hẹn chưa tới",
+        "Đơn đã quá thời gian dự kiến"
+      ],
+      "cau_hoi_kiem_tra": [
+        "đơn tới trễ so với ngày hẹn thì shop tính sao",
+        "qua han giao ma chua co hang thi lam gi"
+      ],
+      "tra_loi": "Bạn gửi giúp mình mã đơn hàng. Shop sẽ tạo yêu cầu kiểm tra với đơn vị vận chuyển và phản hồi trong vòng 24 giờ. Nếu đơn trễ quá 7 ngày so với dự kiến, bạn có thể chọn hủy đơn và nhận hoàn tiền đầy đủ."
+    },
+    {
+      "id": "faq_012",
+      "intent": "giao_hang_cham",
+      "cau_hoi": "Hệ thống báo đã giao nhưng tôi chưa nhận được hàng?",
+      "cau_hoi_tuong_tu": [
+        "Đơn ghi giao thành công mà mình không nhận được",
+        "Shipper báo đã phát nhưng nhà mình không ai nhận",
+        "Báo giao rồi mà chưa nhận được hàng",
+        "Trạng thái đã giao nhưng không thấy hàng",
+        "Chưa nhận hàng mà hệ thống ghi giao thành công"
+      ],
+      "cau_hoi_kiem_tra": [
+        "đơn hiện giao thành công mà mình có nhận đâu",
+        "bao da phat hang nhung nha minh ko ai nhan"
+      ],
+      "tra_loi": "Bạn kiểm tra giúp với người nhà, lễ tân hoặc bảo vệ xem có ai nhận hộ không. Nếu không có, bạn gửi mã đơn hàng để shop mở yêu cầu xác minh với đơn vị vận chuyển; kết quả có trong 48 giờ."
+    },
+    {
+      "id": "faq_013",
+      "intent": "thay_doi_don_hang",
+      "cau_hoi": "Tôi có thể thay đổi địa chỉ hoặc số điện thoại nhận hàng không?",
+      "cau_hoi_tuong_tu": [
+        "Sửa địa chỉ đơn hàng thế nào?",
+        "Đổi người nhận sau khi đặt được không?",
+        "Đổi địa chỉ giao hàng được không",
+        "Mình ghi sai địa chỉ, sửa thế nào",
+        "Đổi số điện thoại người nhận của đơn"
+      ],
+      "cau_hoi_kiem_tra": [
+        "lỡ ghi sai số nhà rồi sửa được không",
+        "muon doi sdt nguoi nhan sau khi dat"
+      ],
+      "tra_loi": "Bạn đổi được địa chỉ, số điện thoại và người nhận khi đơn còn ở trạng thái Chờ xác nhận hoặc Đang xử lý. Khi đơn đã giao cho đơn vị vận chuyển thì shop không sửa được nữa. Bạn gửi mã đơn và thông tin mới để shop cập nhật."
+    },
+    {
+      "id": "faq_014",
+      "intent": "thay_doi_don_hang",
+      "cau_hoi": "Tôi muốn đổi sản phẩm, màu sắc hoặc số lượng trong đơn đã đặt?",
+      "cau_hoi_tuong_tu": [
+        "Thêm sản phẩm vào đơn vừa đặt được không?",
+        "Đổi màu sản phẩm trong đơn chưa giao thế nào?",
+        "Đổi màu sản phẩm trong đơn được không",
+        "Mình muốn sửa số lượng đơn đã đặt",
+        "Đặt nhầm phiên bản, đơn chưa gửi thì đổi thế nào"
+      ],
+      "cau_hoi_kiem_tra": [
+        "muốn thêm một món vào đơn mới đặt",
+        "dat nham mau, don chua di thi doi sao"
+      ],
+      "tra_loi": "Khi đơn chưa giao cho đơn vị vận chuyển, shop có thể đổi màu, phiên bản hoặc số lượng nếu còn hàng. Nếu tổng tiền thay đổi, shop sẽ báo số tiền chênh lệch để bạn xác nhận."
+    },
+    {
+      "id": "faq_015",
+      "intent": "huy_don_hang",
+      "cau_hoi": "Làm thế nào để hủy đơn hàng?",
+      "cau_hoi_tuong_tu": [
+        "Hủy đơn ở đâu?",
+        "Thủ tục hủy đơn hàng như thế nào?",
+        "Mình muốn hủy đơn thì làm sao",
+        "Không mua nữa thì hủy thế nào",
+        "Cách hủy đơn đã đặt"
+      ],
+      "cau_hoi_kiem_tra": [
+        "muốn bỏ đơn thì bấm ở đâu",
+        "huy don hang nhu the nao"
+      ],
+      "tra_loi": "Bạn vào Đơn hàng của tôi, chọn đơn và bấm Hủy đơn khi đơn chưa giao cho đơn vị vận chuyển. Nếu không thấy nút hủy, bạn gửi mã đơn và lý do để shop hỗ trợ."
+    },
+    {
+      "id": "faq_016",
+      "intent": "huy_don_hang",
+      "cau_hoi": "Hủy đơn hàng có mất phí không?",
+      "cau_hoi_tuong_tu": [
+        "Hủy đơn có bị phạt không?",
+        "Đơn đã thanh toán thì hủy có được không?",
+        "Hủy đơn có tốn tiền không",
+        "Hủy đơn rồi có được hoàn tiền không",
+        "Đơn đang giao có hủy được không"
+      ],
+      "cau_hoi_kiem_tra": [
+        "hủy đơn có bị tính phí gì không",
+        "don tra tien roi huy co lay lai tien dc ko"
+      ],
+      "tra_loi": "Hủy đơn trước khi shop giao cho đơn vị vận chuyển thì không mất phí; nếu bạn đã thanh toán, shop hoàn lại toàn bộ. Đơn đang vận chuyển không hủy được, bạn có thể từ chối nhận hàng khi shipper giao."
+    },
+    {
+      "id": "faq_017",
+      "intent": "doi_tra_hang",
+      "cau_hoi": "Chính sách đổi trả của shop như thế nào?",
+      "cau_hoi_tuong_tu": [
+        "Được đổi trả trong bao nhiêu ngày?",
+        "Điều kiện đổi trả hàng là gì?",
+        "Không thích thì trả lại được không",
+        "Mua về không hợp có đổi được không",
+        "Thời hạn đổi trả là mấy ngày"
+      ],
+      "cau_hoi_kiem_tra": [
+        "mua về không vừa ý thì trả trong mấy ngày",
+        "quy dinh doi tra cua shop"
+      ],
+      "tra_loi": "Shop nhận đổi trả trong 7 ngày kể từ ngày nhận hàng. Sản phẩm cần còn nguyên vẹn, đủ hộp, phụ kiện và quà tặng kèm. Sản phẩm lỗi do nhà sản xuất được đổi mới miễn phí."
+    },
+    {
+      "id": "faq_018",
+      "intent": "doi_tra_hang",
+      "cau_hoi": "Ai chịu phí vận chuyển khi đổi trả hàng?",
+      "cau_hoi_tuong_tu": [
+        "Đổi hàng có mất phí ship không?",
+        "Trả hàng thì mình có phải trả tiền gửi không?",
+        "Phí gửi trả hàng ai chịu",
+        "Đổi hàng có phải trả tiền ship không",
+        "Trả hàng có tốn phí vận chuyển không"
+      ],
+      "cau_hoi_kiem_tra": [
+        "trả hàng thì tiền gửi về shop mình chịu hả",
+        "doi hang ai tra phi ship"
+      ],
+      "tra_loi": "Nếu sản phẩm lỗi, giao sai hoặc thiếu, shop chịu toàn bộ phí vận chuyển. Nếu bạn đổi trả vì đổi ý hoặc chọn nhầm, bạn chịu phí gửi hàng về shop."
+    },
+    {
+      "id": "faq_019",
+      "intent": "doi_tra_hang",
+      "cau_hoi": "Cách gửi hàng đổi trả về shop?",
+      "cau_hoi_tuong_tu": [
+        "Trả hàng thì gửi về đâu?",
+        "Hướng dẫn tạo yêu cầu trả hàng",
+        "Mình muốn trả hàng thì làm thế nào",
+        "Gửi lại hàng cho shop bằng cách nào",
+        "Các bước yêu cầu đổi trả"
+      ],
+      "cau_hoi_kiem_tra": [
+        "trả hàng thì đóng gói gửi đi đâu",
+        "cach tao yeu cau tra hang"
+      ],
+      "tra_loi": "Bạn vào Đơn hàng của tôi, chọn đơn và bấm Yêu cầu đổi trả, nêu lý do và đính kèm ảnh. Sau khi shop duyệt, nhân viên vận chuyển sẽ đến lấy hàng tại địa chỉ của bạn trong 1-3 ngày."
+    },
+    {
+      "id": "faq_020",
+      "intent": "doi_tra_hang",
+      "cau_hoi": "Sản phẩm đã bóc seal hoặc đã sử dụng có được đổi trả không?",
+      "cau_hoi_tuong_tu": [
+        "Mất hộp có trả hàng được không?",
+        "Hàng đã dùng thử có đổi được không?",
+        "Đã mở hộp rồi có trả được không",
+        "Xé tem rồi còn đổi được không",
+        "Sản phẩm đã kích hoạt có được trả lại không"
+      ],
+      "cau_hoi_kiem_tra": [
+        "lỡ bóc seal rồi còn trả được không",
+        "hang da xai thu co doi dc ko"
+      ],
+      "tra_loi": "Sản phẩm đã bóc seal vẫn được đổi trả nếu bị lỗi do nhà sản xuất. Trường hợp đổi ý, shop chỉ nhận sản phẩm còn nguyên seal, chưa kích hoạt và đủ hộp."
+    },
+    {
+      "id": "faq_021",
+      "intent": "hoan_tien",
+      "cau_hoi": "Bao lâu thì tôi nhận được tiền hoàn?",
+      "cau_hoi_tuong_tu": [
+        "Hoàn tiền mất mấy ngày?",
+        "Khi nào tiền hoàn về tài khoản?",
+        "Chờ bao lâu thì có tiền hoàn",
+        "Tiền hoàn bao giờ về",
+        "Hoàn tiền về thẻ tín dụng mất bao lâu"
+      ],
+      "cau_hoi_kiem_tra": [
+        "tiền hoàn mấy ngày thì về tới tài khoản",
+        "hoan tien ve the mat bao lau"
+      ],
+      "tra_loi": "Kể từ lúc shop xác nhận hoàn: ví điện tử 1-3 ngày làm việc, chuyển khoản ngân hàng 3-7 ngày làm việc, thẻ tín dụng 7-15 ngày làm việc tùy ngân hàng."
+    },
+    {
+      "id": "faq_022",
+      "intent": "hoan_tien",
+      "cau_hoi": "Tiền hoàn được trả về đâu?",
+      "cau_hoi_tuong_tu": [
+        "Hoàn tiền về thẻ hay về ví?",
+        "Đơn COD thì hoàn tiền bằng cách nào?",
+        "Tiền hoàn chuyển vào đâu",
+        "Shop trả lại tiền qua hình thức nào",
+        "Hoàn tiền vào tài khoản ngân hàng được không"
+      ],
+      "cau_hoi_kiem_tra": [
+        "shop trả tiền lại vào thẻ hay vào ví",
+        "don cod thi hoan tien kieu gi"
+      ],
+      "tra_loi": "Tiền hoàn về đúng phương thức bạn đã thanh toán. Với đơn thanh toán khi nhận hàng, shop chuyển khoản vào tài khoản ngân hàng bạn cung cấp."
+    },
+    {
+      "id": "faq_023",
+      "intent": "hoan_tien",
+      "cau_hoi": "Số tiền hoàn có bao gồm phí vận chuyển và mã giảm giá không?",
+      "cau_hoi_tuong_tu": [
+        "Hoàn tiền có bị trừ phí không?",
+        "Mã giảm giá đã dùng có được hoàn lại không?",
+        "Hoàn tiền có trả lại phí ship không",
+        "Vì sao tiền hoàn ít hơn tiền đã trả",
+        "Voucher có được trả lại khi hoàn tiền không"
+      ],
+      "cau_hoi_kiem_tra": [
+        "hoàn tiền có trả luôn tiền ship không",
+        "ma giam gia da dung co duoc tra lai ko"
+      ],
+      "tra_loi": "Shop hoàn đúng số tiền bạn đã thanh toán cho sản phẩm. Phí vận chuyển được hoàn khi lỗi thuộc về shop. Mã giảm giá đã dùng không được hoàn lại, trừ khi đơn bị hủy do shop."
+    },
+    {
+      "id": "faq_024",
+      "intent": "thanh_toan",
+      "cau_hoi": "Shop hỗ trợ những hình thức thanh toán nào?",
+      "cau_hoi_tuong_tu": [
+        "Có thanh toán khi nhận hàng không?",
+        "Thanh toán bằng ví điện tử hay thẻ được không?",
+        "Trả tiền bằng cách nào",
+        "Có nhận chuyển khoản không",
+        "Shop có COD không"
+      ],
+      "cau_hoi_kiem_tra": [
+        "shop nhận tiền qua những kênh nào",
+        "co thanh toan khi nhan hang ko"
+      ],
+      "tra_loi": "Shop nhận thanh toán khi nhận hàng (COD), chuyển khoản ngân hàng, quét mã QR, thẻ ATM nội địa, thẻ quốc tế và ví điện tử."
+    },
+    {
+      "id": "faq_025",
+      "intent": "thanh_toan",
+      "cau_hoi": "Shop có hỗ trợ trả góp không?",
+      "cau_hoi_tuong_tu": [
+        "Điều kiện trả góp 0% là gì?",
+        "Trả góp qua thẻ tín dụng thế nào?",
+        "Mua trả góp được không",
+        "Trả góp cần điều kiện gì",
+        "Có chia nhỏ tiền trả hàng tháng được không"
+      ],
+      "cau_hoi_kiem_tra": [
+        "mua góp hàng tháng được không shop",
+        "dieu kien tra gop 0 phan tram"
+      ],
+      "tra_loi": "Shop hỗ trợ trả góp 0% qua thẻ tín dụng cho đơn từ 3.000.000đ, kỳ hạn 3, 6 hoặc 12 tháng. Phí chuyển đổi trả góp do ngân hàng phát hành thẻ quy định."
+    },
+    {
+      "id": "faq_026",
+      "intent": "thanh_toan",
+      "cau_hoi": "Tôi bị trừ tiền nhưng đơn hàng báo chưa thanh toán?",
+      "cau_hoi_tuong_tu": [
+        "Thanh toán lỗi mà tài khoản vẫn bị trừ tiền",
+        "Bị trừ tiền hai lần cho một đơn",
+        "Trừ tiền rồi mà đơn không thành công",
+        "Giao dịch lỗi nhưng mất tiền",
+        "Thanh toán xong đơn vẫn ghi chờ thanh toán"
+      ],
+      "cau_hoi_kiem_tra": [
+        "ngân hàng trừ tiền rồi mà đơn báo chưa trả",
+        "bi tru tien 2 lan cho 1 don"
+      ],
+      "tra_loi": "Bạn gửi giúp mình mã đơn hàng, thời gian và số tiền giao dịch (kèm ảnh chụp nếu có). Shop sẽ đối soát với cổng thanh toán trong 1-3 ngày làm việc; khoản bị trừ thừa sẽ được hoàn lại đầy đủ."
+    },
+    {
+      "id": "faq_027",
+      "intent": "thanh_toan",
+      "cau_hoi": "Làm sao để xuất hóa đơn VAT?",
+      "cau_hoi_tuong_tu": [
+        "Shop có xuất hóa đơn đỏ không?",
+        "Xuất hóa đơn cho công ty cần thông tin gì?",
+        "Mình cần hóa đơn công ty",
+        "Xin hóa đơn giá trị gia tăng thế nào",
+        "Hóa đơn điện tử bao giờ có"
+      ],
+      "cau_hoi_kiem_tra": [
+        "công ty mình cần hóa đơn đỏ, gửi thông tin thế nào",
+        "xuat hoa don vat nhu the nao"
+      ],
+      "tra_loi": "Bạn gửi tên công ty, mã số thuế, địa chỉ và email nhận hóa đơn trong vòng 24 giờ sau khi đặt hàng. Hóa đơn điện tử được gửi qua email trong 3 ngày làm việc sau khi giao hàng thành công."
+    },
+    {
+      "id": "faq_028",
+      "intent": "hang_loi_sai_thieu",
+      "cau_hoi": "Nhận hàng bị lỗi, vỡ hoặc hư hỏng thì làm gì?",
+      "cau_hoi_tuong_tu": [
+        "Sản phẩm mới mua không hoạt động",
+        "Hàng nhận được bị móp méo, trầy xước",
+        "Hàng bị hỏng khi nhận thì làm sao",
+        "Sản phẩm lỗi thì báo thế nào",
+        "Nhận hàng bị vỡ"
+      ],
+      "cau_hoi_kiem_tra": [
+        "bóc hàng ra thì thấy bể rồi, giờ sao shop",
+        "san pham moi mua ko chay"
+      ],
+      "tra_loi": "Bạn gửi mã đơn hàng, mô tả lỗi và ảnh hoặc video sản phẩm trong vòng 48 giờ sau khi nhận. Shop sẽ đổi sản phẩm mới hoặc hoàn tiền, và chịu toàn bộ phí vận chuyển."
+    },
+    {
+      "id": "faq_029",
+      "intent": "hang_loi_sai_thieu",
+      "cau_hoi": "Shop giao sai hoặc giao thiếu sản phẩm thì xử lý thế nào?",
+      "cau_hoi_tuong_tu": [
+        "Nhận sai màu, sai mẫu thì làm sao?",
+        "Đơn hàng bị thiếu món, thiếu phụ kiện",
+        "Giao nhầm hàng thì làm sao",
+        "Nhận thiếu hàng trong đơn",
+        "Hàng nhận không đúng với đơn đặt"
+      ],
+      "cau_hoi_kiem_tra": [
+        "shop gửi lộn màu cho mình rồi",
+        "don bi thieu phu kien thi xu ly sao"
+      ],
+      "tra_loi": "Bạn gửi mã đơn hàng cùng ảnh kiện hàng và sản phẩm nhận được. Shop sẽ gửi bù phần thiếu hoặc đổi đúng sản phẩm trong 1-3 ngày, không tính thêm phí."
+    },
+    {
+      "id": "faq_030",
+      "intent": "tai_khoan",
+      "cau_hoi": "Quên mật khẩu thì lấy lại như thế nào?",
+      "cau_hoi_tuong_tu": [
+        "Cách đặt lại mật khẩu?",
+        "Không nhớ mật khẩu đăng nhập",
+        "Lấy lại mật khẩu thế nào",
+        "Mình quên pass rồi",
+        "Không nhớ mật khẩu thì làm sao đăng nhập"
+      ],
+      "cau_hoi_kiem_tra": [
+        "quên mất mật khẩu rồi giờ làm sao",
+        "cach lay lai mat khau"
+      ],
+      "tra_loi": "Tại màn hình đăng nhập, bạn bấm Quên mật khẩu, nhập số điện thoại hoặc email đã đăng ký rồi làm theo hướng dẫn trong tin nhắn hoặc email shop gửi."
+    },
+    {
+      "id": "faq_031",
+      "intent": "tai_khoan",
+      "cau_hoi": "Không nhận được mã OTP thì làm gì?",
+      "cau_hoi_tuong_tu": [
+        "Mã xác nhận không gửi về điện thoại",
+        "OTP gửi chậm hoặc hết hạn",
+        "OTP không về",
+        "Chờ mãi không có mã xác thực",
+        "Không nhận được tin nhắn mã đăng nhập"
+      ],
+      "cau_hoi_kiem_tra": [
+        "bấm gửi mã mà điện thoại không nhận được gì",
+        "ma otp ko ve may"
+      ],
+      "tra_loi": "Bạn kiểm tra sóng điện thoại và hộp tin nhắn rác, chờ 60 giây rồi bấm Gửi lại mã. Mỗi mã có hiệu lực 5 phút. Nếu vẫn không nhận được sau 3 lần, bạn gửi số điện thoại để nhân viên kiểm tra."
+    },
+    {
+      "id": "faq_032",
+      "intent": "tai_khoan",
+      "cau_hoi": "Tài khoản bị khóa thì mở lại như thế nào?",
+      "cau_hoi_tuong_tu": [
+        "Vì sao tài khoản của tôi bị tạm ngưng?",
+        "Nhập sai mật khẩu nhiều lần nên bị khóa",
+        "Mở khóa tài khoản thế nào",
+        "Tài khoản bị chặn không đăng nhập được",
+        "Tài khoản bị vô hiệu hóa"
+      ],
+      "cau_hoi_kiem_tra": [
+        "tài khoản tự nhiên bị khóa, mở lại sao",
+        "nhap sai pass nhieu lan bi khoa"
+      ],
+      "tra_loi": "Tài khoản tự khóa 30 phút sau 5 lần nhập sai mật khẩu. Nếu tài khoản bị khóa vì lý do khác, bạn gửi số điện thoại đăng ký để nhân viên xác minh và mở lại."
+    },
+    {
+      "id": "faq_033",
+      "intent": "tai_khoan",
+      "cau_hoi": "Làm sao để đổi số điện thoại hoặc email của tài khoản?",
+      "cau_hoi_tuong_tu": [
+        "Cập nhật thông tin tài khoản ở đâu?",
+        "Đổi email đăng ký thế nào?",
+        "Thay số điện thoại đăng ký ở đâu",
+        "Sửa thông tin cá nhân thế nào",
+        "Mình đổi số mới, cập nhật tài khoản ra sao"
+      ],
+      "cau_hoi_kiem_tra": [
+        "mình đổi số điện thoại rồi, sửa trong tài khoản chỗ nào",
+        "doi email dang ky tai khoan"
+      ],
+      "tra_loi": "Bạn vào Tài khoản, chọn Thông tin cá nhân, sửa số điện thoại hoặc email rồi xác nhận bằng mã OTP gửi về số cũ. Nếu không còn dùng số cũ, bạn nhắn nhân viên để được xác minh."
+    },
+    {
+      "id": "faq_034",
+      "intent": "khuyen_mai",
+      "cau_hoi": "Cách sử dụng mã giảm giá?",
+      "cau_hoi_tuong_tu": [
+        "Nhập mã giảm giá ở đâu?",
+        "Một đơn dùng được mấy mã?",
+        "Áp voucher vào đơn thế nào",
+        "Dùng mã khuyến mãi ra sao",
+        "Có được dùng nhiều mã cùng lúc không"
+      ],
+      "cau_hoi_kiem_tra": [
+        "có mã giảm giá thì nhập chỗ nào",
+        "1 don xai duoc may ma"
+      ],
+      "tra_loi": "Ở bước thanh toán, bạn nhập mã vào ô Mã giảm giá rồi bấm Áp dụng. Mỗi đơn dùng được một mã giảm giá và một mã miễn phí vận chuyển."
+    },
+    {
+      "id": "faq_035",
+      "intent": "khuyen_mai",
+      "cau_hoi": "Tại sao mã giảm giá không dùng được?",
+      "cau_hoi_tuong_tu": [
+        "Nhập mã báo không hợp lệ",
+        "Mã giảm giá báo hết lượt sử dụng",
+        "Mã khuyến mãi bị lỗi",
+        "Hệ thống không nhận mã giảm giá",
+        "Voucher không áp dụng được cho đơn"
+      ],
+      "cau_hoi_kiem_tra": [
+        "nhập mã cứ báo không hợp lệ",
+        "sao ma giam gia ko ap dung dc"
+      ],
+      "tra_loi": "Mã thường không áp dụng được khi đã hết hạn, hết lượt dùng, đơn chưa đạt giá trị tối thiểu hoặc sản phẩm không nằm trong chương trình. Bạn gửi mã đang dùng để mình kiểm tra điều kiện cụ thể."
+    },
+    {
+      "id": "faq_036",
+      "intent": "khuyen_mai",
+      "cau_hoi": "Chương trình tích điểm thành viên hoạt động thế nào?",
+      "cau_hoi_tuong_tu": [
+        "Điểm thưởng dùng để làm gì?",
+        "Điểm tích lũy bao lâu thì hết hạn?",
+        "Mua hàng có được tích điểm không",
+        "Đổi điểm lấy voucher thế nào",
+        "Quy đổi điểm thưởng ra sao"
+      ],
+      "cau_hoi_kiem_tra": [
+        "tích điểm đổi quà kiểu gì",
+        "diem thuong bao lau het han"
+      ],
+      "tra_loi": "Mỗi 10.000đ thanh toán được cộng 1 điểm; 100 điểm đổi được voucher 10.000đ. Điểm có hiệu lực 12 tháng kể từ ngày cộng."
+    },
+    {
+      "id": "faq_037",
+      "intent": "khuyen_mai",
+      "cau_hoi": "Shop đang có chương trình khuyến mãi nào?",
+      "cau_hoi_tuong_tu": [
+        "Hôm nay có giảm giá gì không?",
+        "Có mã giảm giá cho khách mới không?",
+        "Có ưu đãi gì không shop",
+        "Dạo này có sale không",
+        "Khách mới được giảm bao nhiêu"
+      ],
+      "cau_hoi_kiem_tra": [
+        "tuần này shop có giảm giá gì không",
+        "khach moi co ma giam gia ko"
+      ],
+      "tra_loi": "Các chương trình đang chạy được cập nhật tại mục Khuyến mãi trên trang chủ. Khách mới được tặng mã giảm 10% cho đơn đầu tiên, tối đa 50.000đ."
+    },
+    {
+      "id": "faq_038",
+      "intent": "bao_hanh",
+      "cau_hoi": "Thời hạn bảo hành sản phẩm là bao lâu?",
+      "cau_hoi_tuong_tu": [
+        "Sản phẩm được bảo hành mấy tháng?",
+        "Phụ kiện có được bảo hành không?",
+        "Bảo hành bao lâu",
+        "Thời gian bảo hành tính từ khi nào",
+        "Hàng lỗi trong tháng đầu có được đổi mới không"
+      ],
+      "cau_hoi_kiem_tra": [
+        "đồ điện tử bên shop bảo hành mấy tháng",
+        "phu kien co bao hanh ko"
+      ],
+      "tra_loi": "Thiết bị điện tử được bảo hành 12 tháng, phụ kiện (cáp, sạc, ốp, tai nghe có dây) 6 tháng, tính từ ngày nhận hàng. Trong 30 ngày đầu, sản phẩm lỗi do nhà sản xuất được đổi mới."
+    },
+    {
+      "id": "faq_039",
+      "intent": "bao_hanh",
+      "cau_hoi": "Thủ tục bảo hành như thế nào?",
+      "cau_hoi_tuong_tu": [
+        "Gửi sản phẩm đi bảo hành ở đâu?",
+        "Bảo hành có cần hóa đơn không?",
+        "Muốn bảo hành thì làm sao",
+        "Mang máy đi bảo hành cần giấy tờ gì",
+        "Bảo hành mất bao nhiêu ngày"
+      ],
+      "cau_hoi_kiem_tra": [
+        "máy hư muốn đem bảo hành thì làm gì",
+        "bao hanh co can hoa don ko"
+      ],
+      "tra_loi": "Bạn cung cấp tên sản phẩm, mô tả lỗi và mã đơn hàng hoặc số điện thoại mua hàng; không cần hóa đơn giấy. Bạn có thể mang sản phẩm tới cửa hàng hoặc gửi qua bưu điện; thời gian xử lý 7-14 ngày làm việc."
+    },
+    {
+      "id": "faq_040",
+      "intent": "bao_hanh",
+      "cau_hoi": "Những trường hợp nào không được bảo hành?",
+      "cau_hoi_tuong_tu": [
+        "Rơi vỡ, vào nước có được bảo hành không?",
+        "Tem bảo hành rách có sao không?",
+        "Trường hợp nào bị từ chối bảo hành",
+        "Làm rơi máy có được bảo hành không",
+        "Tự sửa ở ngoài rồi có còn bảo hành không"
+      ],
+      "cau_hoi_kiem_tra": [
+        "máy rớt nước có được bảo hành không",
+        "nhung truong hop nao ko duoc bao hanh"
+      ],
+      "tra_loi": "Shop không bảo hành sản phẩm bị rơi vỡ, vào nước, cháy nổ do nguồn điện, tự ý tháo sửa, rách tem bảo hành hoặc hao mòn tự nhiên. Các trường hợp này shop vẫn nhận sửa có tính phí."
+    },
+    {
+      "id": "faq_041",
+      "intent": "thong_tin_cua_hang",
+      "cau_hoi": "Giờ làm việc của shop?",
+      "cau_hoi_tuong_tu": [
+        "Shop mở cửa mấy giờ?",
+        "Chủ nhật shop có làm việc không?",
+        "Mấy giờ shop đóng cửa",
+        "Shop làm việc tới mấy giờ",
+        "Cuối tuần cửa hàng có mở không"
+      ],
+      "cau_hoi_kiem_tra": [
+        "shop mở cửa từ mấy giờ tới mấy giờ",
+        "chu nhat shop co lam ko"
+      ],
+      "tra_loi": "Cửa hàng mở cửa từ 8:00 đến 21:00 tất cả các ngày trong tuần. Kênh chat có nhân viên trực từ 8:00 đến 22:00; ngoài giờ này trợ lý tự động vẫn tiếp nhận yêu cầu."
+    },
+    {
+      "id": "faq_042",
+      "intent": "thong_tin_cua_hang",
+      "cau_hoi": "Địa chỉ cửa hàng ở đâu?",
+      "cau_hoi_tuong_tu": [
+        "Shop có cửa hàng trực tiếp không?",
+        "Shop có những chi nhánh nào?",
+        "Shop ở đâu",
+        "Mình muốn tới cửa hàng xem trực tiếp",
+        "Chi nhánh gần nhất ở đâu"
+      ],
+      "cau_hoi_kiem_tra": [
+        "shop có tiệm ngoài đời không, ở đâu",
+        "dia chi cua hang"
+      ],
+      "tra_loi": "Shop có hai cửa hàng tại Hà Nội và TP.HCM; địa chỉ và bản đồ có ở mục Hệ thống cửa hàng trên website. Bạn có thể tới xem và trải nghiệm sản phẩm trực tiếp trong giờ mở cửa."
+    },
+    {
+      "id": "faq_043",
+      "intent": "thong_tin_san_pham",
+      "cau_hoi": "Sản phẩm của shop có phải hàng chính hãng không?",
+      "cau_hoi_tuong_tu": [
+        "Hàng có nguồn gốc xuất xứ rõ ràng không?",
+        "Shop bán hàng mới hay hàng cũ?",
+        "Hàng thật hay hàng giả",
+        "Shop có bán hàng nhái không",
+        "Hàng có đảm bảo chính hãng không"
+      ],
+      "cau_hoi_kiem_tra": [
+        "hàng shop bán có phải chính hãng không",
+        "shop ban hang moi hay hang cu"
+      ],
+      "tra_loi": "Shop chỉ bán sản phẩm mới, chính hãng, có hóa đơn và tem bảo hành. Nếu phát hiện hàng giả, shop hoàn 200% giá trị đơn hàng."
+    },
+    {
+      "id": "faq_044",
+      "intent": "thong_tin_san_pham",
+      "cau_hoi": "Làm sao biết sản phẩm còn hàng hay không?",
+      "cau_hoi_tuong_tu": [
+        "Sản phẩm hết hàng bao giờ có lại?",
+        "Kiểm tra tồn kho ở đâu?",
+        "Sản phẩm này còn không",
+        "Khi nào có hàng lại",
+        "Hết hàng thì bao giờ về"
+      ],
+      "cau_hoi_kiem_tra": [
+        "mẫu này còn hàng không shop",
+        "het hang khi nao co lai"
+      ],
+      "tra_loi": "Tình trạng còn hàng hiển thị ngay trên trang sản phẩm theo từng màu và phiên bản. Với sản phẩm tạm hết, bạn bấm Báo khi có hàng để nhận thông báo; bạn cũng có thể cho mình biết tên sản phẩm để mình kiểm tra."
+    },
+    {
+      "id": "faq_045",
+      "intent": "gap_nhan_vien",
+      "cau_hoi": "Làm sao liên hệ trực tiếp với nhân viên?",
+      "cau_hoi_tuong_tu": [
+        "Số hotline của shop là gì?",
+        "Tôi muốn nói chuyện với tư vấn viên",
+        "Cho mình gặp nhân viên",
+        "Shop có số điện thoại không",
+        "Gọi cho shop bằng số nào"
+      ],
+      "cau_hoi_kiem_tra": [
+        "muốn nói chuyện với người thật",
+        "so hotline cua shop"
+      ],
+      "tra_loi": "Bạn có thể gọi tổng đài 1900 0000 (8:00-22:00 hằng ngày) hoặc nhắn 'gặp nhân viên' ngay tại đây để được chuyển cho tư vấn viên."
+    },
+    {
+      "id": "faq_046",
+      "intent": "chao_hoi",
+      "cau_hoi": "Xin chào",
+      "cau_hoi_tuong_tu": [
+        "Chào shop",
+        "Shop ơi cho mình hỏi",
+        "Hello",
+        "Alo shop",
+        "Chào bạn"
+      ],
+      "cau_hoi_kiem_tra": [
+        "shop ơi",
+        "xin chao"
+      ],
+      "tra_loi": "Chào bạn! Mình là trợ lý tự động của shop. Mình có thể giúp bạn tra cứu đơn hàng, đổi trả, bảo hành, thanh toán và giải đáp về sản phẩm. Bạn cần hỗ trợ việc gì ạ?"
+    },
+    {
+      "id": "faq_047",
+      "intent": "cam_on_tam_biet",
+      "cau_hoi": "Cảm ơn shop",
+      "cau_hoi_tuong_tu": [
+        "Tạm biệt",
+        "Ok mình hiểu rồi",
+        "Thanks shop",
+        "Cảm ơn nhiều",
+        "Bye shop"
+      ],
+      "cau_hoi_kiem_tra": [
+        "ok cảm ơn shop nhé",
+        "tam biet"
+      ],
+      "tra_loi": "Cảm ơn bạn đã liên hệ. Chúc bạn một ngày tốt lành! Khi cần hỗ trợ thêm, bạn cứ nhắn cho shop nhé."
+    },
+    {
+      "id": "faq_048",
+      "intent": "ngoai_pham_vi",
+      "cau_hoi": "Câu hỏi ngoài phạm vi hỗ trợ",
+      "cau_hoi_tuong_tu": [
+        "Shop có tuyển dụng không?",
+        "Tôi muốn hợp tác kinh doanh với shop",
+        "Mình muốn làm đại lý",
+        "Shop có nhận quảng cáo không",
+        "Hỏi chuyện không liên quan mua hàng"
+      ],
+      "cau_hoi_kiem_tra": [
+        "shop có đang tuyển người không",
+        "minh muon hop tac kinh doanh"
+      ],
+      "tra_loi": "Mình chỉ hỗ trợ được các vấn đề về đơn hàng, sản phẩm và dịch vụ của shop. Về tuyển dụng hoặc hợp tác, bạn vui lòng gửi email cho shop qua mục Liên hệ trên website."
+    },
+    {
+      "id": "faq_049",
+      "intent": "khieu_nai",
+      "cau_hoi": "Tôi muốn khiếu nại về dịch vụ",
+      "cau_hoi_tuong_tu": [
+        "Nhân viên thái độ không tốt",
+        "Shipper cư xử thiếu lịch sự",
+        "Tôi không hài lòng với cách shop giải quyết",
+        "Phản ánh chất lượng phục vụ",
+        "Shop làm việc thiếu trách nhiệm"
+      ],
+      "cau_hoi_kiem_tra": [
+        "nhân viên bên shop ăn nói khó nghe quá",
+        "toi muon khieu nai"
+      ],
+      "tra_loi": "Shop rất xin lỗi về trải nghiệm chưa tốt của bạn. Mình đã ghi nhận phản ánh và chuyển ngay cho nhân viên phụ trách; bạn sẽ được liên hệ trong vòng 2 giờ làm việc. Bạn có thể gửi thêm mã đơn hàng và chi tiết sự việc để shop xử lý nhanh hơn."
+    }
+  ]
+}
