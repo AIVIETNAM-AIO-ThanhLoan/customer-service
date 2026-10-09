@@ -1,0 +1,94 @@
+Shop đang có khuyến mãi gì không
+Mã {MA} sao không dùng được
+Có mã giảm giá cho khách mới không
+Mình nhập mã {MA} mà báo không hợp lệ
+Khi nào shop có đợt sale tiếp theo
+Mã freeship lấy ở đâu vậy shop
+Áp mã giảm giá kiểu gì
+Đơn {DH} mình quên nhập mã, shop áp giúp được không
+Mã {MA} còn hạn không shop
+Có giảm giá khi mua số lượng nhiều không
+Điểm thưởng của mình dùng thế nào
+! Mã giảm giá báo hết lượt trong khi mới phát hành
+Sinh nhật mình có ưu đãi gì không shop
+Mua {SP} có được tặng kèm gì không
+Mã {MA} áp dụng cho sản phẩm nào
+Mình có voucher mà không thấy trong ví
+Một đơn dùng được mấy mã giảm giá
+Flash sale mấy giờ bắt đầu
+Shop có chương trình cho học sinh sinh viên không
+Sao mã {MA} chỉ giảm được 20 nghìn
+Đổi điểm tích lũy lấy voucher ở đâu
+Giá sale trên web với trong app khác nhau à shop
+Mã giảm giá có dùng chung với freeship được không
+! Vừa mua xong thì shop giảm giá, có được hoàn chênh lệch không
+Cho mình xin mã giảm giá với shop ơi
+Khuyến mãi mua 1 tặng 1 còn không
+Mã {MA} yêu cầu đơn tối thiểu bao nhiêu
+Shop có ưu đãi khi mua combo không
+Em là khách quen, có được giảm thêm không
+Voucher 50 nghìn của mình biến đâu mất rồi
+Điểm thưởng bao lâu thì hết hạn
+Chương trình giảm giá cuối tuần áp dụng đến ngày nào
+Mình giới thiệu bạn bè thì được tặng gì
+Mã {MA} không áp dụng cho đơn {DH} là sao
+Thứ sáu này có sale lớn không shop
+Shop có thẻ thành viên không
+Có ưu đãi khi thanh toán qua ví điện tử không
+Quà tặng kèm của chương trình này là gì vậy
+Nhập mã rồi mà tổng tiền không giảm
+Lên hạng thành viên thì được quyền lợi gì
+Mã giảm giá gửi qua email mình chưa nhận được
+Shop còn mã freeship cho đơn dưới 200 nghìn không
+Mình thu thập mã {MA} rồi mà lúc thanh toán không hiện
+Đợt sale 11/11 shop giảm bao nhiêu phần trăm
+Mua lần hai có mã giảm giá không
+Chương trình tích điểm đổi quà hoạt động thế nào
+Giảm giá {SP} tới bao giờ hết
+Cho mình hỏi deal hot hôm nay
+Mã giảm giá của mình bị báo đã sử dụng trong khi mình chưa dùng
+Shop có trợ giá khi đổi máy cũ lấy máy mới không
+Có khuyến mãi gì cho {SP} không ạ
+Voucher sinh nhật dùng tới ngày nào
+Có khuyến mãi không
+Có sale không shop
+Đang giảm giá gì vậy
+Có giảm giá không
+Giảm giá cho mình đi shop
+Bớt chút được không shop
+Có bớt không
+Mua 2 cái có giảm không
+Có mã giảm giá không
+Xin mã giảm giá
+Shop cho xin voucher
+Còn voucher không
+Có mã freeship không
+Mã giảm giá không dùng được
+Mã không áp dụng được
+Mã {MA} lỗi
+Mã {MA} hết hạn chưa
+Mã {MA} giảm bao nhiêu
+Mã {MA} dùng thế nào
+Nhập mã {MA} ở đâu
+Sao mã {MA} báo hết lượt
+Mã {MA} dùng cho đơn {DH} được không
+Nhập mã ở đâu
+Dùng voucher kiểu gì
+Voucher của mình đâu rồi
+Mất voucher rồi shop
+Voucher hết hạn có gia hạn được không
+Điểm thưởng xem ở đâu
+Mình có bao nhiêu điểm
+Điểm của mình đổi được gì
+Tích điểm thế nào
+Khi nào sale
+Sale tới ngày nào
+Bao giờ có đợt giảm giá
+Black Friday có giảm không shop
+Sale 12/12 có gì hot
+Có quà tặng không
+Mua có tặng gì không
+Khách mới có ưu đãi gì
+Thành viên có ưu đãi gì
+Có chương trình gì cho khách cũ không
+Flash sale hôm nay có gì

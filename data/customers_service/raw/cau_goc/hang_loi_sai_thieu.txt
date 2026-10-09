@@ -1,0 +1,104 @@
+! Hàng nhận được bị vỡ rồi shop ơi
+Shop giao sai màu cho mình
+! Mình đặt {SP} mà shop giao cái khác
+Đơn {DH} thiếu 1 món
+{SP@dien_tu} mới mua về không lên nguồn
+! Hàng bị móp méo, hộp rách tả tơi
+Sản phẩm bị trầy xước ngay khi mở hộp
+Thiếu cáp sạc trong hộp
+! Giao nhầm hàng rồi, mình đặt màu đen mà nhận màu trắng
+{SP} dùng 2 ngày đã hỏng
+Tai nghe chỉ nghe được một bên
+! Hàng lỗi, không sạc được
+Mở hộp ra thấy màn hình bị nứt
+Đơn {DH} giao thiếu phụ kiện
+! Hộp rỗng, không có sản phẩm bên trong
+Sản phẩm không giống mô tả trên web
+Mình nhận được hàng đã qua sử dụng
+! Seal đã bị bóc sẵn, nghi hàng cũ
+Shop giao sai mẫu ốp lưng, mình đặt cho đời máy khác
+Loa bị rè ngay lần đầu bật
+! Đặt 3 cái mà chỉ nhận được 2
+Pin sạc dự phòng mới mua đã phồng
+Nút bấm bị kẹt, không dùng được
+! Hàng nhận về khác hoàn toàn hình trên web
+{SP=tai nghe bluetooth|loa bluetooth|chuột không dây|bàn phím không dây|đồng hồ thông minh} của đơn {DH} bị lỗi kết nối bluetooth
+Sản phẩm bị dính nước, hộp ướt hết
+Thiếu quà tặng kèm theo đơn
+! Giao sai dung lượng, mình đặt 128GB mà nhận 64GB
+Chuột mới mua bị liệt nút trái
+Camera bị mờ, có vết bẩn bên trong ống kính
+! Sản phẩm bị vỡ góc do đóng gói ẩu
+Dây cáp bị đứt ngầm, cắm vào không nhận
+Mình nhận thiếu sách hướng dẫn và củ sạc
+! Hàng giả hay sao mà dùng một lần đã hư
+Màn hình có điểm chết
+Đơn {DH} bị giao nhầm sang sản phẩm của người khác
+Bàn phím bị liệt mấy phím
+! Mở ra thấy thiếu hẳn {SP@dien_tu}, chỉ có phụ kiện
+Sạc không vào điện, cắm cả tiếng vẫn 0%
+Vỏ hộp ghi một mẫu mà bên trong là mẫu khác
+! Sản phẩm bị bể kính cường lực khi nhận
+Máy bật lên bị sọc màn hình
+Đồng hồ thông minh không đo được nhịp tim, chắc bị lỗi cảm biến
+! Hàng lỗi rồi shop, {SP@dien_tu} cứ tự tắt nguồn
+Shop gửi thiếu 1 trong 2 cái tai nghe
+Sản phẩm có mùi khét khi cắm điện
+Nhận hàng thấy tem bảo hành bị rách
+! Giao hàng lỗi cho khách mà không kiểm tra à
+Ốp lưng bị ố vàng, nhìn như hàng tồn
+Mình đặt bản quốc tế mà nhận bản nội địa
+Sản phẩm trong đơn {DH} bị cong vênh
+Hàng mới mà bấm không ăn, lúc được lúc không
+! Thiếu hàng trong kiện, shop kiểm tra lại đơn {DH} ngay giúp
+Đèn báo sạc không sáng, mình nghĩ hàng bị lỗi
+Hàng lỗi
+! Hàng bị lỗi rồi
+Hàng bị hỏng
+Hàng hư rồi shop
+! Hàng bể rồi
+Hàng bị vỡ
+Giao sai hàng
+! Giao nhầm hàng cho mình rồi
+Sai màu rồi shop
+Sai mẫu rồi
+Shop gửi nhầm rồi
+Thiếu hàng
+Giao thiếu rồi shop ơi
+! Thiếu đồ trong đơn
+Đơn {DH} giao thiếu
+Đơn {DH} bị lỗi sản phẩm
+Đơn {DH} giao sai màu
+! Đơn {DH} nhận về bị vỡ nát
+Sản phẩm lỗi
+Sản phẩm bị hỏng khi nhận
+Sản phẩm không hoạt động
+Mua về không dùng được
+Mới mua đã hư
+! Mới dùng một lần đã hỏng
+Không lên nguồn
+Không bật được
+Không sạc được
+Sạc không vào
+Không kết nối được bluetooth
+Máy bị đơ, không bấm được
+Tai nghe bị rè
+Tai nghe mất một bên tiếng
+Loa không kêu
+Chuột không nhận
+Cáp sạc lúc được lúc không
+Hộp bị móp
+! Hộp bị bóp méo, hàng bên trong trầy hết
+Hàng bị trầy
+Màn hình bị vỡ khi nhận
+Nhận được hàng cũ
+! Shop gửi hàng đã qua sử dụng
+Không đúng hàng mình đặt
+Hàng không đúng mô tả
+Thiếu phụ kiện
+Thiếu sạc trong hộp
+Thiếu quà tặng
+{SP} bị lỗi
+{SP} nhận về bị vỡ
+! {SP} giao sai màu rồi shop
+Shop giao thiếu {SP}

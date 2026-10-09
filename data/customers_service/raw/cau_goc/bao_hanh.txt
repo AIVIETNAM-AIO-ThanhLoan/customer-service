@@ -1,0 +1,94 @@
+{SP@dien_tu} bảo hành bao lâu
+Bảo hành ở đâu vậy shop
+Mình muốn gửi {SP@dien_tu} đi bảo hành
+Thủ tục bảo hành thế nào
+Sản phẩm của mình còn bảo hành không
+Bảo hành có mất phí không
+Mình mất hóa đơn có bảo hành được không
+{SP@dien_tu} dùng 3 tháng thì bị lỗi, bảo hành thế nào
+Bảo hành mất bao lâu thì nhận lại máy
+Kiểm tra giúp mình thời hạn bảo hành đơn {DH}
+Shop có trung tâm bảo hành ở {TINH} không
+Rơi vỡ có được bảo hành không
+Bảo hành 1 đổi 1 trong bao lâu
+Máy mình gửi bảo hành 2 tuần rồi chưa có tin
+Kích hoạt bảo hành điện tử thế nào
+Phụ kiện đi kèm có được bảo hành không
+Mình muốn mua thêm gói bảo hành mở rộng
+Tem bảo hành bị rách thì còn được bảo hành không
+Gửi bảo hành qua bưu điện được không shop
+! Bảo hành gì mà cả tháng chưa trả máy
+{SP@dien_tu} bị vào nước có bảo hành không
+Tra cứu bảo hành bằng số điện thoại {SDT} giúp mình
+Pin chai nhanh có nằm trong diện bảo hành không
+Bảo hành xong shop có gửi về tận nhà không
+Sản phẩm sửa bảo hành lần hai rồi vẫn lỗi
+Mình ở tỉnh thì bảo hành kiểu gì
+Hàng tặng kèm có bảo hành không
+Trong lúc chờ bảo hành shop có cho mượn máy không
+Bảo hành chính hãng hay bảo hành tại shop
+{SP@dien_tu} mua hơn 1 năm rồi, sửa có tính phí không
+Phiếu bảo hành của mình bị mất
+Tình trạng bảo hành của {SP@dien_tu} mình gửi tuần trước sao rồi
+Lỗi do nhà sản xuất thì đổi máy mới không
+Điều kiện từ chối bảo hành là gì
+Shop nhận bảo hành những ngày nào trong tuần
+Mình cần bảo hành tai nghe bị mất tiếng một bên sau 4 tháng dùng
+Gửi bảo hành thì ai chịu phí ship
+! Mang đi bảo hành mà nhân viên bảo không nhận, vô lý
+Thời gian bảo hành tính từ ngày mua hay ngày kích hoạt
+{SP@dien_tu} đơn {DH} còn hạn bảo hành không ạ
+Bảo hành có cần mang theo hộp không
+Máy bảo hành về bị xước thêm thì sao shop
+Mình muốn đổi địa chỉ nhận máy sau bảo hành
+Sạc bị nóng bất thường sau 2 tháng, bảo hành giúp mình
+Bảo hành rơi vỡ gói mở rộng giá bao nhiêu
+Trung tâm bảo hành báo hết linh kiện, mình phải chờ đến bao giờ
+Shop xem giúp máy mình gửi bảo hành số {SDT} xong chưa
+Hết bảo hành thì shop có nhận sửa không
+Màn hình bị ám vàng sau nửa năm có được bảo hành không
+Bảo hành cho hàng sale có khác gì không
+Mình muốn đăng ký bảo hành cho {SP@dien_tu} vừa mua
+Loa dùng được 5 tháng thì rè, mình mang ra đâu bảo hành
+Bảo hành
+Bảo hành thế nào
+Bảo hành bao lâu
+Bảo hành mấy tháng
+Có bảo hành không
+Được bảo hành không shop
+Bảo hành kiểu gì
+Bảo hành ở đâu
+Mình muốn bảo hành
+Em cần bảo hành sản phẩm
+Gửi bảo hành thế nào
+Mang đi bảo hành ở đâu
+Còn bảo hành không
+Hết bảo hành chưa
+Kiểm tra bảo hành giúp mình
+Tra bảo hành đơn {DH}
+Đơn {DH} còn bảo hành không
+Bảo hành đơn {DH} giúp mình
+Check bảo hành số {SDT}
+Bảo hành có tốn tiền không
+Bảo hành lâu không
+Bảo hành mấy ngày xong
+Bảo hành xong chưa shop
+Máy bảo hành của mình xong chưa
+! Bảo hành lâu quá
+! Gửi bảo hành cả tháng không trả
+Dùng mấy tháng thì hư, bảo hành được không
+Dùng nửa năm bị lỗi có bảo hành không
+Mua 8 tháng rồi còn bảo hành không
+Hư do mình làm rơi có bảo hành không
+Bị nước vào có bảo hành không
+Đổi mới hay sửa khi bảo hành
+Bảo hành là đổi mới luôn hả shop
+Có bảo hành tận nhà không
+Chế độ bảo hành ra sao
+Chính sách bảo hành thế nào
+{SP@dien_tu} bảo hành mấy tháng
+{SP@dien_tu} có bảo hành không
+{SP@dien_tu} hư rồi, bảo hành giúp
+Bảo hành {SP@dien_tu} ở đâu
+Mình gửi {SP@dien_tu} bảo hành tuần trước, xong chưa
+{SP@dien_tu} hết bảo hành thì sửa bao nhiêu tiền

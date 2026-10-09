@@ -1,0 +1,98 @@
+! Nhân viên tư vấn thái độ quá tệ
+! Shipper ăn nói hỗn với khách
+! Tôi muốn khiếu nại cách làm việc của shop
+! Shop lừa đảo à, quảng cáo một đằng bán một nẻo
+! Tôi sẽ báo lên cơ quan bảo vệ người tiêu dùng
+! Gọi tổng đài cả chục lần không ai nghe máy
+! Nhân viên hứa gọi lại mà không thấy đâu
+! Làm ăn thiếu uy tín, mình sẽ đánh giá 1 sao
+! Shipper ném hàng trước cửa rồi bỏ đi
+! Mình phản ánh ba lần rồi mà không ai giải quyết
+! Dịch vụ chăm sóc khách hàng quá kém
+! Nhân viên trả lời cộc lốc, thiếu tôn trọng khách
+! Tôi yêu cầu gặp quản lý để khiếu nại
+! Shop làm việc tắc trách, đổ lỗi cho khách
+! Shipper đòi thêm tiền ngoài phí ship
+! Bị nhân viên cúp máy ngang khi đang nói
+! Thất vọng tràn trề với cách shop xử lý
+! Tôi sẽ đăng lên mạng cho mọi người biết bộ mặt của shop
+! Hỗ trợ kiểu gì mà đùn đẩy hết người này sang người khác
+! Shop coi thường khách hàng quá
+! Treo đầu dê bán thịt chó, quảng cáo sai sự thật
+! Shipper tự ý ký nhận thay tôi
+! Mình bị nhân viên xúc phạm qua điện thoại
+! Tôi đòi bồi thường vì shop làm trễ việc của tôi
+! Lần cuối cùng tôi mua ở đây, quá tệ
+! Nhân viên cửa hàng phân biệt đối xử với khách
+! Nói dối khách hàng, bảo có hàng mà nhận tiền xong báo hết
+! Shop chặn tin nhắn của tôi sau khi nhận tiền
+! Mình cần shop giải thích rõ ràng, đừng trả lời vòng vo nữa
+! Tôi sẽ kiện shop ra tòa nếu không giải quyết
+! Phục vụ kém mà còn thách thức khách
+! Shipper giao hàng mà chửi khách vì gọi lâu ra
+! Tư vấn sai làm mình mua nhầm, giờ không ai chịu trách nhiệm
+! Shop bán hàng xong là bỏ mặc khách
+! Tôi phản đối cách xử lý đơn {DH}, quá vô trách nhiệm
+! Nhân viên bảo hành nói chuyện như đuổi khách
+! Mình yêu cầu shop xin lỗi công khai
+! Chăm sóc khách hàng như thế này thì ai dám mua lần sau
+! Shipper lấy tiền thừa không trả lại
+! Khiếu nại từ tuần trước đến giờ không ai phản hồi
+! Tôi rất bức xúc với thái độ của bạn nhân viên tên Lan
+! Shop gian dối giá, tăng giá rồi mới giảm
+! Bị tính tiền sai mà nhân viên còn cãi lại khách
+! Ticket của tôi bị đóng trong khi chưa giải quyết gì
+! Cửa hàng làm ăn bố láo, tôi yêu cầu được trả lời thỏa đáng
+! Mình gửi email phản ánh mấy lần đều bị lờ đi
+! Nhân viên giao hàng dọa nạt khi mình từ chối nhận
+! Shop thu thập số điện thoại của tôi rồi để lộ cho bên quảng cáo
+! Hứa đền bù rồi nuốt lời
+! Tôi muốn tố cáo nhân viên nhận tiền riêng của khách
+! Quá thất vọng, tôi yêu cầu shop có câu trả lời chính thức
+! Bộ phận hỗ trợ làm việc quá thiếu chuyên nghiệp
+! Tôi muốn khiếu nại
+! Mình cần khiếu nại
+! Khiếu nại shop
+! Tôi muốn phản ánh
+! Mình muốn phản ánh nhân viên
+! Phản ánh thái độ shipper
+! Nhân viên thái độ
+! Nhân viên láo
+! Nhân viên thiếu lịch sự
+! Thái độ phục vụ quá kém
+! Shipper thái độ lồi lõm
+! Shipper mất dạy
+! Shop làm ăn chán thế
+! Làm ăn kiểu gì vậy
+! Dịch vụ tệ
+! Quá tệ
+! Tệ hết chỗ nói
+! Thất vọng quá
+! Bực mình thật sự
+! Mình rất bực
+! Lừa đảo
+! Shop lừa đảo
+! Lừa khách à
+! Bán hàng gian dối
+! Mất uy tín
+! Không bao giờ quay lại
+! Tẩy chay shop này
+! Sẽ đánh giá 1 sao
+! Tôi sẽ báo công an
+! Mình sẽ kiện
+! Tôi sẽ tố cáo shop
+! Không ai giải quyết cho tôi
+! Sao không ai trả lời tôi
+! Nhắn mãi không ai rep
+! Gọi không ai nghe
+! Bị bơ từ hôm qua tới giờ
+! Hỏi 5 lần 7 lượt không ai thèm trả lời
+! Mình không chấp nhận cách giải quyết này
+! Giải quyết kiểu gì vô lý vậy
+! Yêu cầu shop bồi thường
+! Tôi cần gặp quản lý ngay
+! Cho tôi gặp sếp của bạn
+! Shop thiếu trách nhiệm
+! Coi khách như con nợ
+! Nhân viên nói chuyện trống không với khách
+! Bị nhân viên mắng

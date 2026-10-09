@@ -1,0 +1,284 @@
+{
+  "_ghi_chu": "Định nghĩa nhóm vấn đề (intent) cho chatbot CSKH của một shop online bán đồ điện tử và phụ kiện. 'xu_ly' cho biết bot làm gì sau khi nhận diện: bot_tra_loi = trả lời từ kho FAQ; tao_ticket = thu thập đủ thông tin rồi tạo ticket; chuyen_nhan_vien = chuyển ngay cho người.",
+  "slots": {
+    "ma_don_hang": {
+      "mo_ta": "Mã đơn hàng, dạng DH + 8 chữ số",
+      "regex": "(?i)\\bDH\\d{8}\\b",
+      "cau_hoi": "Bạn cho mình xin mã đơn hàng (dạng DH + 8 chữ số) nhé?"
+    },
+    "so_dien_thoai": {
+      "mo_ta": "Số điện thoại Việt Nam 10 số",
+      "regex": "(?<!\\d)(?:\\+84|0)(?:3|5|7|8|9)\\d{8}(?!\\d)",
+      "cau_hoi": "Bạn cho mình xin số điện thoại đặt hàng nhé?"
+    },
+    "email": {
+      "mo_ta": "Địa chỉ email",
+      "regex": "[\\w.+-]+@[\\w-]+(?:\\.[\\w-]+)+",
+      "cau_hoi": "Bạn cho mình xin email đăng ký tài khoản nhé?"
+    },
+    "ma_giam_gia": {
+      "mo_ta": "Mã giảm giá: chữ in hoa và số, 5-12 ký tự, có ít nhất một chữ cái. Regex này dễ bắt nhầm chữ viết hoa bất kỳ (khách gõ CAPS), nên chỉ áp dụng khi nhóm vấn đề là khuyen_mai, và nên đối chiếu với danh sách mã đang phát hành trong database.",
+      "regex": "\\b(?=[A-Z0-9]*[A-Z])(?!DH\\d{8}\\b)(?!\\d+(?:GB|TB|MB|W|MAH)\\b)[A-Z0-9]{5,12}\\b",
+      "cau_hoi": "Bạn đang dùng mã giảm giá nào vậy?"
+    },
+    "ten_san_pham": {
+      "mo_ta": "Tên sản phẩm, dò theo danh sách trong lexicon.json",
+      "regex": null,
+      "cau_hoi": "Bạn đang hỏi về sản phẩm nào vậy?"
+    },
+    "ly_do": {
+      "mo_ta": "Lý do (văn bản tự do)",
+      "regex": null,
+      "cau_hoi": "Bạn cho mình biết lý do được không?"
+    },
+    "mo_ta_van_de": {
+      "mo_ta": "Mô tả chi tiết vấn đề (văn bản tự do)",
+      "regex": null,
+      "cau_hoi": "Bạn mô tả giúp mình cụ thể vấn đề đang gặp nhé?"
+    },
+    "hinh_anh": {
+      "mo_ta": "Ảnh chụp sản phẩm / kiện hàng",
+      "regex": null,
+      "cau_hoi": "Bạn gửi giúp mình ảnh chụp sản phẩm và kiện hàng nhé?"
+    },
+    "noi_dung_thay_doi": {
+      "mo_ta": "Thông tin muốn thay đổi (địa chỉ mới, số điện thoại mới, màu, số lượng...)",
+      "regex": null,
+      "cau_hoi": "Bạn muốn thay đổi thông tin nào và đổi thành gì?"
+    },
+    "khu_vuc": {
+      "mo_ta": "Tỉnh / thành phố, dò theo danh sách trong lexicon.json",
+      "regex": null,
+      "cau_hoi": "Bạn nhận hàng ở tỉnh/thành phố nào?"
+    }
+  },
+  "intents": [
+    {
+      "ten": "chao_hoi",
+      "nhan": "Chào hỏi",
+      "mo_ta": "Khách mở đầu cuộc trò chuyện, chưa nêu vấn đề.",
+      "xu_ly": "bot_tra_loi",
+      "uu_tien": "thap",
+      "slot_bat_buoc": [],
+      "slot_tuy_chon": []
+    },
+    {
+      "ten": "cam_on_tam_biet",
+      "nhan": "Cảm ơn / tạm biệt",
+      "mo_ta": "Khách cảm ơn hoặc kết thúc cuộc trò chuyện.",
+      "xu_ly": "bot_tra_loi",
+      "uu_tien": "thap",
+      "slot_bat_buoc": [],
+      "slot_tuy_chon": []
+    },
+    {
+      "ten": "tra_cuu_don_hang",
+      "nhan": "Tra cứu đơn hàng",
+      "mo_ta": "Khách hỏi trạng thái, vị trí, mã vận đơn của đơn hàng (giọng trung tính, chưa phàn nàn trễ).",
+      "xu_ly": "bot_tra_loi",
+      "uu_tien": "thap",
+      "slot_bat_buoc": [
+        "ma_don_hang"
+      ],
+      "slot_tuy_chon": [
+        "so_dien_thoai"
+      ]
+    },
+    {
+      "ten": "giao_hang_cham",
+      "nhan": "Giao hàng chậm / chưa nhận được",
+      "mo_ta": "Khách phàn nàn đơn giao trễ, đứng im, báo đã giao nhưng chưa nhận.",
+      "xu_ly": "tao_ticket",
+      "uu_tien": "cao",
+      "slot_bat_buoc": [
+        "ma_don_hang"
+      ],
+      "slot_tuy_chon": [
+        "so_dien_thoai",
+        "mo_ta_van_de"
+      ]
+    },
+    {
+      "ten": "thay_doi_don_hang",
+      "nhan": "Thay đổi thông tin đơn hàng",
+      "mo_ta": "Khách muốn sửa địa chỉ, số điện thoại, người nhận, sản phẩm, thời gian giao của đơn chưa giao.",
+      "xu_ly": "tao_ticket",
+      "uu_tien": "trung_binh",
+      "slot_bat_buoc": [
+        "ma_don_hang",
+        "noi_dung_thay_doi"
+      ],
+      "slot_tuy_chon": []
+    },
+    {
+      "ten": "huy_don_hang",
+      "nhan": "Hủy đơn hàng",
+      "mo_ta": "Khách muốn hủy đơn hoặc hỏi về việc hủy đơn.",
+      "xu_ly": "tao_ticket",
+      "uu_tien": "trung_binh",
+      "slot_bat_buoc": [
+        "ma_don_hang",
+        "ly_do"
+      ],
+      "slot_tuy_chon": []
+    },
+    {
+      "ten": "doi_tra_hang",
+      "nhan": "Đổi / trả hàng",
+      "mo_ta": "Khách đã nhận hàng và muốn đổi hoặc trả, hoặc hỏi chính sách đổi trả.",
+      "xu_ly": "tao_ticket",
+      "uu_tien": "trung_binh",
+      "slot_bat_buoc": [
+        "ma_don_hang",
+        "ly_do"
+      ],
+      "slot_tuy_chon": [
+        "hinh_anh"
+      ]
+    },
+    {
+      "ten": "hoan_tien",
+      "nhan": "Hoàn tiền",
+      "mo_ta": "Khách hỏi về tiến độ, số tiền, hình thức hoàn tiền.",
+      "xu_ly": "tao_ticket",
+      "uu_tien": "cao",
+      "slot_bat_buoc": [
+        "ma_don_hang"
+      ],
+      "slot_tuy_chon": [
+        "mo_ta_van_de"
+      ]
+    },
+    {
+      "ten": "thanh_toan",
+      "nhan": "Thanh toán / hóa đơn",
+      "mo_ta": "Lỗi thanh toán, bị trừ tiền, hình thức thanh toán, trả góp, hóa đơn.",
+      "xu_ly": "tao_ticket",
+      "uu_tien": "cao",
+      "slot_bat_buoc": [
+        "mo_ta_van_de"
+      ],
+      "slot_tuy_chon": [
+        "ma_don_hang"
+      ]
+    },
+    {
+      "ten": "hang_loi_sai_thieu",
+      "nhan": "Hàng lỗi / sai / thiếu",
+      "mo_ta": "Khách báo hàng nhận được bị hỏng, vỡ, sai mẫu, thiếu món hoặc thiếu phụ kiện.",
+      "xu_ly": "tao_ticket",
+      "uu_tien": "cao",
+      "slot_bat_buoc": [
+        "ma_don_hang",
+        "mo_ta_van_de",
+        "hinh_anh"
+      ],
+      "slot_tuy_chon": []
+    },
+    {
+      "ten": "tai_khoan",
+      "nhan": "Tài khoản / đăng nhập",
+      "mo_ta": "Quên mật khẩu, không đăng nhập được, OTP, đổi thông tin tài khoản, tài khoản bị khóa.",
+      "xu_ly": "tao_ticket",
+      "uu_tien": "trung_binh",
+      "slot_bat_buoc": [
+        "so_dien_thoai"
+      ],
+      "slot_tuy_chon": [
+        "email",
+        "mo_ta_van_de"
+      ]
+    },
+    {
+      "ten": "khuyen_mai",
+      "nhan": "Khuyến mãi / mã giảm giá",
+      "mo_ta": "Hỏi chương trình khuyến mãi, mã giảm giá không dùng được, voucher, điểm thưởng.",
+      "xu_ly": "bot_tra_loi",
+      "uu_tien": "thap",
+      "slot_bat_buoc": [],
+      "slot_tuy_chon": [
+        "ma_giam_gia",
+        "ma_don_hang"
+      ]
+    },
+    {
+      "ten": "thong_tin_san_pham",
+      "nhan": "Thông tin sản phẩm",
+      "mo_ta": "Hỏi giá, tồn kho, màu sắc, thông số, độ tương thích, tư vấn chọn sản phẩm.",
+      "xu_ly": "bot_tra_loi",
+      "uu_tien": "thap",
+      "slot_bat_buoc": [
+        "ten_san_pham"
+      ],
+      "slot_tuy_chon": []
+    },
+    {
+      "ten": "bao_hanh",
+      "nhan": "Bảo hành",
+      "mo_ta": "Hỏi thời hạn, thủ tục, địa điểm, tiến độ bảo hành.",
+      "xu_ly": "tao_ticket",
+      "uu_tien": "trung_binh",
+      "slot_bat_buoc": [
+        "ten_san_pham",
+        "mo_ta_van_de"
+      ],
+      "slot_tuy_chon": [
+        "ma_don_hang",
+        "so_dien_thoai"
+      ]
+    },
+    {
+      "ten": "phi_va_thoi_gian_giao",
+      "nhan": "Phí và thời gian giao hàng",
+      "mo_ta": "Câu hỏi về chính sách giao hàng trước khi mua: phí ship, thời gian, khu vực, đơn vị vận chuyển.",
+      "xu_ly": "bot_tra_loi",
+      "uu_tien": "thap",
+      "slot_bat_buoc": [],
+      "slot_tuy_chon": [
+        "khu_vuc"
+      ]
+    },
+    {
+      "ten": "khieu_nai",
+      "nhan": "Khiếu nại dịch vụ",
+      "mo_ta": "Khách bức xúc về thái độ nhân viên, shipper, cách giải quyết, hoặc tố shop gian dối.",
+      "xu_ly": "chuyen_nhan_vien",
+      "uu_tien": "khan_cap",
+      "slot_bat_buoc": [
+        "mo_ta_van_de"
+      ],
+      "slot_tuy_chon": [
+        "ma_don_hang"
+      ]
+    },
+    {
+      "ten": "gap_nhan_vien",
+      "nhan": "Yêu cầu gặp nhân viên",
+      "mo_ta": "Khách muốn nói chuyện với người thật hoặc xin số tổng đài.",
+      "xu_ly": "chuyen_nhan_vien",
+      "uu_tien": "trung_binh",
+      "slot_bat_buoc": [],
+      "slot_tuy_chon": []
+    },
+    {
+      "ten": "thong_tin_cua_hang",
+      "nhan": "Thông tin cửa hàng",
+      "mo_ta": "Hỏi địa chỉ, chi nhánh, giờ mở cửa, kênh chính thức của shop.",
+      "xu_ly": "bot_tra_loi",
+      "uu_tien": "thap",
+      "slot_bat_buoc": [],
+      "slot_tuy_chon": [
+        "khu_vuc"
+      ]
+    },
+    {
+      "ten": "ngoai_pham_vi",
+      "nhan": "Ngoài phạm vi",
+      "mo_ta": "Nội dung không liên quan đến mua hàng, hoặc việc bot không xử lý (tuyển dụng, hợp tác...).",
+      "xu_ly": "bot_tra_loi",
+      "uu_tien": "thap",
+      "slot_bat_buoc": [],
+      "slot_tuy_chon": []
+    }
+  ]
+}

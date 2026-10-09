@@ -1,0 +1,98 @@
+Đơn hàng của mình đang ở đâu rồi shop?
+Cho mình kiểm tra tình trạng đơn {DH} với
+Shop kiểm tra giúp em đơn {DH} đi đến đâu rồi ạ
+Mình muốn tra cứu đơn hàng
+Đơn {DH} đã được gửi đi chưa shop
+Cho em xin mã vận đơn của đơn {DH}
+Đơn của mình hôm nay có giao không ạ
+Khi nào thì mình nhận được đơn {DH} vậy
+Shop ơi đơn em đặt hôm qua đã xác nhận chưa
+Mình đặt hàng tối qua, shop đã lên đơn chưa ạ
+Check giúp mình đơn {DH}
+Đơn hàng {DH} đang ở trạng thái nào vậy shop
+Mình muốn xem đơn hàng đã đóng gói chưa
+Cho mình hỏi đơn của số {SDT} đang ở đâu
+Đơn em đang ở kho nào rồi ạ
+Dự kiến ngày nào đơn {DH} tới nơi vậy shop
+Mình có thể theo dõi đơn hàng ở đâu
+Làm sao để xem hành trình đơn hàng vậy shop
+Shop gửi đơn {DH} qua đơn vị vận chuyển nào thế
+Đơn mình shipper đã lấy hàng chưa ạ
+Kiểm tra giùm đơn đặt bằng số điện thoại {SDT}
+Em vừa đặt {SP}, shop xác nhận đơn giúp em
+Đơn {DH} bao giờ giao tới ạ
+Mình đặt {SP} hôm thứ hai, giờ đơn tới đâu rồi shop
+Cho mình biết tình trạng đơn hàng mới nhất với
+Tra giúp mình đơn hàng mã {DH}
+Đơn hàng của em đã rời kho chưa shop ơi
+Hôm nay shipper có phát đơn {DH} không shop
+Mình muốn biết đơn hàng đang vận chuyển hay vẫn chờ xử lý
+Shop cho mình xin link theo dõi đơn hàng
+Ad check đơn {DH} giúp mình nha
+Đơn {DH} tới bưu cục chưa ạ
+Mình chưa thấy tin nhắn xác nhận đơn, shop kiểm tra giúp
+Đơn hàng em đặt trên web đã đặt thành công chưa ạ
+Tình trạng đơn {DH}?
+Cho hỏi đơn {DH} đang giao hay chưa
+Mình đặt {SP} sáng nay, khi nào shop gửi hàng
+Đơn em có kịp giao trước cuối tuần không shop
+Shop xem giúp đơn {DH} dự kiến giao ngày nào
+Mã vận đơn của mình là gì vậy shop
+Mình quên mã đơn rồi, tra theo số {SDT} được không
+Đơn hàng mình đặt hôm kia đã bàn giao cho vận chuyển chưa
+Cho em hỏi đơn {DH} shipper nào giao vậy ạ
+Em muốn kiểm tra đơn hàng của em
+Đơn {DH} đã tới {TINH} chưa shop
+Mình cần biết đơn hàng đang nằm ở đâu để sắp xếp người nhận
+Xem giúp mình đơn {SP} đã xuất kho chưa
+Bao lâu nữa thì đơn {DH} tới tay mình
+Shop cập nhật giúp mình tiến độ đơn hàng với
+Mình đặt 2 đơn, shop kiểm tra giúp đơn {DH} trước nhé
+Đơn của mình có đi cùng một kiện không shop
+Trạng thái đơn ghi đang xử lý nghĩa là sao vậy shop
+Đơn {DH} ghi đang vận chuyển, vậy mai tới không ạ
+Kiểm tra đơn hàng giúp tôi, mã {DH}
+Đơn mình tới đâu rồi
+Đơn {DH} đâu rồi shop
+Đơn em sao rồi ạ
+Cho mình xin tình trạng đơn
+Xem giúp đơn {DH}
+Kiểm tra đơn {DH} giùm
+Đơn {DH} đi chưa
+Đơn em gửi chưa shop
+Shop gửi hàng cho mình chưa
+Hàng mình đặt đã đi chưa ạ
+Mã đơn {DH}, shop xem giúp đang ở đâu
+Mình muốn biết khi nào nhận được hàng
+Khoảng mấy giờ thì shipper giao đơn {DH}
+Hôm nay đơn mình có tới không shop
+Mai đơn {DH} tới chưa ạ
+Đơn mình dự kiến mấy ngày nữa tới
+Shop ơi check đơn giúp em, số {SDT}
+Tra đơn theo số điện thoại {SDT} giúp mình
+Em không nhớ mã đơn, shop tìm theo số {SDT} nhé
+Đơn hàng {DH} đã xác nhận chưa ạ
+Đơn {DH} shop đã đóng hàng chưa
+Shop đã bàn giao đơn {DH} cho bên vận chuyển chưa
+Mình cần mã vận đơn để tự tra
+Cho mình mã tracking của đơn {DH}
+Đơn của mình do hãng nào giao vậy
+Lịch trình đơn {DH} thế nào rồi shop
+Đơn {DH} hiện tại ở đâu ạ
+Hàng mình về tới {TINH} chưa
+Đơn đặt {SP} hôm qua đã lên đơn chưa
+Mình đặt {SP} rồi, bao giờ có hàng
+Đơn mình có giao trong tuần này không
+Shop xem giúp đơn hàng mới nhất của mình
+Mình vừa đặt xong, khi nào shop xác nhận
+Em muốn hỏi về đơn hàng đang giao
+Đơn này bao giờ shipper gọi vậy shop
+Shop cho hỏi đơn {DH} ngày mai nhận được không
+Mình đi vắng cuối tuần, đơn {DH} có tới trước thứ sáu không
+Tra cứu vận đơn giúp mình
+Đơn hàng số {DH} đang được xử lý tới bước nào
+Thông tin đơn hàng {DH}
+Đơn em đặt 2 hôm trước, giờ đang ở đâu shop
+Shop ơi đơn của em tới bưu cục gần nhà chưa
+Cho mình biết ngày giao dự kiến
+Mình hỏi thăm đơn {DH} chút
