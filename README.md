@@ -1,6 +1,5 @@
 # Trợ lý chăm sóc khách hàng (RAG)
 
-> Dự án này trước đây có tiêu đề `git-basic-v3`.
 
 Chatbot chăm sóc khách hàng cho shop đồ điện tử và phụ kiện online. Bot trả lời dựa trên kho FAQ, chuyển cho nhân viên khi cần, và có hai giao diện: trang khách hàng và trang nhân viên.
 
