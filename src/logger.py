@@ -4,13 +4,10 @@ Ghi lại mọi query/response vào bảng query_logs (Postgres) để phục v�
 đánh giá accuracy, và theo dõi độ ổn định của hệ thống theo thời gian.
 """
 
-from src.db import connect, init_schema
+from src.db import connect
 
 
 class QueryLogger:
-    def __init__(self):
-        init_schema()
-
     def log(self, query: str, source: str, confidence, response: str, latency_ms: float):
         with connect() as conn:
             conn.execute(

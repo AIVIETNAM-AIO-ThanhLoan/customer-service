@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import { chat, customerReplies, logout, me, uploadImage } from "./api.js";
+import { chat, chatMessages, customerAttachmentUrl, logout, me, uploadImage } from "./api.js";
 import "./customer.css";
 
 const GREETING = "Xin chào! Mình là trợ lý của shop. Bạn cần hỗ trợ gì ạ?";
+const HANDOFF_NOTE = "Nhân viên đang hỗ trợ bạn. Vui lòng chờ trong giây lát.";
 const IMAGE_TYPES = ["image/jpeg", "image/png", "image/gif", "image/webp"];
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024; // khớp với giới hạn ở backend
 
@@ -14,37 +15,13 @@ const IDEAS = [
   { badge: "NV", title: "Gặp nhân viên", text: "Tôi muốn gặp nhân viên" },
 ];
 
-// Mã phiên lưu trong trình duyệt để nhân viên và khách có cùng một cuộc trò chuyện
-function newSessionId() {
-  return crypto.randomUUID();
-}
-
-function getSessionId() {
-  try {
-    let id = localStorage.getItem("chat_session_id");
-    if (!id) {
-      id = newSessionId();
-      localStorage.setItem("chat_session_id", id);
-    }
-    return id;
-  } catch {
-    return newSessionId();
-  }
-}
-
-function saveSessionId(id) {
-  try {
-    localStorage.setItem("chat_session_id", id);
-  } catch {
-    // Trình duyệt chặn bộ nhớ: phiên vẫn chạy trong trang hiện tại
-  }
-}
-
-const initialMessages = () => [{ role: "bot", text: GREETING }];
+// Tin từ server có id; tin chỉ hiện trên trang này (đang gửi, lỗi, ghi chú) có key riêng
+const BUBBLE_CLASS = { customer: "user", bot: "bot", staff: "staff" };
+let localKey = 0;
+const local = (kind, text, extra = {}) => ({ key: `local-${++localKey}`, kind, text, ...extra });
 
 export default function Customer() {
-  const [sessionId, setSessionId] = useState(getSessionId);
-  const [messages, setMessages] = useState(initialMessages);
+  const [messages, setMessages] = useState([]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -52,17 +29,54 @@ export default function Customer() {
   const [customer, setCustomer] = useState(undefined);
   const [pending, setPending] = useState(null);
   const fileRef = useRef(null);
-  const lastReplyId = useRef(0);
+  const lastId = useRef(0);
   const bottomRef = useRef(null);
 
-  const hasUserMessage = messages.some((m) => m.role === "user");
+  const hasUserMessage = messages.some((m) => m.sender === "customer" || m.kind === "pending");
 
-  // Chỉ chat khi đã đăng nhập
+  // Thêm tin từ server, bỏ qua tin đã có (lần hỏi định kỳ có thể trả lại tin vừa gửi)
+  function addServerMessages(incoming, replaceKey) {
+    for (const m of incoming) lastId.current = Math.max(lastId.current, m.id);
+    setMessages((list) => {
+      const base = replaceKey ? list.filter((m) => m.key !== replaceKey) : list;
+      const seen = new Set(base.filter((m) => m.id).map((m) => m.id));
+      return [...base, ...incoming.filter((m) => !seen.has(m.id))];
+    });
+  }
+
   useEffect(() => {
     me()
       .then((r) => setCustomer(r.customer))
       .catch(() => setCustomer(null));
   }, []);
+
+  // Đã đăng nhập: tải lịch sử, rồi hỏi định kỳ để nhận tin mới của nhân viên
+  useEffect(() => {
+    if (!customer) return;
+    let stopped = false;
+    lastId.current = 0;
+    setMessages([]);
+    chatMessages(0)
+      .then((r) => !stopped && addServerMessages(r.messages))
+      .catch((err) => !stopped && setMessages([local("error", `Không tải được lịch sử: ${err.message}`)]));
+
+    const timer = setInterval(async () => {
+      try {
+        const r = await chatMessages(lastId.current);
+        if (!stopped && r.messages.length) addServerMessages(r.messages);
+      } catch {
+        // Mất mạng tạm thời: thử lại ở lần sau
+      }
+    }, 4000);
+    return () => {
+      stopped = true;
+      clearInterval(timer);
+    };
+  }, [customer]);
+
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages, busy]);
 
   async function doLogout() {
     setMenuOpen(false);
@@ -73,31 +87,8 @@ export default function Customer() {
     }
   }
 
-  // Hỏi định kỳ xem nhân viên có trả lời không
-  useEffect(() => {
-    const timer = setInterval(async () => {
-      try {
-        const { replies } = await customerReplies(sessionId, lastReplyId.current);
-        if (replies.length) {
-          lastReplyId.current = replies[replies.length - 1].id;
-          setMessages((m) => [
-            ...m,
-            ...replies.map((r) => ({ role: "staff", text: r.text })),
-          ]);
-        }
-      } catch {
-        // Mất mạng tạm thời: thử lại ở lần sau
-      }
-    }, 4000);
-    return () => clearInterval(timer);
-  }, [sessionId]);
-
-  useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages, busy]);
-
   function showError(text) {
-    setMessages((m) => [...m, { role: "error", text }]);
+    setMessages((m) => [...m, local("error", text)]);
   }
 
   // Ảnh được chọn nhưng chưa gửi: { file, url } với url là bản xem trước
@@ -118,50 +109,27 @@ export default function Customer() {
 
   async function send(text) {
     const content = text.trim();
-    if (busy || (!content && !pending)) return;
+    const image = pending;
+    if (busy || (!content && !image)) return;
     setInput("");
+    setPending(null);
 
-    if (pending) {
-      const { file, url } = pending;
-      setPending(null);
-      setMessages((m) => [...m, { role: "user", text: content, image: url }]);
-      setBusy(true);
-      try {
-        // Bot không đọc được ảnh nên ảnh được chuyển cho nhân viên
-        const res = await uploadImage(sessionId, file, content);
-        if (res.response) {
-          setMessages((m) => [...m, { role: "bot", text: res.response, escalated: true }]);
-        } else {
-          setMessages((m) =>
-            m[m.length - 1]?.role === "handoff" ? m : [...m, { role: "handoff", text: "Nhân viên đang hỗ trợ bạn. Vui lòng chờ trong giây lát." }]
-          );
-        }
-      } catch (err) {
-        showError(`Không gửi được ảnh: ${err.message}`);
-      } finally {
-        setBusy(false);
-      }
-      return;
-    }
-
-    setMessages((m) => [...m, { role: "user", text: content }]);
+    // Hiện ngay tin đang gửi; khi server trả về thì thay bằng tin thật (có id)
+    const draft = local("pending", content, { image: image?.url });
+    setMessages((m) => [...m, draft]);
     setBusy(true);
     try {
-      const res = await chat(sessionId, content);
-      if (res.response) {
-        setMessages((m) => [
-          ...m,
-          { role: "bot", text: res.response, escalated: res.source === "ESCALATE_TO_HUMAN" },
-        ]);
-      } else {
-        // Nhân viên đang xử lý: bot không trả lời, chỉ báo để khách biết tin đã tới nơi
-        setMessages((m) =>
-          m[m.length - 1]?.role === "handoff" ? m : [...m, { role: "handoff", text: "Nhân viên đang hỗ trợ bạn. Vui lòng chờ trong giây lát." }]
-        );
+      const res = image ? await uploadImage(image.file, content) : await chat(content);
+      addServerMessages(res.messages, draft.key);
+      if (res.source === "STAFF_HANDOFF") {
+        // Nhân viên đang xử lý: bot im lặng, chỉ báo một lần để khách biết tin đã tới nơi
+        setMessages((m) => (m[m.length - 1]?.kind === "note" ? m : [...m, local("note", HANDOFF_NOTE)]));
       }
     } catch (err) {
-      setMessages((m) => [...m, { role: "error", text: `Không gửi được: ${err.message}` }]);
+      setMessages((m) => m.filter((x) => x.key !== draft.key));
+      showError(`Không gửi được: ${err.message}`);
     } finally {
+      if (image) URL.revokeObjectURL(image.url);
       setBusy(false);
     }
   }
@@ -169,16 +137,6 @@ export default function Customer() {
   function onSubmit(e) {
     e.preventDefault();
     send(input);
-  }
-
-  // Bắt đầu cuộc trò chuyện mới: phiên mới, lịch sử trên màn hình được xóa
-  function newChat() {
-    const id = newSessionId();
-    saveSessionId(id);
-    lastReplyId.current = 0;
-    setSessionId(id);
-    setMessages(initialMessages());
-    setMenuOpen(false);
   }
 
   function goBack() {
@@ -232,20 +190,9 @@ export default function Customer() {
             </button>
             {menuOpen && (
               <div className="cs-menu" role="menu">
-                {customer ? (
-                  <>
-                    <p className="cs-menu-info">{customer.full_name}<br /><small>{customer.email}</small></p>
-                    <button type="button" role="menuitem" onClick={doLogout}>
-                      Đăng xuất
-                    </button>
-                  </>
-                ) : (
-                  <button type="button" role="menuitem" onClick={() => (window.location.href = "/login")}>
-                    Đăng nhập / Tạo tài khoản
-                  </button>
-                )}
-                <button type="button" role="menuitem" onClick={newChat}>
-                  Cuộc trò chuyện mới
+                <p className="cs-menu-info">{customer.full_name}<br /><small>{customer.email}</small></p>
+                <button type="button" role="menuitem" onClick={doLogout}>
+                  Đăng xuất
                 </button>
               </div>
             )}
@@ -255,20 +202,33 @@ export default function Customer() {
         <main className="cs-body">
           {!hasUserMessage && (
             <section className="cs-hero">
-              <h2>Xin chào!<br />Mình giúp gì được cho bạn?</h2>
+              <h2>Xin chào {customer.full_name}!<br />Mình giúp gì được cho bạn?</h2>
               <p>Trợ lý đã sẵn sàng</p>
             </section>
           )}
 
           <div className="cs-thread">
-            {messages.map((m, i) => (
-              <div key={i} className={`cs-bubble ${m.role}`}>
-                {m.role === "staff" && <span className="cs-label">Nhân viên</span>}
-                {m.image && <img className="cs-img" src={m.image} alt="Ảnh đã gửi" />}
-                {m.text && <p>{m.text}</p>}
-                {m.escalated && <span className="cs-note">Đã chuyển cho nhân viên hỗ trợ</span>}
-              </div>
-            ))}
+            <div className="cs-bubble bot"><p>{GREETING}</p></div>
+            {messages.map((m) =>
+              m.id ? (
+                <div key={m.id} className={`cs-bubble ${BUBBLE_CLASS[m.sender]}`}>
+                  {m.sender === "staff" && <span className="cs-label">Nhân viên</span>}
+                  {m.attachments.map((a) => (
+                    <img key={a.id} className="cs-img" src={customerAttachmentUrl(a.id)} alt={a.filename} />
+                  ))}
+                  {m.text && <p>{m.text}</p>}
+                </div>
+              ) : m.kind === "pending" ? (
+                <div key={m.key} className="cs-bubble user cs-sending">
+                  {m.image && <img className="cs-img" src={m.image} alt="Ảnh đang gửi" />}
+                  {m.text && <p>{m.text}</p>}
+                </div>
+              ) : (
+                <div key={m.key} className={`cs-bubble ${m.kind === "note" ? "handoff" : "error"}`}>
+                  <p>{m.text}</p>
+                </div>
+              )
+            )}
             {busy && (
               <div className="cs-bubble bot cs-typing" aria-label="Đang trả lời">
                 <span /><span /><span />

@@ -10,7 +10,7 @@ import {
 } from "./api.js";
 
 // Mã ngắn để nhận ra khách: mỗi khách có một session_id cố định trong trình duyệt
-const customerTag = (sessionId) => `Khách ${sessionId.slice(0, 8)}`;
+const customerTag = (sessionId) => (sessionId ? `Khách ${sessionId.slice(0, 8)}` : "Khách");
 
 const timeText = (iso) =>
   new Date(iso).toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
@@ -163,7 +163,7 @@ export default function Staff() {
                 <strong>#{t.id} · {t.customer_name || customerTag(t.session_id)}</strong>
                 {t.staff_unread && <span className="new-badge">Mới</span>}
               </span>
-              <span className="ticket-preview">{t.question}</span>
+              <span className="ticket-preview">{t.preview || "(chưa có tin nhắn)"}</span>
               <small>{new Date(t.last_activity_at).toLocaleString("vi-VN")}</small>
             </button>
           ))}
@@ -186,17 +186,6 @@ export default function Staff() {
                 <button className="secondary" onClick={close}>Đóng ticket</button>
               </div>
               <div className="thread">
-                <div className="bubble user">
-                  <span className="label">Khách · {timeText(detail.created_at)}</span>
-                  {detail.attachments.map((att) => (
-                    <AttachmentImage key={att.id} token={token} att={att} />
-                  ))}
-                  {detail.question !== "[Khách gửi ảnh]" && <p>{detail.question}</p>}
-                </div>
-                <div className="bubble bot">
-                  <span className="label">Bot · {timeText(detail.created_at)}</span>
-                  <p>{detail.bot_response}</p>
-                </div>
                 {detail.messages.map((m) => (
                   <div
                     key={m.id}
@@ -205,7 +194,10 @@ export default function Staff() {
                     <span className="label">
                       {m.sender === "customer" ? "Khách" : m.sender === "bot" ? "Bot" : "Bạn"} · {timeText(m.created_at)}
                     </span>
-                    <p>{m.text}</p>
+                    {m.attachments.map((att) => (
+                      <AttachmentImage key={att.id} token={token} att={att} />
+                    ))}
+                    {m.text && <p>{m.text}</p>}
                   </div>
                 ))}
               </div>

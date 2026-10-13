@@ -10,7 +10,9 @@ Chatbot chăm sóc khách hàng cho shop đồ điện tử và phụ kiện onl
 - **Giờ hiện tại**: trả giờ theo múi giờ Việt Nam từ đồng hồ hệ thống.
 - **Ngoài phạm vi**: từ chối lịch sự.
 - **Chuyển nhân viên**: khi khách yêu cầu gặp người thật, hoặc khi câu hỏi chứa dữ liệu cá nhân (SĐT, email, CCCD, số thẻ) hoặc nội dung vi phạm chính sách. Hệ thống tạo ticket để nhân viên trả lời.
-- **Trang nhân viên**: xem danh sách ticket, đọc hội thoại, trả lời và đóng ticket. Khách hàng nhận được trả lời trên trang của mình.
+- **Tài khoản khách hàng**: khách phải đăng ký, đăng nhập mới chat được. Mỗi tài khoản có một cuộc trò chuyện duy nhất, lịch sử được giữ khi tải lại trang hoặc đổi thiết bị.
+- **Gửi ảnh**: khách gửi ảnh JPEG, PNG, GIF, WebP (tối đa 5 MB); ảnh được chuyển cho nhân viên.
+- **Trang nhân viên**: xem danh sách cuộc trò chuyện cần hỗ trợ (tin chưa đọc in đậm), đọc toàn bộ lịch sử, trả lời và đóng. Khi nhân viên đã trả lời, bot im lặng cho đến khi đóng; khách nhắn lại sau khi đóng thì cuộc trò chuyện được mở lại.
 - **Ghi log**: mọi câu hỏi và nguồn trả lời được ghi vào Postgres (bảng `query_logs`).
 
 ## Kiến trúc
@@ -23,7 +25,7 @@ viên (/staff)                             │   ├─ router.py   (LLM chọn 
                                           │   ├─ retrievers.py (TF-IDF dự phòng)
                                           │   ├─ llm.py      (gọi DeepSeek)
                                           │   └─ logger.py   (ghi log Postgres)
-                                          └── Postgres (Docker): tickets, ticket_messages, query_logs
+                                          └── Postgres (Docker): customers, tickets, ticket_messages, attachments, query_logs
 ```
 
 Luồng xử lý một câu hỏi:
@@ -83,13 +85,10 @@ cp .env.example .env          # rồi điền giá trị thật
 docker compose up -d db       # chờ đến khi container ở trạng thái healthy
 ```
 
-Lần đầu chạy, bảng được tạo tự động khi backend khởi động. Nếu có dữ liệu SQLite cũ trong `logs/`, chuyển một lần:
+Schema được quản lý bằng migration trong thư mục `migrations/` (file `.sql` đánh số). Backend tự áp dụng migration mới khi khởi động; có thể chạy tay bằng `make migrate`. Các file đã chạy được ghi trong bảng `schema_migrations`.
 
-```bash
-./.venv/bin/python scripts/migrate_sqlite_to_pg.py
-```
+Thay đổi schema: thêm file mới (ví dụ `0003_ten_thay_doi.sql`), không sửa file đã chạy. Nên chạy `make backup` trước khi áp dụng migration lên dữ liệu thật.
 
-Script dừng nếu bảng đã có dữ liệu, nên chạy lại an toàn. File SQLite gốc không bị xóa.
 Dữ liệu Postgres nằm trong volume Docker `pgdata`; `make reset-db` sẽ xóa volume này (có xác nhận).
 
 ### 5. Chạy toàn bộ bằng Docker
@@ -135,7 +134,7 @@ Sau đó mở:
 - Khách hàng: http://localhost:5173/
 - Nhân viên: http://localhost:5173/staff (đăng nhập bằng `STAFF_TOKEN`)
 
-Giao diện nhân viên tự làm mới danh sách ticket mỗi 5 giây. Trang khách hỏi trả lời mới mỗi 4 giây. Hai trang phải được mở trên cùng một trình duyệt để khách nhận được trả lời, vì mã phiên lưu trong `localStorage`.
+Giao diện nhân viên tự làm mới danh sách mỗi 5 giây. Trang khách hỏi tin mới mỗi 4 giây. Cuộc trò chuyện gắn với tài khoản khách, nên khách thấy lịch sử và trả lời của nhân viên trên bất kỳ thiết bị nào đã đăng nhập.
 
 ### Build frontend
 
@@ -147,6 +146,7 @@ cd frontend && npm run build
 
 | Lệnh | Mục đích | Cần mạng/API |
 |---|---|---|
+| `make test` | Chạy toàn bộ test tự động (API, tài khoản, cuộc trò chuyện, ảnh, migration) trên một database tạm | Không, nhưng cần Postgres đang chạy |
 | `./.venv/bin/python scripts/eval_retrieval.py` | Đánh giá TF-IDF dự phòng trên câu kiểm tra của FAQ | Không |
 | `./.venv/bin/python scripts/eval_router.py` | Đánh giá LLM router trên câu kiểm tra và câu ngoài phạm vi | Có (DeepSeek) |
 | `./.venv/bin/python scripts/test_deepseek_key.py` | Kiểm tra khóa DeepSeek | Có (DeepSeek) |
@@ -159,10 +159,14 @@ Chạy `eval_router.py` sau mỗi lần sửa prompt hoặc thêm mục FAQ. Lư
 .
 ├── backend/                  API FastAPI
 │   ├── main.py               các endpoint /api/chat và /api/staff/...
-│   └── tickets.py            lưu và truy vấn ticket (Postgres)
+│   ├── tickets.py            cuộc trò chuyện của khách (mỗi tài khoản một dòng tickets)
+│   ├── accounts.py           tài khoản khách, băm mật khẩu, phiên đăng nhập
+│   ├── auth_routes.py        endpoint /api/auth/...
+│   └── attachments.py        kiểm tra ảnh tải lên
 ├── frontend/                 giao diện React + Vite
 │   └── src/
 │       ├── Customer.jsx      trang khách hàng
+│       ├── Auth.jsx          đăng nhập, tạo tài khoản
 │       ├── Staff.jsx         trang nhân viên
 │       └── api.js            gọi API
 ├── src/                      logic chatbot
@@ -172,12 +176,16 @@ Chạy `eval_router.py` sau mỗi lần sửa prompt hoặc thêm mục FAQ. Lư
 │   ├── retrievers.py         TF-IDF dự phòng
 │   ├── safety.py             phát hiện rủi ro
 │   ├── clock.py              giờ hiện tại
-│   ├── llm.py                gọi DeepSeek và prompt
-│   └── logger.py             ghi log
+│   ├── llm.py                gọi DeepSeek
+│   ├── logger.py             ghi log
+│   ├── db.py                 kết nối Postgres
+│   └── migrate.py            chạy migration
+├── migrations/               schema database, mỗi file chạy một lần
+├── tests/                    test tự động (pytest)
 ├── scripts/                  đánh giá và kiểm tra thủ công
 ├── data/customers_service/
 │   └── kb/faq.json           kho FAQ mà bot dùng để trả lời
-├── logs/                     SQLite cũ, chỉ dùng để chuyển dữ liệu (không còn được code đọc)
+├── backups/                  bản sao lưu từ `make backup` (không commit)
 ├── requirements.txt
 └── .env                      khóa API và mật khẩu (không commit)
 ```
@@ -200,20 +208,30 @@ Thư mục `data/customers_service/` còn các file nguồn và file phục vụ
 
 | Method | Đường dẫn | Mô tả |
 |---|---|---|
-| POST | `/api/chat` | Khách gửi câu hỏi. Body: `{session_id, message}`. |
-| GET | `/api/chat/{session_id}/replies?after_id=0` | Khách nhận trả lời của nhân viên. |
+| POST | `/api/auth/register` | Tạo tài khoản. Body: `{email, full_name, phone?, password}`. |
+| POST | `/api/auth/login` | Đăng nhập. Body: `{email, password}`. |
+| POST | `/api/auth/logout` | Đăng xuất. |
+| GET | `/api/auth/me` | Tài khoản đang đăng nhập (`null` nếu chưa). |
+| POST | `/api/chat` | Khách gửi câu hỏi. Body: `{message}`. Trả về các tin vừa ghi. |
+| POST | `/api/chat/image` | Khách gửi ảnh (multipart: `file`, `message` tùy chọn). |
+| GET | `/api/chat/messages?after_id=0` | Lịch sử trò chuyện; `after_id` để chỉ lấy tin mới. |
+| GET | `/api/chat/attachments/{id}` | Ảnh trong cuộc trò chuyện của chính khách đó. |
 | GET | `/api/staff/login` | Kiểm tra mật khẩu nhân viên. |
-| GET | `/api/staff/tickets?status=open` | Danh sách ticket. |
-| GET | `/api/staff/tickets/{id}` | Chi tiết ticket và các tin nhắn. |
+| GET | `/api/staff/tickets?status=open` | Danh sách cuộc trò chuyện (`bot`, `open`, `closed`). |
+| GET | `/api/staff/tickets/{id}` | Chi tiết và toàn bộ tin nhắn. |
+| GET | `/api/staff/attachments/{id}` | Ảnh khách gửi. |
+| POST | `/api/staff/tickets/{id}/read` | Đánh dấu đã đọc. |
 | POST | `/api/staff/tickets/{id}/reply` | Nhân viên trả lời. Body: `{text}`. |
-| POST | `/api/staff/tickets/{id}/close` | Đóng ticket. |
+| POST | `/api/staff/tickets/{id}/close` | Đóng. |
 
-Các endpoint `/api/staff/...` cần header `X-Staff-Token`. Tài liệu tự động của FastAPI có tại http://localhost:8000/docs.
+Các endpoint `/api/chat/...` cần đăng nhập (cookie `cs_session`, do `/api/auth/login` đặt). Các endpoint `/api/staff/...` cần header `X-Staff-Token`. Tài liệu tự động của FastAPI có tại http://localhost:8000/docs.
 
 ## Bảo mật
 
+- Mật khẩu khách lưu dạng băm `scrypt`; token phiên lưu dạng băm SHA-256, gửi qua cookie `HttpOnly`. Khi chạy sau HTTPS, đặt `COOKIE_SECURE=true`.
+- Cuộc trò chuyện được xác định theo tài khoản đang đăng nhập ở phía server; khách không đọc hay ghi được vào cuộc trò chuyện của khách khác (có test kiểm tra).
 - Mật khẩu nhân viên là một mật khẩu dùng chung, không có tài khoản riêng. Chỉ phù hợp chạy nội bộ.
-- Không có HTTPS và không giới hạn số request. Cần thêm trước khi đưa ra internet.
+- Không có HTTPS và không giới hạn số request (kể cả đăng nhập). Cần thêm trước khi đưa ra internet.
 - Log và ticket lưu nguyên văn câu hỏi, kể cả số điện thoại hoặc email nếu khách gõ vào. Cần cân nhắc trước khi dùng thật.
 - Không commit `.env`. File này đã có trong `.gitignore`.
 
@@ -225,7 +243,8 @@ Các endpoint `/api/staff/...` cần header `X-Staff-Token`. Tài liệu tự đ
 | Trang nhân viên báo 503 | Chưa đặt `STAFF_TOKEN` trong `.env`, hoặc chưa khởi động lại uvicorn sau khi sửa `.env`. |
 | Trang nhân viên báo 401 | Sai mật khẩu. |
 | Bot trả lời "Lỗi API DeepSeek" hoặc "Lỗi kết nối LLM" | Kiểm tra `DEEPSEEK_API_KEY`, chạy `scripts/test_deepseek_key.py`. |
-| Khách không thấy trả lời của nhân viên | Mở sai trình duyệt hoặc cửa sổ ẩn (khác mã phiên), hoặc chờ thêm vài giây. |
+| Khách không thấy trả lời của nhân viên | Chờ thêm vài giây (trang hỏi tin mới mỗi 4 giây), hoặc kiểm tra khách đang đăng nhập đúng tài khoản. |
+| `make test` báo không kết nối được Postgres | Chạy `make up` hoặc `docker compose up -d db` trước. |
 | `ModuleNotFoundError` | Chưa cài `requirements.txt` vào `.venv`, hoặc chạy lệnh bằng Python hệ thống thay vì `./.venv/bin/...`. |
 
 ## Giấy phép

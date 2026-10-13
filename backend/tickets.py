@@ -1,161 +1,165 @@
 """
-Ticket hỗ trợ: mỗi khách (session) chỉ có một cuộc trò chuyện, tức một ticket.
+Cuộc trò chuyện của khách hàng: mỗi tài khoản có đúng một dòng tickets chứa toàn bộ tin nhắn.
 
-- Khi cần người thật, ticket được mở. Nhân viên trả lời thì bot tạm dừng (bot_paused),
-  mọi tin của khách chỉ đi tới nhân viên cho đến khi ticket đóng.
-- Khi khách nhắn lại sau khi ticket đã đóng, chính ticket đó được mở lại, kèm toàn bộ lịch sử.
+Server xác định cuộc trò chuyện theo customer_id của tài khoản đang đăng nhập, không theo dữ liệu
+trình duyệt gửi lên, nên khách này không đọc hay ghi được vào cuộc trò chuyện của khách khác.
+
+Trạng thái (cột status):
+- bot    : chỉ bot trả lời; nhân viên không thấy trong danh sách.
+- open   : cần nhân viên, hoặc nhân viên đang xử lý. Khi nhân viên đã trả lời (bot_paused),
+           bot im lặng và mọi tin của khách chỉ đi tới nhân viên.
+- closed : nhân viên đã đóng. Tin nhắn mới của khách mở lại chính cuộc trò chuyện này.
 """
 
-from psycopg import errors as pg_errors
+from src.db import connect
 
-from src.db import connect, init_schema
-
-
-def init_db() -> None:
-    # Bảng ticket nằm trong cùng schema với query_logs (src/db.py)
-    init_schema()
+_MESSAGE_COLUMNS = "id, sender, text, created_at"
 
 
-def _insert_attachment(conn, ticket_id: int, filename: str, content_type: str, data: bytes) -> None:
-    conn.execute(
-        "INSERT INTO attachments (ticket_id, filename, content_type, size_bytes, data) "
-        "VALUES (%s, %s, %s, %s, %s)",
-        (ticket_id, filename, content_type, len(data), data),
-    )
+def _with_attachments(conn, messages: list[dict]) -> list[dict]:
+    """Gắn danh sách ảnh (chỉ thông tin, không kèm dữ liệu) vào từng tin nhắn."""
+    by_message: dict[int, list[dict]] = {}
+    if messages:
+        rows = conn.execute(
+            "SELECT id, message_id, filename, content_type FROM attachments "
+            "WHERE message_id = ANY(%s) ORDER BY id",
+            ([m["id"] for m in messages],),
+        ).fetchall()
+        for row in rows:
+            by_message.setdefault(row.pop("message_id"), []).append(row)
+    for m in messages:
+        m["attachments"] = by_message.get(m["id"], [])
+    return messages
 
 
-def paused_ticket_id(session_id: str) -> int | None:
-    """Trả về ticket đang mở mà bot đang bị tạm dừng vì nhân viên đã trả lời, nếu có."""
+def _lock_conversation(conn, customer_id: int) -> dict:
+    """Lấy (hoặc tạo) cuộc trò chuyện của khách và khóa dòng đến hết transaction."""
+    query = "SELECT id, status, bot_paused FROM tickets WHERE customer_id = %s FOR UPDATE"
+    row = conn.execute(query, (customer_id,)).fetchone()
+    if row is None:
+        # ON CONFLICT: hai yêu cầu đầu tiên cùng lúc chỉ tạo một dòng
+        conn.execute(
+            "INSERT INTO tickets (customer_id, status) VALUES (%s, 'bot') "
+            "ON CONFLICT (customer_id) DO NOTHING",
+            (customer_id,),
+        )
+        row = conn.execute(query, (customer_id,)).fetchone()
+    return row
+
+
+def _insert_message(conn, ticket_id: int, sender: str, text: str) -> dict:
+    return conn.execute(
+        f"INSERT INTO ticket_messages (ticket_id, sender, text) VALUES (%s, %s, %s) "
+        f"RETURNING {_MESSAGE_COLUMNS}",
+        (ticket_id, sender, text),
+    ).fetchone()
+
+
+def is_bot_paused(customer_id: int) -> bool:
+    """True khi nhân viên đang xử lý cuộc trò chuyện của khách, nên bot không được trả lời."""
     with connect() as conn:
         row = conn.execute(
-            "SELECT id FROM tickets WHERE session_id = %s AND status = 'open' AND bot_paused",
-            (session_id,),
+            "SELECT 1 FROM tickets WHERE customer_id = %s AND status = 'open' AND bot_paused",
+            (customer_id,),
         ).fetchone()
-        return row["id"] if row else None
+        return row is not None
 
 
-def add_customer_message(
-    ticket_id: int,
-    text: str,
-    customer_id: int | None = None,
-    attachment: tuple[str, str, bytes] | None = None,
-) -> int:
-    """Ghi tin của khách vào ticket đang bị tạm dừng bot. Bot không trả lời."""
-    with connect() as conn:
-        conn.execute(
-            "INSERT INTO ticket_messages (ticket_id, sender, text) VALUES (%s, 'customer', %s)",
-            (ticket_id, text),
-        )
-        conn.execute(
-            "UPDATE tickets SET staff_unread = true, last_activity_at = now(), "
-            "customer_id = COALESCE(customer_id, %s) WHERE id = %s",
-            (customer_id, ticket_id),
-        )
-        if attachment is not None:
-            filename, content_type, data = attachment
-            _insert_attachment(conn, ticket_id, filename, content_type, data)
-    return ticket_id
-
-
-def record_turn(
-    session_id: str,
+def add_turn(
+    customer_id: int,
     customer_text: str,
-    bot_text: str,
-    escalate: bool,
+    bot_text: str | None = None,
+    needs_staff: bool = False,
     attachment: tuple[str, str, bytes] | None = None,
-    customer_id: int | None = None,
-) -> int | None:
+) -> dict:
     """
-    Ghi một lượt hỏi-đáp của bot vào ticket của khách và trả về ticket_id.
+    Ghi một lượt của khách (và câu trả lời của bot, nếu có) vào cuộc trò chuyện.
 
-    - Ticket đang mở: thêm tin khách và tin bot, đánh dấu chưa đọc.
-    - Ticket đã đóng gần nhất: mở lại đúng ticket đó, giữ nguyên lịch sử.
-    - Chưa có ticket nào: chỉ tạo mới khi cần nhân viên (escalate) hoặc có ảnh.
-    - Trả về None khi không cần ticket (câu hỏi FAQ bình thường, chưa có ticket).
+    needs_staff: lượt này cần nhân viên (khách yêu cầu, câu hỏi nhạy cảm, hoặc có ảnh).
+    attachment: (tên file, content type, dữ liệu) của ảnh gửi kèm tin của khách.
+    Trả về trạng thái mới và các tin vừa ghi, để giao diện hiển thị ngay.
     """
-    # Hai yêu cầu cùng lúc có thể cùng tạo ticket; ràng buộc unique làm một bên thất bại,
-    # khi đó thử lại để gộp vào ticket vừa được tạo.
-    try:
-        return _record_turn(session_id, customer_text, bot_text, escalate, attachment, customer_id)
-    except pg_errors.UniqueViolation:
-        return _record_turn(session_id, customer_text, bot_text, escalate, attachment, customer_id)
-
-
-def _record_turn(
-    session_id: str,
-    customer_text: str,
-    bot_text: str,
-    escalate: bool,
-    attachment: tuple[str, str, bytes] | None,
-    customer_id: int | None,
-) -> int | None:
     with connect() as conn:
-        open_ticket = conn.execute(
-            "SELECT id FROM tickets WHERE session_id = %s AND status = 'open'",
-            (session_id,),
-        ).fetchone()
+        conv = _lock_conversation(conn, customer_id)
+        ticket_id = conv["id"]
 
-        if open_ticket is not None:
-            ticket_id = open_ticket["id"]
+        # Đã đóng thì mở lại chính cuộc trò chuyện này; cần nhân viên thì chuyển sang open
+        if conv["status"] == "closed" or needs_staff:
+            status = "open"
         else:
-            closed_ticket = conn.execute(
-                "SELECT id FROM tickets WHERE session_id = %s AND status = 'closed' "
-                "ORDER BY id DESC LIMIT 1",
-                (session_id,),
-            ).fetchone()
-            if closed_ticket is not None:
-                # Khách nhắn lại sau khi đóng: mở lại đúng ticket cũ, bot trả lời lại từ đầu
-                ticket_id = closed_ticket["id"]
-                conn.execute(
-                    "UPDATE tickets SET status = 'open', bot_paused = false WHERE id = %s",
-                    (ticket_id,),
-                )
-            else:
-                if not escalate and attachment is None:
-                    return None
-                # Lượt đầu tiên của ticket: câu hỏi và trả lời của bot nằm ở cột tickets
-                ticket_id = conn.execute(
-                    "INSERT INTO tickets (session_id, question, bot_response, staff_unread, customer_id) "
-                    "VALUES (%s, %s, %s, true, %s) RETURNING id",
-                    (session_id, customer_text, bot_text, customer_id),
-                ).fetchone()["id"]
-                if attachment is not None:
-                    filename, content_type, data = attachment
-                    _insert_attachment(conn, ticket_id, filename, content_type, data)
-                return ticket_id
+            status = conv["status"]
 
-        conn.execute(
-            "INSERT INTO ticket_messages (ticket_id, sender, text) VALUES (%s, 'customer', %s), "
-            "(%s, 'bot', %s)",
-            (ticket_id, customer_text, ticket_id, bot_text),
-        )
-        # Khách đăng nhập sau khi đã chat thì gắn tài khoản vào ticket
-        conn.execute(
-            "UPDATE tickets SET staff_unread = true, last_activity_at = now(), "
-            "customer_id = COALESCE(customer_id, %s) WHERE id = %s",
-            (customer_id, ticket_id),
-        )
+        new_messages = [_insert_message(conn, ticket_id, "customer", customer_text)]
         if attachment is not None:
             filename, content_type, data = attachment
-            _insert_attachment(conn, ticket_id, filename, content_type, data)
-        return ticket_id
+            conn.execute(
+                "INSERT INTO attachments (ticket_id, message_id, filename, content_type, size_bytes, data) "
+                "VALUES (%s, %s, %s, %s, %s, %s)",
+                (ticket_id, new_messages[0]["id"], filename, content_type, len(data), data),
+            )
+        if bot_text:
+            new_messages.append(_insert_message(conn, ticket_id, "bot", bot_text))
+
+        conn.execute(
+            "UPDATE tickets SET status = %s, last_activity_at = now(), "
+            # Chỉ báo chưa đọc khi nhân viên nhìn thấy cuộc trò chuyện (trạng thái open)
+            " staff_unread = staff_unread OR %s, "
+            # Mở lại sau khi đóng: bot trả lời lại từ đầu
+            " bot_paused = CASE WHEN status = 'closed' THEN false ELSE bot_paused END "
+            "WHERE id = %s",
+            (status, status == "open", ticket_id),
+        )
+        return {
+            "ticket_id": ticket_id,
+            "status": status,
+            "messages": _with_attachments(conn, new_messages),
+        }
 
 
-def get_attachment(attachment_id: int) -> dict | None:
+def history(customer_id: int, after_id: int = 0) -> list[dict]:
+    """Tin nhắn trong cuộc trò chuyện của khách, sau after_id (0 là toàn bộ lịch sử)."""
     with connect() as conn:
-        return conn.execute(
-            "SELECT id, filename, content_type, data FROM attachments WHERE id = %s",
-            (attachment_id,),
-        ).fetchone()
+        messages = conn.execute(
+            "SELECT m.id, m.sender, m.text, m.created_at "
+            "FROM ticket_messages m JOIN tickets t ON t.id = m.ticket_id "
+            "WHERE t.customer_id = %s AND m.id > %s "
+            "ORDER BY m.created_at, m.id",
+            (customer_id, after_id),
+        ).fetchall()
+        return _with_attachments(conn, messages)
+
+
+def get_attachment(attachment_id: int, customer_id: int | None = None) -> dict | None:
+    """Lấy ảnh. Truyền customer_id để chỉ trả ảnh thuộc cuộc trò chuyện của khách đó."""
+    sql = (
+        "SELECT a.id, a.filename, a.content_type, a.data "
+        "FROM attachments a JOIN tickets t ON t.id = a.ticket_id WHERE a.id = %s"
+    )
+    params: tuple = (attachment_id,)
+    if customer_id is not None:
+        sql += " AND t.customer_id = %s"
+        params = (attachment_id, customer_id)
+    with connect() as conn:
+        return conn.execute(sql, params).fetchone()
 
 
 def list_tickets(status: str | None = None) -> list[dict]:
-    # Ticket chưa đọc lên đầu, sau đó theo hoạt động gần nhất.
-    # Kèm tên tài khoản để danh sách hiện đúng tên khách (None nếu khách chưa đăng nhập)
-    sql = (
-        "SELECT t.*, c.full_name AS customer_name, c.email AS customer_email "
-        "FROM tickets t LEFT JOIN customers c ON c.id = t.customer_id"
-    )
+    """Danh sách cho nhân viên: chưa đọc lên đầu, kèm tên khách và tin gần nhất của khách."""
+    sql = """
+        SELECT t.id, t.session_id, t.customer_id, t.status, t.staff_unread, t.bot_paused,
+               t.created_at, t.last_activity_at,
+               c.full_name AS customer_name, c.email AS customer_email,
+               last_msg.preview
+        FROM tickets t
+        LEFT JOIN customers c ON c.id = t.customer_id
+        LEFT JOIN LATERAL (
+            SELECT COALESCE(NULLIF(m.text, ''), '[Ảnh]') AS preview
+            FROM ticket_messages m
+            WHERE m.ticket_id = t.id AND m.sender = 'customer'
+            ORDER BY m.created_at DESC, m.id DESC
+            LIMIT 1
+        ) last_msg ON true
+    """
     params: tuple = ()
     if status:
         sql += " WHERE t.status = %s"
@@ -170,20 +174,18 @@ def get_ticket(ticket_id: int) -> dict | None:
         ticket = conn.execute("SELECT * FROM tickets WHERE id = %s", (ticket_id,)).fetchone()
         if ticket is None:
             return None
-        ticket["messages"] = conn.execute(
-            "SELECT * FROM ticket_messages WHERE ticket_id = %s ORDER BY id",
-            (ticket_id,),
-        ).fetchall()
+        ticket["messages"] = _with_attachments(
+            conn,
+            conn.execute(
+                f"SELECT {_MESSAGE_COLUMNS} FROM ticket_messages WHERE ticket_id = %s "
+                "ORDER BY created_at, id",
+                (ticket_id,),
+            ).fetchall(),
+        )
         ticket["customer"] = conn.execute(
-            "SELECT c.id, c.email, c.full_name, c.phone FROM customers c WHERE c.id = %s",
+            "SELECT id, email, full_name, phone FROM customers WHERE id = %s",
             (ticket["customer_id"],),
         ).fetchone()
-        # Chỉ trả thông tin ảnh, không kèm dữ liệu nhị phân; ảnh tải qua /api/attachments/{id}
-        ticket["attachments"] = conn.execute(
-            "SELECT id, filename, content_type, size_bytes, created_at "
-            "FROM attachments WHERE ticket_id = %s ORDER BY id",
-            (ticket_id,),
-        ).fetchall()
         return ticket
 
 
@@ -195,36 +197,22 @@ def mark_read(ticket_id: int) -> bool:
 
 def add_staff_reply(ticket_id: int, text: str) -> bool:
     with connect() as conn:
-        # Nhân viên đã trả lời: bot tạm dừng cho đến khi ticket đóng
+        # Nhân viên đã trả lời: bot tạm dừng cho đến khi đóng
         cur = conn.execute(
             "UPDATE tickets SET last_activity_at = now(), bot_paused = true WHERE id = %s",
             (ticket_id,),
         )
         if cur.rowcount == 0:
             return False
-        conn.execute(
-            "INSERT INTO ticket_messages (ticket_id, sender, text) VALUES (%s, 'staff', %s)",
-            (ticket_id, text),
-        )
+        _insert_message(conn, ticket_id, "staff", text)
         return True
 
 
 def close_ticket(ticket_id: int) -> bool:
     with connect() as conn:
         cur = conn.execute(
-            "UPDATE tickets SET status = 'closed', bot_paused = false WHERE id = %s", (ticket_id,)
+            "UPDATE tickets SET status = 'closed', bot_paused = false, staff_unread = false "
+            "WHERE id = %s",
+            (ticket_id,),
         )
         return cur.rowcount > 0
-
-
-def staff_replies_for_session(session_id: str, after_id: int = 0) -> list[dict]:
-    """Trả về các tin nhắn nhân viên gửi cho một phiên chat, sau after_id."""
-    sql = """
-        SELECT m.id, m.ticket_id, m.text, m.created_at
-        FROM ticket_messages m
-        JOIN tickets t ON t.id = m.ticket_id
-        WHERE t.session_id = %s AND m.sender = 'staff' AND m.id > %s
-        ORDER BY m.id
-    """
-    with connect() as conn:
-        return conn.execute(sql, (session_id, after_id)).fetchall()

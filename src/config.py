@@ -4,7 +4,6 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
     DEEPSEEK_API_KEY: str = ""
-    TAVILY_API_KEY: str = ""
     STAFF_TOKEN: str = ""  # mật khẩu đăng nhập trang nhân viên, bắt buộc đặt trong .env
 
     CONFIDENCE_THRESHOLD: float = 0.5

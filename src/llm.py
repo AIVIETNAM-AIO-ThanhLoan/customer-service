@@ -2,21 +2,6 @@ import requests
 from src.config import settings
 
 
-class PromptBuilder:
-
-    def build_guardrail_prompt(self, query: str, context: str, source: str) -> str:
-        return f"""[SYSTEM GUARDRAIL]
-Bạn là Trợ lý AI Hỗ trợ Khách hàng. BẮT BUỘC chỉ dùng BỐI CẢNH bên dưới để trả lời.
-Nếu không có thông tin trong BỐI CẢNH, hãy trả lời đúng cụm từ: "Rất tiếc, tôi không tìm thấy thông tin phù hợp."
-
-NGUỒN BỐI CẢNH: {source}
-BỐI CẢNH:
-{context}
-
-CÂU HỎI KHÁCH HÀNG: {query}
-CÂU TRẢ LỜI:"""
-
-
 class LLMClient:
 
     def __init__(self):
