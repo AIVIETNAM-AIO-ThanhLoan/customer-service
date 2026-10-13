@@ -77,6 +77,11 @@ def create_session(customer_id: int) -> str:
     token = secrets.token_urlsafe(32)
     expires = datetime.now(timezone.utc) + timedelta(days=SESSION_DAYS)
     with connect() as conn:
+        # Dọn các phiên đã hết hạn của khách này mỗi lần đăng nhập, để bảng không phình mãi
+        conn.execute(
+            "DELETE FROM customer_sessions WHERE customer_id = %s AND expires_at <= now()",
+            (customer_id,),
+        )
         conn.execute(
             "INSERT INTO customer_sessions (token_hash, customer_id, expires_at) VALUES (%s, %s, %s)",
             (_token_hash(token), customer_id, expires),

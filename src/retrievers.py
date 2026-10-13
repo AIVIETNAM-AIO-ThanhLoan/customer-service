@@ -1,10 +1,8 @@
-from abc import ABC, abstractmethod
 import json
 import unicodedata
 
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
-from tavily import TavilyClient
 
 from src.config import settings
 
@@ -15,14 +13,8 @@ def fold_vi(text: str) -> str:
     return "".join(c for c in text if unicodedata.category(c) != "Mn")
 
 
-class BaseRetriever(ABC):
-
-    @abstractmethod
-    def search(self, query: str) -> dict:
-        pass
-
-
-class InternalRetriever(BaseRetriever):
+class InternalRetriever:
+    """Tìm mục FAQ gần nhất bằng TF-IDF, dùng khi LLM router lỗi."""
 
     def __init__(self):
         self.threshold = settings.CONFIDENCE_THRESHOLD
@@ -59,28 +51,3 @@ class InternalRetriever(BaseRetriever):
             }
 
         return {"matched": False, "context": "", "confidence": round(best_score, 3)}
-
-
-class ExternalRetriever(BaseRetriever):
-
-    def __init__(self):
-        self.tavily = (
-            TavilyClient(api_key=settings.TAVILY_API_KEY)
-            if settings.TAVILY_API_KEY
-            else None
-        )
-
-    def search(self, query: str) -> dict:
-        if not self.tavily:
-            return {"matched": False, "error": "Thiếu TAVILY_API_KEY trong .env"}
-
-        try:
-            res = self.tavily.search(query=query, max_results=3)
-            results = res.get("results", [])
-            if not results:
-                return {"matched": False, "error": "Không có kết quả web"}
-
-            context = "\n".join([f"- {r['content']}" for r in results])
-            return {"matched": True, "context": context, "confidence": None}
-        except Exception as e:
-            return {"matched": False, "error": str(e)}

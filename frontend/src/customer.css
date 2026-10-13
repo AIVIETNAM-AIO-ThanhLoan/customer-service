@@ -498,3 +498,6 @@
 .cs-gate-body h2 { margin: 0; font-size: 22px; line-height: 1.3; }
 .cs-gate-body p { margin: 0 0 8px; color: var(--cs-muted); font-size: 14px; line-height: 1.5; }
 .cs-gate-btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+
+/* Tin đang gửi, chờ server xác nhận */
+.cs-sending { opacity: 0.6; }

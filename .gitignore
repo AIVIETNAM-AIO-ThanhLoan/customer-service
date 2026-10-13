@@ -6,3 +6,6 @@ __pycache__/
 logs/
 frontend/node_modules/
 frontend/dist/
+# Bản sao lưu database: chứa dữ liệu khách hàng
+backups/
+.pytest_cache/

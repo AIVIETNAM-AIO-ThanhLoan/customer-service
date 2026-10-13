@@ -1,6 +1,5 @@
 import time
 from src.clock import now_vn_text
-from src.llm import LLMClient, PromptBuilder
 from src.logger import QueryLogger
 from src.retrievers import InternalRetriever
 from src.router import CLOCK, ERROR, ESCALATE, NONE, FAQRouter
@@ -24,8 +23,6 @@ class ChatbotEngine:
     def __init__(self):
         self.faq_router = FAQRouter()
         self.internal_retriever = InternalRetriever()  # dự phòng khi LLM router lỗi
-        self.llm_client = LLMClient()
-        self.prompt_builder = PromptBuilder()
         self.logger = QueryLogger()
 
     def process_query(self, query: str) -> dict:
