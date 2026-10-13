@@ -1,7 +1,11 @@
+import Auth from "./Auth.jsx";
 import Customer from "./Customer.jsx";
 import Staff from "./Staff.jsx";
 
-// Hai trang: "/" cho khách hàng, "/staff" cho nhân viên
+// "/" cho khách hàng, "/login" cho đăng nhập/đăng ký, "/staff" cho nhân viên
 export default function App() {
-  return window.location.pathname.startsWith("/staff") ? <Staff /> : <Customer />;
+  const path = window.location.pathname;
+  if (path.startsWith("/staff")) return <Staff />;
+  if (path.startsWith("/login")) return <Auth />;
+  return <Customer />;
 }

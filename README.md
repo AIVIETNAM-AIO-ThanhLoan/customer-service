@@ -1,6 +1,5 @@
 # Trợ lý chăm sóc khách hàng (RAG)
 
-> Dự án này trước đây có tiêu đề `git-basic-v3`.
 
 Chatbot chăm sóc khách hàng cho shop đồ điện tử và phụ kiện online. Bot trả lời dựa trên kho FAQ, chuyển cho nhân viên khi cần, và có hai giao diện: trang khách hàng và trang nhân viên.
 
@@ -12,7 +11,7 @@ Chatbot chăm sóc khách hàng cho shop đồ điện tử và phụ kiện onl
 - **Ngoài phạm vi**: từ chối lịch sự.
 - **Chuyển nhân viên**: khi khách yêu cầu gặp người thật, hoặc khi câu hỏi chứa dữ liệu cá nhân (SĐT, email, CCCD, số thẻ) hoặc nội dung vi phạm chính sách. Hệ thống tạo ticket để nhân viên trả lời.
 - **Trang nhân viên**: xem danh sách ticket, đọc hội thoại, trả lời và đóng ticket. Khách hàng nhận được trả lời trên trang của mình.
-- **Ghi log**: mọi câu hỏi và nguồn trả lời được ghi vào SQLite.
+- **Ghi log**: mọi câu hỏi và nguồn trả lời được ghi vào Postgres (bảng `query_logs`).
 
 ## Kiến trúc
 
@@ -23,8 +22,8 @@ Trình duyệt nhân ───┘   /api/...          │   ├─ clock.py    (
 viên (/staff)                             │   ├─ router.py   (LLM chọn mục FAQ)
                                           │   ├─ retrievers.py (TF-IDF dự phòng)
                                           │   ├─ llm.py      (gọi DeepSeek)
-                                          │   └─ logger.py   (ghi log SQLite)
-                                          └── logs/tickets.db (ticket)
+                                          │   └─ logger.py   (ghi log Postgres)
+                                          └── Postgres (Docker): tickets, ticket_messages, query_logs
 ```
 
 Luồng xử lý một câu hỏi:
@@ -75,6 +74,43 @@ STAFF_TOKEN=mat-khau-nhan-vien-cua-ban
 | `STAFF_TOKEN` | Có | Mật khẩu đăng nhập trang nhân viên. Thiếu thì trang nhân viên trả lỗi 503. |
 | `LLM_MODEL` | Không | Mặc định `deepseek-flash`. |
 | `CONFIDENCE_THRESHOLD` | Không | Ngưỡng TF-IDF dự phòng, mặc định `0.5`. |
+| `POSTGRES_*`, `DATABASE_URL` | Không | Kết nối Postgres. Mặc định khớp với `docker-compose.yml` (cổng `5434`). Xem `.env.example`. |
+
+### 4. Postgres bằng Docker
+
+```bash
+cp .env.example .env          # rồi điền giá trị thật
+docker compose up -d db       # chờ đến khi container ở trạng thái healthy
+```
+
+Lần đầu chạy, bảng được tạo tự động khi backend khởi động. Nếu có dữ liệu SQLite cũ trong `logs/`, chuyển một lần:
+
+```bash
+./.venv/bin/python scripts/migrate_sqlite_to_pg.py
+```
+
+Script dừng nếu bảng đã có dữ liệu, nên chạy lại an toàn. File SQLite gốc không bị xóa.
+Dữ liệu Postgres nằm trong volume Docker `pgdata`; `make reset-db` sẽ xóa volume này (có xác nhận).
+
+### 5. Chạy toàn bộ bằng Docker
+
+Stack gồm ba service: `db` (Postgres), `backend` (FastAPI) và `frontend` (giao diện qua nginx, nginx chuyển `/api` sang backend).
+
+```bash
+make up        # build và chạy nền
+make ps        # trạng thái các container
+make logs s=backend
+make down      # dừng, giữ dữ liệu
+make help      # danh sách lệnh
+```
+
+| Địa chỉ | Dịch vụ |
+|---|---|
+| http://127.0.0.1:8080 | Trang khách hàng |
+| http://127.0.0.1:8080/staff | Trang nhân viên |
+| http://127.0.0.1:5434 | Postgres (kết nối từ máy local) |
+
+Cổng frontend đổi được bằng `FRONTEND_PORT` trong `.env`. Backend không mở cổng ra ngoài; mọi request đi qua nginx.
 
 ## Chạy hệ thống
 
@@ -123,7 +159,7 @@ Chạy `eval_router.py` sau mỗi lần sửa prompt hoặc thêm mục FAQ. Lư
 .
 ├── backend/                  API FastAPI
 │   ├── main.py               các endpoint /api/chat và /api/staff/...
-│   └── tickets.py            lưu và truy vấn ticket (SQLite)
+│   └── tickets.py            lưu và truy vấn ticket (Postgres)
 ├── frontend/                 giao diện React + Vite
 │   └── src/
 │       ├── Customer.jsx      trang khách hàng
@@ -141,7 +177,7 @@ Chạy `eval_router.py` sau mỗi lần sửa prompt hoặc thêm mục FAQ. Lư
 ├── scripts/                  đánh giá và kiểm tra thủ công
 ├── data/customers_service/
 │   └── kb/faq.json           kho FAQ mà bot dùng để trả lời
-├── logs/                     chatbot_logs.db, tickets.db (tự tạo khi chạy)
+├── logs/                     SQLite cũ, chỉ dùng để chuyển dữ liệu (không còn được code đọc)
 ├── requirements.txt
 └── .env                      khóa API và mật khẩu (không commit)
 ```
