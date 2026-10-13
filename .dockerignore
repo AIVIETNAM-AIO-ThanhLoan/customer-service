@@ -1,0 +1,22 @@
+# Không đưa bí mật, môi trường local, hoặc dữ liệu lớn vào build context
+.env
+.env.*
+!.env.example
+.git
+.gitignore
+.venv
+logs
+scripts
+docs
+**/__pycache__
+**/*.pyc
+**/.DS_Store
+**/node_modules
+**/dist
+**/*.db
+
+# Dữ liệu lớn chỉ dùng cho xử lý offline, backend không cần lúc chạy
+data/customers_service/raw
+data/customers_service/processed
+data/customers_service/public
+data/customers_service/reports

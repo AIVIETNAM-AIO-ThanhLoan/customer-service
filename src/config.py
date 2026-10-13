@@ -10,13 +10,31 @@ class Settings(BaseSettings):
     CONFIDENCE_THRESHOLD: float = 0.5
     LLM_MODEL: str = "deepseek-flash"
 
+    # Postgres chạy bằng docker compose; mặc định khớp với docker-compose.yml
+    POSTGRES_USER: str = "chatbot"
+    POSTGRES_PASSWORD: str = "chatbot"
+    POSTGRES_DB: str = "customer_service"
+    POSTGRES_HOST: str = "localhost"
+    POSTGRES_PORT: int = 5434
+    DATABASE_URL: str = ""  # nếu đặt, dùng thay cho các biến POSTGRES_* ở trên
+
+    # Đặt true khi chạy sau HTTPS để cookie đăng nhập chỉ gửi qua kết nối mã hóa
+    COOKIE_SECURE: bool = False
+
     BASE_DIR: Path = Path(__file__).resolve().parent.parent
     DATA_FAQ_PATH: Path = BASE_DIR / "data" / "customers_service" / "kb" / "faq.json"
-    LOGS_DB_PATH: Path = BASE_DIR / "logs" / "chatbot_logs.db"
-    TICKETS_DB_PATH: Path = BASE_DIR / "logs" / "tickets.db"
     model_config = SettingsConfigDict(
         env_file=".env", env_file_encoding="utf-8", extra="ignore"
     )
+
+    @property
+    def database_url(self) -> str:
+        if self.DATABASE_URL:
+            return self.DATABASE_URL
+        return (
+            f"postgresql://{self.POSTGRES_USER}:{self.POSTGRES_PASSWORD}"
+            f"@{self.POSTGRES_HOST}:{self.POSTGRES_PORT}/{self.POSTGRES_DB}"
+        )
 
 
 settings = Settings()
