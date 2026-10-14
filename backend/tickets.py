@@ -276,6 +276,23 @@ def close_ticket(ticket_id: int) -> bool:
         return cur.rowcount > 0
 
 
+def delete_ticket(ticket_id: int) -> str:
+    """
+    Xóa vĩnh viễn một cuộc trò chuyện cùng toàn bộ tin nhắn và ảnh (ON DELETE CASCADE).
+
+    Chỉ xóa được cuộc trò chuyện đã đóng, để không xóa nhầm khách đang được hỗ trợ.
+    Trả về "deleted", "not_found" hoặc "not_closed". Lần nhắn sau, khách bắt đầu cuộc trò chuyện mới.
+    """
+    with connect() as conn:
+        row = conn.execute("SELECT status FROM tickets WHERE id = %s FOR UPDATE", (ticket_id,)).fetchone()
+        if row is None:
+            return "not_found"
+        if row["status"] != "closed":
+            return "not_closed"
+        conn.execute("DELETE FROM tickets WHERE id = %s", (ticket_id,))
+        return "deleted"
+
+
 def reopen_ticket(ticket_id: int) -> bool:
     """Nhân viên mở lại để tiếp tục hỗ trợ. Bot vẫn trả lời cho đến khi nhân viên nhắn."""
     with connect() as conn:

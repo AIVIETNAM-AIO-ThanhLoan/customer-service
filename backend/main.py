@@ -218,6 +218,17 @@ def reply(ticket_id: int, body: ReplyIn):
     return {"ok": True}
 
 
+@app.delete("/api/staff/tickets/{ticket_id}", dependencies=[Depends(require_staff)])
+def delete(ticket_id: int):
+    """Xóa vĩnh viễn một cuộc trò chuyện đã đóng, kèm tin nhắn và ảnh."""
+    result = tickets.delete_ticket(ticket_id)
+    if result == "not_found":
+        raise HTTPException(status_code=404, detail="Không tìm thấy ticket")
+    if result == "not_closed":
+        raise HTTPException(status_code=409, detail="Chỉ xóa được cuộc trò chuyện đã đóng. Hãy đóng ticket trước.")
+    return {"ok": True}
+
+
 @app.post("/api/staff/tickets/{ticket_id}/reopen", dependencies=[Depends(require_staff)])
 def reopen(ticket_id: int):
     if not tickets.reopen_ticket(ticket_id):

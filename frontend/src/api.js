@@ -72,5 +72,8 @@ export const markTicketRead = (token, id) =>
 export const closeTicket = (token, id) =>
   request(`/staff/tickets/${id}/close`, { method: "POST", token });
 
+export const deleteTicket = (token, id) =>
+  request(`/staff/tickets/${id}`, { method: "DELETE", token });
+
 export const reopenTicket = (token, id) =>
   request(`/staff/tickets/${id}/reopen`, { method: "POST", token });
