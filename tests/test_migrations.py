@@ -47,7 +47,7 @@ def legacy_db(admin_url, monkeypatch):
 
 
 def test_0002_merges_tickets_and_moves_first_messages(legacy_db):
-    assert run_migrations() == ["0002_conversation_per_account"]
+    assert run_migrations() == ["0002_conversation_per_account", "0003_ticket_closed_at"]
 
     with psycopg.connect(legacy_db) as conn:
         tickets = conn.execute(
@@ -55,6 +55,9 @@ def test_0002_merges_tickets_and_moves_first_messages(legacy_db):
         ).fetchall()
         # Khách 1 còn đúng một cuộc trò chuyện: giữ ticket đang mở (#3)
         assert tickets == [(1, None, "closed", False, False), (3, 1, "open", True, True)]
+        # 0003: cuộc trò chuyện đã đóng từ trước có thời điểm đóng, cuộc đang mở thì không
+        closed_at = dict(conn.execute("SELECT id, closed_at IS NOT NULL FROM tickets").fetchall())
+        assert closed_at == {1: True, 3: False}
 
         messages = conn.execute(
             "SELECT sender, text FROM ticket_messages WHERE ticket_id = 3 ORDER BY created_at, id"

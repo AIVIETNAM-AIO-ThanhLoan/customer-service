@@ -9,8 +9,9 @@ import secrets
 import time
 from contextlib import asynccontextmanager
 from datetime import datetime
+from typing import Literal
 
-from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, UploadFile
+from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response
 from pydantic import BaseModel, Field
@@ -179,8 +180,15 @@ def staff_login():
 
 
 @app.get("/api/staff/tickets", dependencies=[Depends(require_staff)])
-def list_tickets(status: str | None = None):
-    return {"tickets": tickets.list_tickets(status)}
+def list_tickets(
+    status: Literal["bot", "open", "closed"] | None = None,
+    unread: bool = False,
+    q: str = Query(default="", max_length=100),
+    limit: int = Query(default=20, ge=1, le=100),
+    offset: int = Query(default=0, ge=0),
+):
+    rows, total = tickets.list_tickets(status, unread=unread, q=q, limit=limit, offset=offset)
+    return {"tickets": rows, "total": total, "counts": tickets.counts()}
 
 
 @app.get("/api/staff/tickets/{ticket_id}", dependencies=[Depends(require_staff)])
@@ -206,6 +214,13 @@ def mark_read(ticket_id: int):
 @app.post("/api/staff/tickets/{ticket_id}/reply", dependencies=[Depends(require_staff)])
 def reply(ticket_id: int, body: ReplyIn):
     if not tickets.add_staff_reply(ticket_id, body.text):
+        raise HTTPException(status_code=404, detail="Không tìm thấy ticket")
+    return {"ok": True}
+
+
+@app.post("/api/staff/tickets/{ticket_id}/reopen", dependencies=[Depends(require_staff)])
+def reopen(ticket_id: int):
+    if not tickets.reopen_ticket(ticket_id):
         raise HTTPException(status_code=404, detail="Không tìm thấy ticket")
     return {"ok": True}
 
