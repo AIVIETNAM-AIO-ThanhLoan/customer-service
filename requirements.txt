@@ -7,8 +7,10 @@ python-dotenv==1.2.3
 requests==2.34.2
 scikit-learn==1.9.0
 numpy==2.5.2
-tavily-python==0.8.1
 openai==3.13.0
+psycopg[binary]==3.3.6
+python-multipart==0.0.20
 
 # Chỉ cần khi chạy test/kiểm tra
 httpx==0.28.1
+pytest==9.1.1

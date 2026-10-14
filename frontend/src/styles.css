@@ -1,12 +1,10 @@
+/* Nền chung và trang đăng nhập nhân viên. Giao diện khách nằm ở customer.css, trang quản lý ở staff.css. */
 :root {
-  --bg: #f5f6f8;
+  --bg: #f4f6fa;
   --card: #ffffff;
   --text: #1d2330;
   --muted: #6b7280;
-  --accent: #2563eb;
-  --user: #2563eb;
-  --bot: #eef1f6;
-  --staff: #dcfce7;
+  --accent: #1d4ed8;
   --error: #b91c1c;
   --border: #e3e6eb;
 }
@@ -17,9 +15,6 @@
     --text: #e8ebf0;
     --muted: #9aa3b2;
     --accent: #60a5fa;
-    --user: #3b82f6;
-    --bot: #262c36;
-    --staff: #14532d;
     --error: #f87171;
     --border: #2c323c;
   }
@@ -30,9 +25,6 @@
   --text: #e8ebf0;
   --muted: #9aa3b2;
   --accent: #60a5fa;
-  --user: #3b82f6;
-  --bot: #262c36;
-  --staff: #14532d;
   --error: #f87171;
   --border: #2c323c;
 }
@@ -45,71 +37,23 @@ body {
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 button, input, textarea { font: inherit; }
-
-.page { min-height: 100vh; display: flex; flex-direction: column; }
-.topbar {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 14px 16px; background: var(--card); border-bottom: 1px solid var(--border);
-}
-.topbar h1 { font-size: 18px; margin: 0; }
-.count, .note, small { color: var(--muted); font-size: 13px; }
-
-/* Khung chat */
-.chat { flex: 1; padding: 16px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; max-width: 760px; width: 100%; margin: 0 auto; }
-.bubble { max-width: 80%; padding: 10px 14px; border-radius: 14px; background: var(--bot); }
-.bubble p { margin: 0; white-space: pre-wrap; line-height: 1.45; }
-.bubble.user { align-self: flex-end; background: var(--user); color: #fff; }
-.bubble.staff { align-self: flex-start; background: var(--staff); }
-.bubble.error { align-self: center; color: var(--error); background: transparent; }
-.bubble .label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
-.bubble .note { display: block; margin-top: 6px; }
-.typing { color: var(--muted); font-style: italic; }
-
-.composer {
-  display: flex; gap: 8px; padding: 12px 16px; background: var(--card);
-  border-top: 1px solid var(--border); max-width: 760px; width: 100%; margin: 0 auto;
-}
-.composer input, .login-card input {
-  flex: 1; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
-  background: var(--bg); color: var(--text);
-}
-button {
-  padding: 10px 16px; border: none; border-radius: 10px; background: var(--accent);
-  color: #fff; cursor: pointer;
-}
-button:disabled { opacity: 0.5; cursor: default; }
-button.secondary { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+small, .note { color: var(--muted); font-size: 13px; }
 
 /* Đăng nhập nhân viên */
+.page { min-height: 100vh; display: flex; flex-direction: column; }
 .login { align-items: center; justify-content: center; padding: 16px; }
 .login-card {
   width: 100%; max-width: 360px; background: var(--card); padding: 24px;
   border-radius: 14px; border: 1px solid var(--border); display: flex; flex-direction: column; gap: 12px;
 }
 .login-card h1 { font-size: 18px; margin: 0 0 4px; }
+.login-card input {
+  padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+  background: var(--bg); color: var(--text);
+}
+.login-card button {
+  padding: 10px 16px; border: none; border-radius: 10px; background: var(--accent);
+  color: #fff; cursor: pointer;
+}
+.login-card button:disabled { opacity: 0.5; cursor: default; }
 .error { color: var(--error); margin: 0; }
-.banner { padding: 8px 16px; }
-
-/* Trang nhân viên */
-.split { flex: 1; display: grid; grid-template-columns: 320px 1fr; min-height: 0; }
-.ticket-list { border-right: 1px solid var(--border); background: var(--card); overflow-y: auto; }
-.ticket-item {
-  display: flex; flex-direction: column; gap: 2px; width: 100%; text-align: left;
-  padding: 12px 16px; background: transparent; color: var(--text); border-radius: 0;
-  border-bottom: 1px solid var(--border);
-}
-.ticket-item span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ticket-item.active { background: var(--bot); }
-.ticket-detail { padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-.detail-head { display: flex; justify-content: space-between; align-items: center; }
-.detail-head h2 { font-size: 16px; margin: 0; }
-.thread { display: flex; flex-direction: column; gap: 10px; flex: 1; overflow-y: auto; }
-.empty { color: var(--muted); padding: 16px; }
-.staff .composer { max-width: none; margin: 0; padding: 12px 0 0; background: transparent; border: none; }
-
-/* Điện thoại */
-@media (max-width: 720px) {
-  .split { grid-template-columns: 1fr; }
-  .ticket-list { max-height: 35vh; border-right: none; border-bottom: 1px solid var(--border); }
-  .bubble { max-width: 92%; }
-}
