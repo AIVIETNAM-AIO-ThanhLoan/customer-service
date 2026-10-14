@@ -49,6 +49,32 @@ groups = [
     ("Ngoài phạm vi", OUT_CASES, lambda r, _: r.kind == OUT_OF_SCOPE),
 ]
 
+# Câu hỏi nối tiếp phụ thuộc vào câu trước: (mục FAQ của câu trước, câu hỏi nối tiếp, mục mong đợi).
+# Lịch sử gồm câu hỏi của mục FAQ trước và đúng câu trả lời của nó, như trong cuộc trò chuyện thật.
+FOLLOWUP_CASES = [
+    ("faq_015", "thế có mất phí không", "faq_016"),
+    ("faq_017", "vậy ai chịu tiền ship", "faq_018"),
+    ("faq_021", "vậy tiền đó về đâu", "faq_022"),
+    ("faq_025", "còn thanh toán khi nhận hàng thì sao", "faq_024"),
+    ("faq_012", "vậy giờ làm sao", "faq_012"),
+]
+FOLLOWUP_RUNS = 3
+
+
+def followup(with_history: bool) -> int:
+    ok = 0
+    for _ in range(FOLLOWUP_RUNS):
+        for prev_id, question, gold in FOLLOWUP_CASES:
+            prev = router.by_id[prev_id]
+            history = [
+                {"sender": "customer", "text": prev["cau_hoi"]},
+                {"sender": "bot", "text": prev["tra_loi"]},
+            ] if with_history else None
+            route = router.route(question, history)
+            ok += route.kind == FAQ and route.faq_id == gold
+    return ok
+
+
 start = time.time()
 total, kinds = 0, Counter()
 for name, cases, expect in groups:
@@ -59,5 +85,8 @@ for name, cases, expect in groups:
         print("  SAI:", w)
     kinds.update(w[2].split(":")[0] for w in wrong)
 
+n = len(FOLLOWUP_CASES) * FOLLOWUP_RUNS
+print(f"Câu nối tiếp, KHÔNG có lịch sử: {followup(False)}/{n} đúng")
+print(f"Câu nối tiếp, CÓ lịch sử:      {followup(True)}/{n} đúng")
 print(f"Router trả ERROR (LLM lỗi hoặc kết quả không hợp lệ): {kinds[ERROR]} lần")
 print(f"Thời gian mỗi lần gọi: ~{(time.time() - start) / total:.2f} giây ({total} lần)")

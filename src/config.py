@@ -10,6 +10,8 @@ class Settings(BaseSettings):
     LLM_MODEL: str = "deepseek-flash"
     # Router chỉ chọn một công cụ nên tắt chế độ suy luận cho nhanh và rẻ; bật nếu thấy chọn sai nhiều
     LLM_THINKING: bool = False
+    # Mỗi câu chỉ mất khoảng 1 giây; lỗi tạm thời được thử lại một lần, nên khách chờ tối đa khoảng 2 x timeout
+    LLM_TIMEOUT_SECONDS: float = 10.0
     # Strict mode của DeepSeek (đường dẫn /beta): ép tham số khớp JSON Schema, kể cả enum mã FAQ
     LLM_STRICT_TOOLS: bool = False
 
