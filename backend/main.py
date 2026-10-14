@@ -112,6 +112,7 @@ def chat(body: ChatIn, customer: dict = Depends(require_customer)):
         body.message,
         bot_text=result["response"],
         needs_staff=result["source"] == ESCALATE,
+        escalation_reason=result["reason"],
     )
     return ChatOut(source=result["source"], status=turn["status"], messages=turn["messages"])
 
@@ -136,7 +137,12 @@ async def chat_image(
     paused = tickets.is_bot_paused(customer["id"])
     bot_text = None if paused else IMAGE_ESCALATE_MESSAGE
     turn = tickets.add_turn(
-        customer["id"], text, bot_text=bot_text, needs_staff=True, attachment=attachment
+        customer["id"],
+        text,
+        bot_text=bot_text,
+        needs_staff=True,
+        attachment=attachment,
+        escalation_reason="Khách gửi ảnh",
     )
     source = HANDOFF if paused else ESCALATE
     _log(text or "[Khách gửi ảnh]", source, bot_text or "", start)

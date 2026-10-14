@@ -463,6 +463,12 @@ export default function Staff() {
                 )}
               </div>
 
+              {detail.escalation_reason && (
+                <p className="st-reason">
+                  <strong>Lý do chuyển:</strong> {detail.escalation_reason}
+                </p>
+              )}
+
               {detail.status === "closed" && (
                 <p className="st-closed-note">
                   Cuộc trò chuyện đã đóng nhưng vẫn được giữ lại. Trả lời hoặc bấm "Mở lại" để tiếp tục hỗ trợ, hoặc "Xóa" để xóa vĩnh viễn.

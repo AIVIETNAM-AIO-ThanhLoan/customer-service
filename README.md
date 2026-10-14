@@ -5,11 +5,11 @@ Chatbot chăm sóc khách hàng cho shop đồ điện tử và phụ kiện onl
 
 ## Tính năng
 
-- **Hiểu câu hỏi bằng LLM**: LLM chọn mục FAQ phù hợp nhất, không phụ thuộc vào câu mẫu. Ví dụ "phí ship bao nhiêu", "ship hết bao nhiêu tiền" và "tiền vận chuyển" đều được hiểu là cùng một ý.
+- **Hiểu câu hỏi bằng LLM (tool calling)**: LLM gọi một trong bốn công cụ để chọn mục FAQ phù hợp nhất, không phụ thuộc vào câu mẫu. Ví dụ "phí ship bao nhiêu", "ship hết bao nhiêu tiền" và "tiền vận chuyển" đều được hiểu là cùng một ý.
 - **Trả lời từ FAQ**: câu trả lời lấy nguyên văn từ kho FAQ, không để LLM viết lại.
 - **Giờ hiện tại**: trả giờ theo múi giờ Việt Nam từ đồng hồ hệ thống.
 - **Ngoài phạm vi**: từ chối lịch sự.
-- **Chuyển nhân viên**: khi khách yêu cầu gặp người thật, hoặc khi câu hỏi chứa dữ liệu cá nhân (SĐT, email, CCCD, số thẻ) hoặc nội dung vi phạm chính sách. Hệ thống tạo ticket để nhân viên trả lời.
+- **Chuyển nhân viên**: khi khách yêu cầu gặp người thật, khi khách gửi mã đơn hàng (DH + 8 chữ số), khi câu hỏi chứa dữ liệu cá nhân (SĐT, email, CCCD, số thẻ) hoặc nội dung vi phạm chính sách, hoặc khi hỏi một mục FAQ có cờ `chuyen_nhan_vien` (ví dụ khiếu nại). Nhân viên thấy lý do chuyển ở đầu cuộc trò chuyện.
 - **Tài khoản khách hàng**: khách phải đăng ký, đăng nhập mới chat được. Mỗi tài khoản có một cuộc trò chuyện duy nhất, lịch sử được giữ khi tải lại trang hoặc đổi thiết bị.
 - **Gửi ảnh**: khách gửi ảnh JPEG, PNG, GIF, WebP (tối đa 5 MB); ảnh được chuyển cho nhân viên.
 - **Trang nhân viên** (`/staff`): bảng quản lý có tìm kiếm (tên, email, nội dung tin nhắn), các tab Cần hỗ trợ / Chưa đọc / Tất cả / Chỉ bot / Đã đóng kèm số đếm, dải màu và nhãn theo trạng thái, cột "Liên hệ lần cuối", phân trang. Bấm một dòng để mở panel hội thoại: đọc toàn bộ lịch sử và ảnh, trả lời (Enter để gửi), đóng hoặc mở lại. Ticket đã đóng được giữ ở tab "Đã đóng". Khi nhân viên đã trả lời, bot im lặng cho đến khi đóng; khách nhắn lại sau khi đóng thì cuộc trò chuyện được mở lại.
@@ -31,12 +31,13 @@ viên (/staff)                             │   ├─ router.py   (LLM chọn 
 Luồng xử lý một câu hỏi:
 
 1. Kiểm tra rủi ro (dữ liệu cá nhân, vi phạm chính sách) → chuyển nhân viên.
-2. LLM router chọn:
-   - một mục FAQ → trả lời từ FAQ;
-   - giờ hiện tại → trả giờ;
-   - gặp nhân viên → chuyển nhân viên;
-   - ngoài phạm vi → từ chối lịch sự.
-3. Nếu router lỗi → dùng TF-IDF; không khớp thì chuyển nhân viên.
+2. Có mã đơn dạng `DH` + 8 chữ số → chuyển nhân viên tra giúp (nhận bằng regex, không hỏi LLM).
+3. LLM router gọi đúng một công cụ (khai báo bằng JSON Schema):
+   - `tra_loi_faq(ma)`: `ma` là enum các id FAQ, nên LLM không thể trả mã không tồn tại → trả nguyên văn câu trả lời của FAQ. Mục có cờ `chuyen_nhan_vien` còn chuyển cuộc trò chuyện cho nhân viên;
+   - `chuyen_nhan_vien(ly_do)`: khách muốn gặp người thật → chuyển nhân viên, `ly_do` được ghi lại;
+   - `xem_gio()`: trả giờ từ đồng hồ hệ thống;
+   - `ngoai_pham_vi()`: từ chối lịch sự.
+4. Router chỉ một bước, không vòng lặp, kết quả không đưa lại cho LLM viết lời nên bot không bịa. Nếu LLM lỗi, gọi công cụ lạ, trả mã FAQ không có, hoặc trả lời bằng chữ thay vì gọi công cụ → coi là lỗi, dùng TF-IDF; không khớp thì chuyển nhân viên.
 
 ## Yêu cầu
 
@@ -75,6 +76,8 @@ STAFF_TOKEN=mat-khau-nhan-vien-cua-ban
 | `DEEPSEEK_API_KEY` | Có | Khóa gọi LLM. Thiếu khóa thì router và câu trả lời LLM không hoạt động. |
 | `STAFF_TOKEN` | Có | Mật khẩu đăng nhập trang nhân viên. Thiếu thì trang nhân viên trả lỗi 503. |
 | `LLM_MODEL` | Không | Mặc định `deepseek-flash`. |
+| `LLM_THINKING` | Không | Mặc định `false`: tắt chế độ suy luận của router cho nhanh (khoảng 0,8 giây mỗi câu). Đặt `true` nếu thấy chọn sai nhiều. |
+| `LLM_STRICT_TOOLS` | Không | Mặc định `false`. Bật strict mode của DeepSeek (đường dẫn `/beta`); khi thử cho kết quả kém hơn nên để tắt. |
 | `CONFIDENCE_THRESHOLD` | Không | Ngưỡng TF-IDF dự phòng, mặc định `0.5`. |
 | `POSTGRES_*`, `DATABASE_URL` | Không | Kết nối Postgres. Mặc định khớp với `docker-compose.yml` (cổng `5434`). Xem `.env.example`. |
 
@@ -148,7 +151,7 @@ cd frontend && npm run build
 |---|---|---|
 | `make test` | Chạy toàn bộ test tự động (API, tài khoản, cuộc trò chuyện, ảnh, migration) trên một database tạm | Không, nhưng cần Postgres đang chạy |
 | `./.venv/bin/python scripts/eval_retrieval.py` | Đánh giá TF-IDF dự phòng trên câu kiểm tra của FAQ | Không |
-| `./.venv/bin/python scripts/eval_router.py` | Đánh giá LLM router trên câu kiểm tra và câu ngoài phạm vi | Có (DeepSeek) |
+| `./.venv/bin/python scripts/eval_router.py` | Đánh giá router (tool calling) trên câu FAQ, câu gặp nhân viên, hỏi giờ và ngoài phạm vi; in độ chính xác từng nhóm và thời gian mỗi lần gọi | Có (DeepSeek) |
 | `./.venv/bin/python scripts/test_deepseek_key.py` | Kiểm tra khóa DeepSeek | Có (DeepSeek) |
 
 Chạy `eval_router.py` sau mỗi lần sửa prompt hoặc thêm mục FAQ. Lưu ý: bộ câu kiểm tra đã được dùng để tinh chỉnh prompt, nên nên bổ sung câu mới để kiểm tra độ khái quát.
@@ -172,7 +175,7 @@ Chạy `eval_router.py` sau mỗi lần sửa prompt hoặc thêm mục FAQ. Lư
 ├── src/                      logic chatbot
 │   ├── config.py             cấu hình đọc từ .env
 │   ├── engine.py             luồng xử lý chính
-│   ├── router.py             LLM chọn mục FAQ
+│   ├── router.py             router tool calling: LLM chọn một công cụ
 │   ├── retrievers.py         TF-IDF dự phòng
 │   ├── safety.py             phát hiện rủi ro
 │   ├── clock.py              giờ hiện tại
@@ -199,6 +202,9 @@ Bot chỉ đọc `data/customers_service/kb/faq.json`. File này có 49 mục, m
 - `cau_hoi_tuong_tu`: các cách hỏi khác, dùng để lập chỉ mục
 - `cau_hoi_kiem_tra`: câu kiểm tra, không dùng khi chạy
 - `tra_loi`: câu trả lời gửi cho khách
+- `chuyen_nhan_vien` (tùy chọn, `true`): khi bot trả lời mục này, cuộc trò chuyện cũng được chuyển cho nhân viên (dùng cho mục mà câu trả lời nói "đã chuyển cho nhân viên", như khiếu nại)
+
+Yêu cầu gặp người thật **không** nằm trong FAQ mà do công cụ `chuyen_nhan_vien` của router xử lý; mục hotline (`faq_045`) chỉ trả lời về số điện thoại và giờ tổng đài.
 
 Các số liệu trong FAQ (phí ship, thời gian giao, hotline, giờ làm việc) là giá trị giả để chạy thử. **Cần thay bằng chính sách thật trước khi triển khai.**
 
