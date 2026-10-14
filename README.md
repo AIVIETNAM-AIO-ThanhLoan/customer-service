@@ -224,6 +224,7 @@ Thư mục `data/customers_service/` còn các file nguồn và file phục vụ
 | POST | `/api/staff/tickets/{id}/reply` | Nhân viên trả lời. Body: `{text}`. |
 | POST | `/api/staff/tickets/{id}/close` | Đóng (không xóa, chuyển sang tab "Đã đóng"). |
 | POST | `/api/staff/tickets/{id}/reopen` | Mở lại cuộc trò chuyện đã đóng. |
+| DELETE | `/api/staff/tickets/{id}` | Xóa vĩnh viễn cuộc trò chuyện đã đóng, kèm tin nhắn và ảnh. Ticket chưa đóng trả 409. |
 
 Các endpoint `/api/chat/...` cần đăng nhập (cookie `cs_session`, do `/api/auth/login` đặt). Các endpoint `/api/staff/...` cần header `X-Staff-Token`. Tài liệu tự động của FastAPI có tại http://localhost:8000/docs.
 

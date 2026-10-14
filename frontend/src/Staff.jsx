@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import {
   closeTicket,
+  deleteTicket,
   fetchAttachment,
   getTicket,
   listTickets,
@@ -250,6 +251,21 @@ export default function Staff() {
     }
   }
 
+  async function remove() {
+    const name = detail.customer?.full_name || customerName(detail);
+    const ok = window.confirm(
+      `Xóa vĩnh viễn cuộc trò chuyện với ${name}?\n\nToàn bộ tin nhắn và ảnh sẽ bị xóa, không thể khôi phục.`
+    );
+    if (!ok) return;
+    try {
+      await deleteTicket(token, detail.id);
+      closePanel();
+      refresh();
+    } catch (err) {
+      handleError(err);
+    }
+  }
+
   const send = (e) => {
     e?.preventDefault();
     const text = reply.trim();
@@ -434,9 +450,12 @@ export default function Staff() {
                     : `Mở lúc ${dateTime(detail.created_at)}`}
                 </small>
                 {detail.status === "closed" ? (
-                  <button type="button" className="st-btn" onClick={() => act(() => reopenTicket(token, detail.id))}>
-                    Mở lại
-                  </button>
+                  <span className="st-actions">
+                    <button type="button" className="st-btn danger" onClick={remove}>Xóa</button>
+                    <button type="button" className="st-btn" onClick={() => act(() => reopenTicket(token, detail.id))}>
+                      Mở lại
+                    </button>
+                  </span>
                 ) : (
                   <button type="button" className="st-btn" onClick={() => act(() => closeTicket(token, detail.id))}>
                     Đóng ticket
@@ -446,7 +465,7 @@ export default function Staff() {
 
               {detail.status === "closed" && (
                 <p className="st-closed-note">
-                  Cuộc trò chuyện đã đóng nhưng vẫn được giữ lại. Trả lời hoặc bấm "Mở lại" để tiếp tục hỗ trợ.
+                  Cuộc trò chuyện đã đóng nhưng vẫn được giữ lại. Trả lời hoặc bấm "Mở lại" để tiếp tục hỗ trợ, hoặc "Xóa" để xóa vĩnh viễn.
                 </p>
               )}
 

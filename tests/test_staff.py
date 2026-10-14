@@ -142,3 +142,38 @@ def test_unread_filter_and_pagination(new_client, staff):
     ids = [t["id"] for p in (page1, page2, page3) for t in p["tickets"]]
     assert page1["total"] == 5 and len(ids) == 5 and len(set(ids)) == 5
     assert staff.get("/api/staff/tickets?limit=0").status_code == 422
+
+
+def test_delete_requires_closed_and_removes_everything(customer, staff):
+    from tests.conftest import png_bytes
+    import psycopg
+    from src.config import settings
+
+    customer.post("/api/chat/image", data={"message": "xem giúp"}, files={"file": ("a.png", png_bytes(), "image/png")})
+    ticket = ticket_of(customer, staff)
+
+    # Chưa đóng thì không xóa được
+    assert staff.delete(f"/api/staff/tickets/{ticket['id']}").status_code == 409
+    assert staff.get(f"/api/staff/tickets/{ticket['id']}").status_code == 200
+
+    close(staff, ticket["id"])
+    assert staff.delete(f"/api/staff/tickets/{ticket['id']}").status_code == 200
+    assert staff.get(f"/api/staff/tickets/{ticket['id']}").status_code == 404
+    assert staff.delete(f"/api/staff/tickets/{ticket['id']}").status_code == 404
+
+    with psycopg.connect(settings.database_url) as conn:
+        for table in ("tickets", "ticket_messages", "attachments"):
+            assert conn.execute(f"SELECT count(*) FROM {table}").fetchone()[0] == 0
+    assert staff.get("/api/staff/tickets").json()["counts"]["all"] == 0
+
+
+def test_customer_starts_fresh_after_conversation_is_deleted(customer, staff):
+    customer.post("/api/chat", json={"message": "tôi muốn gặp nhân viên"})
+    ticket = ticket_of(customer, staff)
+    close(staff, ticket["id"])
+    staff.delete(f"/api/staff/tickets/{ticket['id']}")
+
+    assert customer.get("/api/chat/messages").json()["messages"] == []
+    res = customer.post("/api/chat", json={"message": "phí ship bao nhiêu"}).json()
+    assert [m["sender"] for m in res["messages"]] == ["customer", "bot"]
+    assert ticket_of(customer, staff)["id"] != ticket["id"]

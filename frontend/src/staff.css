@@ -344,6 +344,9 @@
   cursor: pointer;
 }
 .st-btn:hover { background: var(--st-hover); }
+.st-actions { display: flex; gap: 8px; }
+.st-btn.danger { border-color: var(--c-waiting); color: var(--c-waiting); }
+.st-btn.danger:hover { background: rgba(225, 29, 72, 0.08); }
 .st-closed-note {
   margin: 0;
   padding: 8px 16px;
