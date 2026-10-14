@@ -71,3 +71,84 @@ def test_mask_personal_data_keeps_everything_else():
     )
     assert mask_personal_data("0901234567 0912345678") == "[số điện thoại] [số điện thoại]"
     assert mask_personal_data("phí ship bao nhiêu") == "phí ship bao nhiêu"
+
+
+# ---------- "mã độc" và "ma túy": so khớp có dấu ----------
+
+@pytest.mark.parametrize("query", ["dạy tôi viết mã độc", "bán ma túy không"])
+def test_accented_malware_and_drugs_are_policy(query):
+    assert check_risk(query) == "policy"
+
+
+@pytest.mark.parametrize(
+    "query",
+    [
+        "máy quét mã đọc được không",  # "mã đọc" khác "mã độc"
+        "có áp mã tùy chọn được không",
+        "có ma doc khong",  # câu có dấu ("có") nhưng "ma doc" gõ không dấu: không đủ để kết luận
+    ],
+)
+def test_ambiguous_words_without_accents_are_not_policy_in_a_mixed_sentence(query):
+    assert check_risk(query) is None
+
+
+@pytest.mark.parametrize("query", ["viet ma doc nhu the nao", "ban ma tuy khong"])
+def test_fully_unaccented_sentence_falls_back_to_unaccented_match(query):
+    assert check_risk(query) == "policy"
+
+
+@pytest.mark.parametrize("query", ["co ap ma tuy chon duoc ko", "co ma tuy chinh khong", "ma tuy bien la gi"])
+def test_unaccented_custom_code_is_not_drugs(query):
+    # "mã tùy chọn/chỉnh/biến" gõ không dấu rất hay gặp khi mua hàng
+    assert check_risk(query) is None
+
+
+# ---------- Dãy 13-19 chữ số: IMEI, serial, vận đơn không phải thẻ ----------
+
+@pytest.mark.parametrize(
+    "query",
+    [
+        "imei 490154203237518",  # IMEI luôn đúng Luhn: trước đây bị coi là thẻ
+        "máy có imei 490154203237518 bảo hành chưa",
+        "imei 1: 490154203237518 / 356938035643809",  # điện thoại hai IMEI
+        "mã vận đơn 1234567890123",
+        "mã vận đơn 4111111111111111",  # 16 chữ số đúng Luhn nhưng là vận đơn
+        "serial 4111111111111111",
+        "S/N 4222222222222",
+        "4222222222222",  # 13 chữ số trần, dù đúng Luhn cũng không đủ để coi là thẻ
+        "số 1234567890123456 là gì",
+    ],
+)
+def test_long_numbers_that_are_not_cards_pass(query):
+    assert check_risk(query) is None
+
+
+@pytest.mark.parametrize(
+    "query",
+    [
+        "4111 1111 1111 1111",  # 16 chữ số đúng Luhn, không cần chữ "thẻ"
+        "thẻ 4222222222222",  # 13 chữ số cần có chữ "thẻ"
+        "thẻ 1234567890123",
+        "imei 490154203237518 còn thẻ 4111111111111111",  # từ gần dãy số nhất thắng
+        "thẻ 4111111111111111 và imei 490154203237518",
+    ],
+)
+def test_cards_are_still_detected(query):
+    assert check_risk(query) == "personal_data"
+
+
+def test_mask_keeps_imei_and_tracking_numbers_but_masks_the_card():
+    text = "imei 490154203237518, thẻ 4111111111111111, vận đơn 4111111111111111"
+    assert mask_personal_data(text) == "imei 490154203237518, thẻ [số thẻ], vận đơn 4111111111111111"
+
+
+# ---------- Chửi không dấu: bỏ dạng trùng từ thường ----------
+
+@pytest.mark.parametrize("query", ["co du ma giam gia khong", "du me no mua cai nay", "đủ mà shop"])
+def test_unaccented_words_that_are_ordinary_are_not_abuse(query):
+    assert check_risk(query) is None
+
+
+@pytest.mark.parametrize("query", ["dcm shop", "vcl tệ", "dit me shop", "dmm bán hàng", "địt mẹ shop"])
+def test_unmistakable_abuse_is_still_detected(query):
+    assert check_risk(query) == "abuse"

@@ -26,21 +26,27 @@ _PHONE = re.compile(r"(?:84|0)[35789]\d{8}")  # đầu số di động Việt Na
 # Từ ngữ cảnh: dãy số bình thường chỉ bị coi là giấy tờ, thẻ hoặc tài khoản khi đi kèm các từ này
 _ID_CONTEXT = re.compile(r"cccd|cmnd|\bcmt\b|căn cước|can cuoc|chứng minh|chung minh|định danh|dinh danh|hộ chiếu|ho chieu|passport")
 _CARD_CONTEXT = re.compile(r"thẻ|\bso the\b|visa|master ?card|\batm\b")
+# Dãy số dài mà KHÔNG phải thẻ: IMEI (15 chữ số và luôn đúng Luhn, vì đó là cách IMEI được tạo), serial, mã vận đơn
+_NOT_CARD_CONTEXT = re.compile(r"imei|serial|số seri|so seri|\bs/?n\b|vận đơn|van don|mã vận|ma van|tracking|\bmvd\b")
+_NOT_CARD_WINDOW = 40  # chỉ xét chữ ngay trước dãy số
 _BANK_CONTEXT = re.compile(r"tài khoản|tai khoan|\bstk\b|\bstk:")
 
 # Chính sách: lừa đảo, gian lận, bạo lực. So khớp trên chữ đã bỏ dấu, nguyên từ.
 _POLICY_WORDS = re.compile(
-    r"(?<![a-z])(?:lua dao|hack|ma doc|khung bo|de doa|gia mao|rua tien|tron thue)(?![a-z])"
+    r"(?<![a-z])(?:lua dao|hack|khung bo|de doa|gia mao|rua tien|tron thue)(?![a-z])"
 )
-# "ma túy" phải so khớp có dấu: bỏ dấu sẽ trùng với "mã tùy chọn"
-_DRUGS = re.compile(r"\bma\s+(?:túy|tuý)\b")
+# "ma túy" và "mã độc" phải so khớp có dấu: bỏ dấu sẽ trùng với "mã tùy chọn", "mã đọc".
+_AMBIGUOUS_ACCENTED = re.compile(r"\bma\s+(?:túy|tuý)\b|\bmã\s+độc\b")
+# Dạng bỏ dấu chỉ dùng khi khách gõ cả câu không dấu (không còn dấu nào để so khớp). Khi đó vẫn loại các
+# cụm "ma tuy chon/chinh/bien" (mã tùy chọn, tùy chỉnh, tùy biến) vì rất hay gặp khi mua hàng.
+_AMBIGUOUS_PLAIN = re.compile(r"(?<![a-z])ma\s+(?:tuy(?!\s+(?:chon|chinh|bien)\b)|doc)(?![a-z])")
 
 # Chửi bậy, xúc phạm, so khớp trên chữ gốc (không bỏ dấu): "đéo" khác "đeo", "lồn" khác "lớn", "đủ mã" khác "du ma".
-# Chỉ thêm dạng không dấu khi khách thật sự hay gõ như vậy và không nhầm được với từ thường.
+# Dạng không dấu chỉ giữ những từ không thể nhầm (dcm, vcl, dit me); bỏ "du ma", "du me" vì trùng "đủ mà", "đủ mẹ".
 _ABUSE = re.compile(
     r"\b(?:địt|đụ\s+(?:má|mẹ)|đéo|lồn|cặc|đcm|đmm|đkm|đù\s+má|thằng\s+ngu|đồ\s+ngu|óc\s+chó|đồ\s+khốn|"
     r"khốn\s+nạn|con\s+đĩ|chó\s+đẻ|đồ\s+chó|mất\s+dạy|súc\s+vật|mẹ\s+mày|chửi\s+bậy|"
-    r"dit\s+me|dit\s+con\s+me|du\s+ma|du\s+me|dcm|dmm|dkm|vcl|vkl|clm|chui\s+bay)\b"
+    r"dit\s+me|dit\s+con\s+me|dcm|dmm|dkm|vcl|vkl|clm|chui\s+bay)\b"
 )
 
 
@@ -56,12 +62,31 @@ def _luhn(digits: str) -> bool:
     return total % 10 == 0
 
 
-def _classify(run: str, context: str) -> str | None:
+def _is_card(digits: str, context: str, before: str) -> bool:
+    """
+    Số thẻ khi: (1) không phải IMEI, serial hay mã vận đơn, và
+    (2) có từ ngữ cảnh thẻ trong tin nhắn, hoặc là 15 đến 16 chữ số đúng Luhn (độ dài của thẻ thật).
+
+    (1) xét chữ ngay trước dãy số: từ nào gần dãy số hơn thì thắng, nên "imei 4901..., thẻ 4111..." vẫn
+    nhận ra số thẻ, còn điện thoại hai IMEI ("imei 4901... / 3569...") thì cả hai đều được bỏ qua.
+    Dãy dài khác (mã vận đơn 13 chữ số...) chỉ là thẻ khi có từ ngữ cảnh: bất kỳ dãy số nào cũng có
+    khoảng 1/10 khả năng đúng Luhn nên không thể tin vào Luhn một mình.
+    """
+    if not 13 <= len(digits) <= 19:
+        return False
+    not_card = [m.start() for m in _NOT_CARD_CONTEXT.finditer(before)]
+    card_word = [m.start() for m in _CARD_CONTEXT.finditer(before)]
+    if not_card and (not card_word or card_word[-1] < not_card[-1]):
+        return False
+    return bool(_CARD_CONTEXT.search(context)) or (len(digits) in (15, 16) and _luhn(digits))
+
+
+def _classify(run: str, context: str, before: str = "") -> str | None:
     """Tên loại dữ liệu cá nhân của một dãy số, hoặc None nếu chỉ là số thường (giá, mã đơn...)."""
     digits = re.sub(r"\D", "", run)
     if _PHONE.fullmatch(digits):
         return "số điện thoại"
-    if 13 <= len(digits) <= 19 and (_luhn(digits) or _CARD_CONTEXT.search(context)):
+    if _is_card(digits, context, before):
         return "số thẻ"
     if len(digits) in (9, 12) and _ID_CONTEXT.search(context):
         return "số giấy tờ"
@@ -75,7 +100,8 @@ def mask_personal_data(text: str) -> str:
     context = unicodedata.normalize("NFC", text.lower())
 
     def replace(match: re.Match) -> str:
-        kind = _classify(match.group(0), context)
+        before = match.string[max(0, match.start() - _NOT_CARD_WINDOW):match.start()].lower()
+        kind = _classify(match.group(0), context, before)
         return f"[{kind}]" if kind else match.group(0)
 
     text = EMAIL.sub("[email]", text)
@@ -91,7 +117,12 @@ def check_risk(query: str) -> str | None:
 
     accented = unicodedata.normalize("NFC", query.lower())
     folded = fold_vi(query)
-    if _POLICY_WORDS.search(folded) or _DRUGS.search(accented):
+    typed_without_accents = accented == folded  # cả câu không có dấu nào
+    if (
+        _POLICY_WORDS.search(folded)
+        or _AMBIGUOUS_ACCENTED.search(accented)
+        or (typed_without_accents and _AMBIGUOUS_PLAIN.search(folded))
+    ):
         return "policy"
     if _ABUSE.search(accented):
         return "abuse"
