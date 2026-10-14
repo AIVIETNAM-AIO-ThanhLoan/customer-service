@@ -30,7 +30,7 @@ viên (/staff)                             │   ├─ router.py   (LLM chọn 
 
 Luồng xử lý một câu hỏi:
 
-1. Bộ lọc an toàn → chuyển nhân viên, không gọi LLM: số điện thoại (kể cả có dấu cách hoặc chấm), email, số thẻ đúng thuật toán Luhn, giấy tờ hoặc tài khoản ngân hàng khi đi kèm từ như "cccd", "stk"; nội dung vi phạm chính sách; chửi bậy. Giá tiền, mã đơn và số lượng không bị chặn.
+1. Bộ lọc an toàn → chuyển nhân viên, không gọi LLM: số điện thoại (kể cả có dấu cách hoặc chấm), email, số thẻ (đi kèm chữ "thẻ", hoặc 15 đến 16 chữ số đúng thuật toán Luhn), giấy tờ hoặc tài khoản ngân hàng khi đi kèm từ như "cccd", "stk"; nội dung vi phạm chính sách; chửi bậy. Giá tiền, mã đơn, số lượng, IMEI, serial và mã vận đơn không bị chặn. Các từ dễ trùng với từ thường ("ma túy", "mã độc") chỉ so khớp có dấu; chỉ khi khách gõ cả câu không dấu mới so khớp dạng không dấu.
 2. Có mã đơn dạng `DH` + 8 chữ số → chuyển nhân viên tra giúp (nhận bằng regex, không hỏi LLM).
 3. LLM router nhận vài tin gần nhất của cuộc trò chuyện (dạng văn bản trong message của người dùng, đã che dữ liệu cá nhân) để hiểu câu hỏi nối tiếp, rồi gọi đúng một công cụ (khai báo bằng JSON Schema):
    - `tra_loi_faq(ma)`: `ma` là enum các id FAQ, nên LLM không thể trả mã không tồn tại → trả nguyên văn câu trả lời của FAQ. Mục có cờ `chuyen_nhan_vien` còn chuyển cuộc trò chuyện cho nhân viên;
