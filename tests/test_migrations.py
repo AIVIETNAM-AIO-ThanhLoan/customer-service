@@ -40,10 +40,24 @@ def legacy_db(admin_url, monkeypatch):
             "         '2026-10-03 10:00+07', '2026-10-03 10:00+07');"
             "INSERT INTO attachments (ticket_id, filename, content_type, size_bytes, data, created_at)"
             " VALUES (3, 'a.png', 'image/png', 3, 'abc', '2026-10-03 10:00+07');"
+            # Log cũ: một dòng ghép được với tin nhắn của khách 1, một dòng không ghép được
+            "INSERT INTO query_logs (id, created_at, query, source, response) VALUES"
+            " (1, '2026-10-02 10:00:02+07', 'tôi muốn gặp nhân viên', 'ESCALATE_TO_HUMAN', 'x'),"
+            " (2, '2026-10-02 12:00:00+07', 'câu lạ không có tin nhắn tương ứng', 'OUT_OF_SCOPE', 'y');"
         )
     monkeypatch.setattr(settings, "DATABASE_URL", url)
     yield url
     drop_database(admin_url, name)
+
+
+def test_0005_links_old_logs_to_customers_when_unambiguous(legacy_db):
+    run_migrations()
+    with psycopg.connect(legacy_db) as conn:
+        rows = conn.execute(
+            "SELECT id, customer_id, route, faq_id, router_error FROM query_logs ORDER BY id"
+        ).fetchall()
+    # Dòng 1 ghép được với tin của khách 1; dòng 2 không ghép được nên không có chủ. Cột mới của log cũ để trống.
+    assert rows == [(1, 1, None, None, None), (2, None, None, None, None)]
 
 
 def test_0002_merges_tickets_and_moves_first_messages(legacy_db):

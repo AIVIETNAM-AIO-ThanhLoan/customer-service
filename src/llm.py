@@ -27,6 +27,7 @@ class LLMClient:
 
         Chỉ làm việc ở mức giao tiếp: không đoán ý nghĩa kết quả. Nơi gọi tự kiểm tra tool_calls.
         Lỗi tạm thời (hết thời gian chờ, 429, 5xx) được thử lại một lần; lỗi còn lại ném LLMError.
+        Thời gian chờ tối đa khoảng 2 x LLM_TIMEOUT_SECONDS.
         """
         if not self.api_key:
             raise LLMError("Thiếu DEEPSEEK_API_KEY trong file .env")
@@ -47,7 +48,9 @@ class LLMClient:
         last_error = "không rõ"
         for attempt in range(2):
             try:
-                response = requests.post(self.url, headers=headers, json=payload, timeout=30)
+                response = requests.post(
+                    self.url, headers=headers, json=payload, timeout=settings.LLM_TIMEOUT_SECONDS
+                )
             except requests.RequestException as err:
                 last_error = f"lỗi kết nối: {err}"
             else:

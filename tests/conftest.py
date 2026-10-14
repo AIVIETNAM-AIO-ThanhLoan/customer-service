@@ -20,6 +20,10 @@ from psycopg.conninfo import make_conninfo
 
 from src.config import settings
 from src.llm import LLMClient, LLMError
+from src.router import NEW_MESSAGE_MARKER
+
+# Bản gọi DeepSeek thật của LLMClient, giữ lại trước khi fixture thay bằng bản giả (dùng cho test_llm.py)
+REAL_COMPLETE = LLMClient.complete
 
 STAFF_TOKEN = "staff-test-token"
 STAFF_HEADERS = {"X-Staff-Token": STAFF_TOKEN}
@@ -48,8 +52,8 @@ def tool_message(name: str, **args) -> dict:
 
 
 def fake_complete(self, system: str, user: str, tools=None) -> dict:
-    """Thay cho LLM router: chọn công cụ theo từ khóa trong câu của khách (message user)."""
-    query = user.lower()
+    """Thay cho LLM router: chọn công cụ theo từ khóa trong tin nhắn mới của khách (bỏ qua phần lịch sử)."""
+    query = user.rsplit(NEW_MESSAGE_MARKER, 1)[-1].lower()
     if "#llm-error" in query:
         raise LLMError("giả lập mất mạng")
     if "#no-tool" in query:

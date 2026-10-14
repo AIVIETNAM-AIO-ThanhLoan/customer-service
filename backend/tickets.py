@@ -133,6 +133,21 @@ def history(customer_id: int, after_id: int = 0) -> list[dict]:
         return _with_attachments(conn, messages)
 
 
+def recent_history(customer_id: int, limit: int = 6) -> list[dict]:
+    """
+    Các tin gần nhất của khách và bot (cũ đến mới) để router hiểu câu hỏi nối tiếp.
+    Gọi trước khi ghi tin mới nên không gồm câu đang hỏi. Bỏ tin của nhân viên.
+    """
+    with connect() as conn:
+        rows = conn.execute(
+            "SELECT m.sender, m.text FROM ticket_messages m JOIN tickets t ON t.id = m.ticket_id "
+            "WHERE t.customer_id = %s AND m.sender IN ('customer', 'bot') "
+            "ORDER BY m.created_at DESC, m.id DESC LIMIT %s",
+            (customer_id, limit),
+        ).fetchall()
+    return rows[::-1]
+
+
 def get_attachment(attachment_id: int, customer_id: int | None = None) -> dict | None:
     """Lấy ảnh. Truyền customer_id để chỉ trả ảnh thuộc cuộc trò chuyện của khách đó."""
     sql = (
@@ -284,15 +299,22 @@ def delete_ticket(ticket_id: int) -> str:
     """
     Xóa vĩnh viễn một cuộc trò chuyện cùng toàn bộ tin nhắn và ảnh (ON DELETE CASCADE).
 
+    Xóa luôn nhật ký câu hỏi (query_logs) gắn với khách, vì ở đó cũng có nguyên văn câu hỏi và câu trả lời.
+    Dòng log từ trước khi có cột customer_id mà không ghép được với khách thì không xóa được (xem migrations/0005).
+
     Chỉ xóa được cuộc trò chuyện đã đóng, để không xóa nhầm khách đang được hỗ trợ.
     Trả về "deleted", "not_found" hoặc "not_closed". Lần nhắn sau, khách bắt đầu cuộc trò chuyện mới.
     """
     with connect() as conn:
-        row = conn.execute("SELECT status FROM tickets WHERE id = %s FOR UPDATE", (ticket_id,)).fetchone()
+        row = conn.execute(
+            "SELECT status, customer_id FROM tickets WHERE id = %s FOR UPDATE", (ticket_id,)
+        ).fetchone()
         if row is None:
             return "not_found"
         if row["status"] != "closed":
             return "not_closed"
+        if row["customer_id"] is not None:
+            conn.execute("DELETE FROM query_logs WHERE customer_id = %s", (row["customer_id"],))
         conn.execute("DELETE FROM tickets WHERE id = %s", (ticket_id,))
         return "deleted"
 

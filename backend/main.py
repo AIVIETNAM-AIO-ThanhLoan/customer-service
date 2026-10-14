@@ -87,13 +87,15 @@ class ReplyIn(BaseModel):
 # ---------- Khách hàng ----------
 # Mọi endpoint xác định cuộc trò chuyện theo tài khoản đang đăng nhập, không nhận mã từ trình duyệt.
 
-def _log(query: str, source: str, response: str, start: float) -> None:
+def _log(query: str, source: str, response: str, start: float, customer_id: int) -> None:
     app.state.engine.logger.log(
         query=query,
         source=source,
         confidence=None,
         response=response,
         latency_ms=round((time.time() - start) * 1000, 2),
+        route="staff_handoff" if source == HANDOFF else "image",
+        customer_id=customer_id,
     )
 
 
@@ -103,10 +105,15 @@ def chat(body: ChatIn, customer: dict = Depends(require_customer)):
     if tickets.is_bot_paused(customer["id"]):
         # Nhân viên đang xử lý: tin chỉ đi tới nhân viên, bot không trả lời
         turn = tickets.add_turn(customer["id"], body.message)
-        _log(body.message, HANDOFF, "", start)
+        _log(body.message, HANDOFF, "", start, customer["id"])
         return ChatOut(source=HANDOFF, status=turn["status"], messages=turn["messages"])
 
-    result = app.state.engine.process_query(body.message)
+    # Vài tin gần nhất giúp router hiểu câu hỏi nối tiếp; lấy trước khi ghi tin mới nên không gồm câu đang hỏi
+    result = app.state.engine.process_query(
+        body.message,
+        history=tickets.recent_history(customer["id"]),
+        customer_id=customer["id"],
+    )
     turn = tickets.add_turn(
         customer["id"],
         body.message,
@@ -145,7 +152,7 @@ async def chat_image(
         escalation_reason="Khách gửi ảnh",
     )
     source = HANDOFF if paused else ESCALATE
-    _log(text or "[Khách gửi ảnh]", source, bot_text or "", start)
+    _log(text or "[Khách gửi ảnh]", source, bot_text or "", start, customer["id"])
     return ChatOut(source=source, status=turn["status"], messages=turn["messages"])
 
 
