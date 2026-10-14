@@ -5,13 +5,15 @@ Chatbot chăm sóc khách hàng cho shop đồ điện tử và phụ kiện onl
 
 ## Tính năng
 
-- **Hiểu câu hỏi bằng LLM**: LLM chọn mục FAQ phù hợp nhất, không phụ thuộc vào câu mẫu. Ví dụ "phí ship bao nhiêu", "ship hết bao nhiêu tiền" và "tiền vận chuyển" đều được hiểu là cùng một ý.
+- **Hiểu câu hỏi bằng LLM (tool calling)**: LLM gọi một trong bốn công cụ để chọn mục FAQ phù hợp nhất, không phụ thuộc vào câu mẫu. Ví dụ "phí ship bao nhiêu", "ship hết bao nhiêu tiền" và "tiền vận chuyển" đều được hiểu là cùng một ý.
 - **Trả lời từ FAQ**: câu trả lời lấy nguyên văn từ kho FAQ, không để LLM viết lại.
 - **Giờ hiện tại**: trả giờ theo múi giờ Việt Nam từ đồng hồ hệ thống.
 - **Ngoài phạm vi**: từ chối lịch sự.
-- **Chuyển nhân viên**: khi khách yêu cầu gặp người thật, hoặc khi câu hỏi chứa dữ liệu cá nhân (SĐT, email, CCCD, số thẻ) hoặc nội dung vi phạm chính sách. Hệ thống tạo ticket để nhân viên trả lời.
-- **Trang nhân viên**: xem danh sách ticket, đọc hội thoại, trả lời và đóng ticket. Khách hàng nhận được trả lời trên trang của mình.
-- **Ghi log**: mọi câu hỏi và nguồn trả lời được ghi vào SQLite.
+- **Chuyển nhân viên**: khi khách yêu cầu gặp người thật, khi khách gửi mã đơn hàng (DH + 8 chữ số), khi câu hỏi chứa dữ liệu cá nhân (SĐT, email, CCCD, số thẻ) hoặc nội dung vi phạm chính sách, hoặc khi hỏi một mục FAQ có cờ `chuyen_nhan_vien` (ví dụ khiếu nại). Nhân viên thấy lý do chuyển ở đầu cuộc trò chuyện.
+- **Tài khoản khách hàng**: khách phải đăng ký, đăng nhập mới chat được. Mỗi tài khoản có một cuộc trò chuyện duy nhất, lịch sử được giữ khi tải lại trang hoặc đổi thiết bị.
+- **Gửi ảnh**: khách gửi ảnh JPEG, PNG, GIF, WebP (tối đa 5 MB); ảnh được chuyển cho nhân viên.
+- **Trang nhân viên** (`/staff`): bảng quản lý có tìm kiếm (tên, email, nội dung tin nhắn), các tab Cần hỗ trợ / Chưa đọc / Tất cả / Chỉ bot / Đã đóng kèm số đếm, dải màu và nhãn theo trạng thái, cột "Liên hệ lần cuối", phân trang. Bấm một dòng để mở panel hội thoại: đọc toàn bộ lịch sử và ảnh, trả lời (Enter để gửi), đóng hoặc mở lại. Ticket đã đóng được giữ ở tab "Đã đóng". Khi nhân viên đã trả lời, bot im lặng cho đến khi đóng; khách nhắn lại sau khi đóng thì cuộc trò chuyện được mở lại.
+- **Ghi log**: mọi câu hỏi được ghi vào Postgres (bảng `query_logs`) cùng nguồn trả lời, công cụ router đã chọn (`route`), mục FAQ (`faq_id`), và lý do LLM lỗi nếu phải dùng đường dự phòng (`router_error`).
 
 ## Kiến trúc
 
@@ -22,19 +24,20 @@ Trình duyệt nhân ───┘   /api/...          │   ├─ clock.py    (
 viên (/staff)                             │   ├─ router.py   (LLM chọn mục FAQ)
                                           │   ├─ retrievers.py (TF-IDF dự phòng)
                                           │   ├─ llm.py      (gọi DeepSeek)
-                                          │   └─ logger.py   (ghi log SQLite)
-                                          └── logs/tickets.db (ticket)
+                                          │   └─ logger.py   (ghi log Postgres)
+                                          └── Postgres (Docker): customers, tickets, ticket_messages, attachments, query_logs
 ```
 
 Luồng xử lý một câu hỏi:
 
-1. Kiểm tra rủi ro (dữ liệu cá nhân, vi phạm chính sách) → chuyển nhân viên.
-2. LLM router chọn:
-   - một mục FAQ → trả lời từ FAQ;
-   - giờ hiện tại → trả giờ;
-   - gặp nhân viên → chuyển nhân viên;
-   - ngoài phạm vi → từ chối lịch sự.
-3. Nếu router lỗi → dùng TF-IDF; không khớp thì chuyển nhân viên.
+1. Bộ lọc an toàn → chuyển nhân viên, không gọi LLM: số điện thoại (kể cả có dấu cách hoặc chấm), email, số thẻ đúng thuật toán Luhn, giấy tờ hoặc tài khoản ngân hàng khi đi kèm từ như "cccd", "stk"; nội dung vi phạm chính sách; chửi bậy. Giá tiền, mã đơn và số lượng không bị chặn.
+2. Có mã đơn dạng `DH` + 8 chữ số → chuyển nhân viên tra giúp (nhận bằng regex, không hỏi LLM).
+3. LLM router nhận vài tin gần nhất của cuộc trò chuyện (dạng văn bản trong message của người dùng, đã che dữ liệu cá nhân) để hiểu câu hỏi nối tiếp, rồi gọi đúng một công cụ (khai báo bằng JSON Schema):
+   - `tra_loi_faq(ma)`: `ma` là enum các id FAQ, nên LLM không thể trả mã không tồn tại → trả nguyên văn câu trả lời của FAQ. Mục có cờ `chuyen_nhan_vien` còn chuyển cuộc trò chuyện cho nhân viên;
+   - `chuyen_nhan_vien(ly_do)`: khách muốn gặp người thật → chuyển nhân viên, `ly_do` được ghi lại;
+   - `xem_gio()`: trả giờ từ đồng hồ hệ thống;
+   - `ngoai_pham_vi()`: từ chối lịch sự.
+4. Router chỉ một bước, không vòng lặp, kết quả không đưa lại cho LLM viết lời nên bot không bịa. Nếu LLM lỗi, gọi công cụ lạ, trả mã FAQ không có, hoặc trả lời bằng chữ thay vì gọi công cụ → coi là lỗi, dùng TF-IDF; không khớp thì chuyển nhân viên. Khi LLM lỗi, yêu cầu gặp người thật ("gặp nhân viên", "nói chuyện với người thật") vẫn được nhận ra bằng từ khóa và chuyển nhân viên.
 
 ## Yêu cầu
 
@@ -73,7 +76,44 @@ STAFF_TOKEN=mat-khau-nhan-vien-cua-ban
 | `DEEPSEEK_API_KEY` | Có | Khóa gọi LLM. Thiếu khóa thì router và câu trả lời LLM không hoạt động. |
 | `STAFF_TOKEN` | Có | Mật khẩu đăng nhập trang nhân viên. Thiếu thì trang nhân viên trả lỗi 503. |
 | `LLM_MODEL` | Không | Mặc định `deepseek-flash`. |
+| `LLM_THINKING` | Không | Mặc định `false`: tắt chế độ suy luận của router cho nhanh (khoảng 0,8 giây mỗi câu). Đặt `true` nếu thấy chọn sai nhiều. |
+| `LLM_TIMEOUT_SECONDS` | Không | Mặc định `10`. Thời gian chờ mỗi lần gọi LLM; lỗi tạm thời được thử lại một lần nên khách chờ tối đa khoảng gấp đôi. |
+| `LLM_STRICT_TOOLS` | Không | Mặc định `false`. Bật strict mode của DeepSeek (đường dẫn `/beta`); khi thử cho kết quả kém hơn nên để tắt. |
 | `CONFIDENCE_THRESHOLD` | Không | Ngưỡng TF-IDF dự phòng, mặc định `0.5`. |
+| `POSTGRES_*`, `DATABASE_URL` | Không | Kết nối Postgres. Mặc định khớp với `docker-compose.yml` (cổng `5434`). Xem `.env.example`. |
+
+### 4. Postgres bằng Docker
+
+```bash
+cp .env.example .env          # rồi điền giá trị thật
+docker compose up -d db       # chờ đến khi container ở trạng thái healthy
+```
+
+Schema được quản lý bằng migration trong thư mục `migrations/` (file `.sql` đánh số). Backend tự áp dụng migration mới khi khởi động; có thể chạy tay bằng `make migrate`. Các file đã chạy được ghi trong bảng `schema_migrations`.
+
+Thay đổi schema: thêm file mới (ví dụ `0003_ten_thay_doi.sql`), không sửa file đã chạy. Nên chạy `make backup` trước khi áp dụng migration lên dữ liệu thật.
+
+Dữ liệu Postgres nằm trong volume Docker `pgdata`; `make reset-db` sẽ xóa volume này (có xác nhận).
+
+### 5. Chạy toàn bộ bằng Docker
+
+Stack gồm ba service: `db` (Postgres), `backend` (FastAPI) và `frontend` (giao diện qua nginx, nginx chuyển `/api` sang backend).
+
+```bash
+make up        # build và chạy nền
+make ps        # trạng thái các container
+make logs s=backend
+make down      # dừng, giữ dữ liệu
+make help      # danh sách lệnh
+```
+
+| Địa chỉ | Dịch vụ |
+|---|---|
+| http://127.0.0.1:8080 | Trang khách hàng |
+| http://127.0.0.1:8080/staff | Trang nhân viên |
+| http://127.0.0.1:5434 | Postgres (kết nối từ máy local) |
+
+Cổng frontend đổi được bằng `FRONTEND_PORT` trong `.env`. Backend không mở cổng ra ngoài; mọi request đi qua nginx.
 
 ## Chạy hệ thống
 
@@ -98,7 +138,7 @@ Sau đó mở:
 - Khách hàng: http://localhost:5173/
 - Nhân viên: http://localhost:5173/staff (đăng nhập bằng `STAFF_TOKEN`)
 
-Giao diện nhân viên tự làm mới danh sách ticket mỗi 5 giây. Trang khách hỏi trả lời mới mỗi 4 giây. Hai trang phải được mở trên cùng một trình duyệt để khách nhận được trả lời, vì mã phiên lưu trong `localStorage`.
+Giao diện nhân viên tự làm mới danh sách mỗi 5 giây. Trang khách hỏi tin mới mỗi 4 giây. Cuộc trò chuyện gắn với tài khoản khách, nên khách thấy lịch sử và trả lời của nhân viên trên bất kỳ thiết bị nào đã đăng nhập.
 
 ### Build frontend
 
@@ -110,8 +150,9 @@ cd frontend && npm run build
 
 | Lệnh | Mục đích | Cần mạng/API |
 |---|---|---|
+| `make test` | Chạy toàn bộ test tự động (API, tài khoản, cuộc trò chuyện, ảnh, migration) trên một database tạm | Không, nhưng cần Postgres đang chạy |
 | `./.venv/bin/python scripts/eval_retrieval.py` | Đánh giá TF-IDF dự phòng trên câu kiểm tra của FAQ | Không |
-| `./.venv/bin/python scripts/eval_router.py` | Đánh giá LLM router trên câu kiểm tra và câu ngoài phạm vi | Có (DeepSeek) |
+| `./.venv/bin/python scripts/eval_router.py` | Đánh giá router (tool calling) trên câu FAQ, câu gặp nhân viên, hỏi giờ và ngoài phạm vi; in độ chính xác từng nhóm và thời gian mỗi lần gọi | Có (DeepSeek) |
 | `./.venv/bin/python scripts/test_deepseek_key.py` | Kiểm tra khóa DeepSeek | Có (DeepSeek) |
 
 Chạy `eval_router.py` sau mỗi lần sửa prompt hoặc thêm mục FAQ. Lưu ý: bộ câu kiểm tra đã được dùng để tinh chỉnh prompt, nên nên bổ sung câu mới để kiểm tra độ khái quát.
@@ -122,25 +163,33 @@ Chạy `eval_router.py` sau mỗi lần sửa prompt hoặc thêm mục FAQ. Lư
 .
 ├── backend/                  API FastAPI
 │   ├── main.py               các endpoint /api/chat và /api/staff/...
-│   └── tickets.py            lưu và truy vấn ticket (SQLite)
+│   ├── tickets.py            cuộc trò chuyện của khách (mỗi tài khoản một dòng tickets)
+│   ├── accounts.py           tài khoản khách, băm mật khẩu, phiên đăng nhập
+│   ├── auth_routes.py        endpoint /api/auth/...
+│   └── attachments.py        kiểm tra ảnh tải lên
 ├── frontend/                 giao diện React + Vite
 │   └── src/
 │       ├── Customer.jsx      trang khách hàng
+│       ├── Auth.jsx          đăng nhập, tạo tài khoản
 │       ├── Staff.jsx         trang nhân viên
 │       └── api.js            gọi API
 ├── src/                      logic chatbot
 │   ├── config.py             cấu hình đọc từ .env
 │   ├── engine.py             luồng xử lý chính
-│   ├── router.py             LLM chọn mục FAQ
+│   ├── router.py             router tool calling: LLM chọn một công cụ
 │   ├── retrievers.py         TF-IDF dự phòng
 │   ├── safety.py             phát hiện rủi ro
 │   ├── clock.py              giờ hiện tại
-│   ├── llm.py                gọi DeepSeek và prompt
-│   └── logger.py             ghi log
+│   ├── llm.py                gọi DeepSeek
+│   ├── logger.py             ghi log
+│   ├── db.py                 kết nối Postgres
+│   └── migrate.py            chạy migration
+├── migrations/               schema database, mỗi file chạy một lần
+├── tests/                    test tự động (pytest)
 ├── scripts/                  đánh giá và kiểm tra thủ công
 ├── data/customers_service/
 │   └── kb/faq.json           kho FAQ mà bot dùng để trả lời
-├── logs/                     chatbot_logs.db, tickets.db (tự tạo khi chạy)
+├── backups/                  bản sao lưu từ `make backup` (không commit)
 ├── requirements.txt
 └── .env                      khóa API và mật khẩu (không commit)
 ```
@@ -154,6 +203,9 @@ Bot chỉ đọc `data/customers_service/kb/faq.json`. File này có 49 mục, m
 - `cau_hoi_tuong_tu`: các cách hỏi khác, dùng để lập chỉ mục
 - `cau_hoi_kiem_tra`: câu kiểm tra, không dùng khi chạy
 - `tra_loi`: câu trả lời gửi cho khách
+- `chuyen_nhan_vien` (tùy chọn, `true`): khi bot trả lời mục này, cuộc trò chuyện cũng được chuyển cho nhân viên (dùng cho mục mà câu trả lời nói "đã chuyển cho nhân viên", như khiếu nại)
+
+Yêu cầu gặp người thật **không** nằm trong FAQ mà do công cụ `chuyen_nhan_vien` của router xử lý; mục hotline (`faq_045`) chỉ trả lời về số điện thoại và giờ tổng đài.
 
 Các số liệu trong FAQ (phí ship, thời gian giao, hotline, giờ làm việc) là giá trị giả để chạy thử. **Cần thay bằng chính sách thật trước khi triển khai.**
 
@@ -163,22 +215,58 @@ Thư mục `data/customers_service/` còn các file nguồn và file phục vụ
 
 | Method | Đường dẫn | Mô tả |
 |---|---|---|
-| POST | `/api/chat` | Khách gửi câu hỏi. Body: `{session_id, message}`. |
-| GET | `/api/chat/{session_id}/replies?after_id=0` | Khách nhận trả lời của nhân viên. |
+| POST | `/api/auth/register` | Tạo tài khoản. Body: `{email, full_name, phone?, password}`. |
+| POST | `/api/auth/login` | Đăng nhập. Body: `{email, password}`. |
+| POST | `/api/auth/logout` | Đăng xuất. |
+| GET | `/api/auth/me` | Tài khoản đang đăng nhập (`null` nếu chưa). |
+| POST | `/api/chat` | Khách gửi câu hỏi. Body: `{message}`. Trả về các tin vừa ghi. |
+| POST | `/api/chat/image` | Khách gửi ảnh (multipart: `file`, `message` tùy chọn). |
+| GET | `/api/chat/messages?after_id=0` | Lịch sử trò chuyện; `after_id` để chỉ lấy tin mới. |
+| GET | `/api/chat/attachments/{id}` | Ảnh trong cuộc trò chuyện của chính khách đó. |
 | GET | `/api/staff/login` | Kiểm tra mật khẩu nhân viên. |
-| GET | `/api/staff/tickets?status=open` | Danh sách ticket. |
-| GET | `/api/staff/tickets/{id}` | Chi tiết ticket và các tin nhắn. |
+| GET | `/api/staff/tickets` | Danh sách, tham số tùy chọn: `status` (`bot`, `open`, `closed`), `unread=true`, `q` (tìm kiếm), `limit`, `offset`. Trả kèm `total` và `counts` cho các tab. |
+| GET | `/api/staff/tickets/{id}` | Chi tiết và toàn bộ tin nhắn. |
+| GET | `/api/staff/attachments/{id}` | Ảnh khách gửi. |
+| POST | `/api/staff/tickets/{id}/read` | Đánh dấu đã đọc. |
 | POST | `/api/staff/tickets/{id}/reply` | Nhân viên trả lời. Body: `{text}`. |
-| POST | `/api/staff/tickets/{id}/close` | Đóng ticket. |
+| POST | `/api/staff/tickets/{id}/close` | Đóng (không xóa, chuyển sang tab "Đã đóng"). |
+| POST | `/api/staff/tickets/{id}/reopen` | Mở lại cuộc trò chuyện đã đóng. |
+| DELETE | `/api/staff/tickets/{id}` | Xóa vĩnh viễn cuộc trò chuyện đã đóng, kèm tin nhắn, ảnh và nhật ký câu hỏi của khách (`query_logs`). Ticket chưa đóng trả 409. |
 
-Các endpoint `/api/staff/...` cần header `X-Staff-Token`. Tài liệu tự động của FastAPI có tại http://localhost:8000/docs.
+Các endpoint `/api/chat/...` cần đăng nhập (cookie `cs_session`, do `/api/auth/login` đặt). Các endpoint `/api/staff/...` cần header `X-Staff-Token`. Tài liệu tự động của FastAPI có tại http://localhost:8000/docs.
 
 ## Bảo mật
 
+- Mật khẩu khách lưu dạng băm `scrypt`; token phiên lưu dạng băm SHA-256, gửi qua cookie `HttpOnly`. Khi chạy sau HTTPS, đặt `COOKIE_SECURE=true`.
+- Cuộc trò chuyện được xác định theo tài khoản đang đăng nhập ở phía server; khách không đọc hay ghi được vào cuộc trò chuyện của khách khác (có test kiểm tra).
 - Mật khẩu nhân viên là một mật khẩu dùng chung, không có tài khoản riêng. Chỉ phù hợp chạy nội bộ.
-- Không có HTTPS và không giới hạn số request. Cần thêm trước khi đưa ra internet.
-- Log và ticket lưu nguyên văn câu hỏi, kể cả số điện thoại hoặc email nếu khách gõ vào. Cần cân nhắc trước khi dùng thật.
+- Không có HTTPS và không giới hạn số request (kể cả đăng nhập). Cần thêm trước khi đưa ra internet.
+- Ticket và nhật ký lưu nguyên văn câu hỏi. Bot che dữ liệu cá nhân (số điện thoại, email, thẻ...) trong lịch sử trước khi gửi cho LLM, và tin có dữ liệu cá nhân được chuyển thẳng cho nhân viên mà không gọi LLM.
+- Xóa vĩnh viễn cuộc trò chuyện xóa cả dòng `query_logs` của khách đó. Giới hạn: dòng log từ trước migration 0005 chỉ gắn được với khách nếu ghép được đúng một tin nhắn cùng nội dung (cách nhau dưới 5 giây); dòng không ghép được không bị xóa. Bản sao lưu trong `backups/` vẫn chứa dữ liệu đã xóa cho đến khi bạn xóa chúng.
 - Không commit `.env`. File này đã có trong `.gitignore`.
+
+## Theo dõi lỗi router
+
+Mỗi câu hỏi ghi vào `query_logs` công cụ đã chọn (`route`) và `router_error` (có giá trị khi LLM lỗi và câu trả lời đến từ đường dự phòng). Chạy trong psql hoặc pgAdmin:
+
+```sql
+-- Tỷ lệ lỗi theo giờ, 24 giờ gần nhất
+SELECT date_trunc('hour', created_at) AS gio,
+       count(*) AS tong,
+       count(*) FILTER (WHERE router_error IS NOT NULL) AS loi
+FROM query_logs
+WHERE created_at > now() - interval '24 hours'
+GROUP BY 1 ORDER BY 1;
+
+-- Các loại lỗi hay gặp
+SELECT left(router_error, 80) AS loi, count(*) FROM query_logs
+WHERE router_error IS NOT NULL GROUP BY 1 ORDER BY 2 DESC;
+
+-- Câu hỏi được TF-IDF trả lời thay vì LLM
+SELECT created_at, query, faq_id, confidence FROM query_logs WHERE route = 'tfidf' ORDER BY id DESC LIMIT 20;
+```
+
+Dòng log từ trước migration 0005 có `route` trống.
 
 ## Xử lý lỗi thường gặp
 
@@ -187,8 +275,9 @@ Các endpoint `/api/staff/...` cần header `X-Staff-Token`. Tài liệu tự đ
 | Trang khách báo "Không gửi được" | API chưa chạy. Khởi động uvicorn trước. |
 | Trang nhân viên báo 503 | Chưa đặt `STAFF_TOKEN` trong `.env`, hoặc chưa khởi động lại uvicorn sau khi sửa `.env`. |
 | Trang nhân viên báo 401 | Sai mật khẩu. |
-| Bot trả lời "Lỗi API DeepSeek" hoặc "Lỗi kết nối LLM" | Kiểm tra `DEEPSEEK_API_KEY`, chạy `scripts/test_deepseek_key.py`. |
-| Khách không thấy trả lời của nhân viên | Mở sai trình duyệt hoặc cửa sổ ẩn (khác mã phiên), hoặc chờ thêm vài giây. |
+| Bot trả lời chậm hoặc câu trả lời có vẻ "dự phòng" (khớp từ khóa thay vì hiểu ý) | LLM đang lỗi nên bot dùng TF-IDF. Khách không thấy thông báo lỗi. Xem log backend (`make logs s=backend`), tìm dòng `Router không dùng được kết quả của LLM`, và kiểm tra `DEEPSEEK_API_KEY` bằng `scripts/test_deepseek_key.py`. Thống kê theo mục "Theo dõi lỗi router" bên dưới. |
+| Khách không thấy trả lời của nhân viên | Chờ thêm vài giây (trang hỏi tin mới mỗi 4 giây), hoặc kiểm tra khách đang đăng nhập đúng tài khoản. |
+| `make test` báo không kết nối được Postgres | Chạy `make up` hoặc `docker compose up -d db` trước. |
 | `ModuleNotFoundError` | Chưa cài `requirements.txt` vào `.venv`, hoặc chạy lệnh bằng Python hệ thống thay vì `./.venv/bin/...`. |
 
 ## Giấy phép
