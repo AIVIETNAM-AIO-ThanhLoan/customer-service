@@ -8,6 +8,10 @@ class Settings(BaseSettings):
 
     CONFIDENCE_THRESHOLD: float = 0.5
     LLM_MODEL: str = "deepseek-flash"
+    # Router chỉ chọn một công cụ nên tắt chế độ suy luận cho nhanh và rẻ; bật nếu thấy chọn sai nhiều
+    LLM_THINKING: bool = False
+    # Strict mode của DeepSeek (đường dẫn /beta): ép tham số khớp JSON Schema, kể cả enum mã FAQ
+    LLM_STRICT_TOOLS: bool = False
 
     # Postgres chạy bằng docker compose; mặc định khớp với docker-compose.yml
     POSTGRES_USER: str = "chatbot"

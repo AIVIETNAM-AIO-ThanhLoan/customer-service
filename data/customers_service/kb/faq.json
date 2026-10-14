@@ -1,5 +1,5 @@
 {
-  "_ghi_chu": "Kho câu hỏi thường gặp của một shop điện tử - phụ kiện GIẢ ĐỊNH. Mọi con số (phí ship, số ngày, hotline, giờ làm việc) là ví dụ tự soạn để chạy thử, không phải chính sách của shop thật nào; hãy thay bằng chính sách thật khi triển khai. 'cau_hoi' và 'cau_hoi_tuong_tu' dùng để lập chỉ mục tìm kiếm; 'cau_hoi_kiem_tra' để riêng ra, chỉ dùng đánh giá độ chính xác tìm kiếm: mỗi mục có một câu diễn đạt tự do và một câu không dấu.",
+  "_ghi_chu": "Kho câu hỏi thường gặp của một shop điện tử - phụ kiện GIẢ ĐỊNH. Mọi con số (phí ship, số ngày, hotline, giờ làm việc) là ví dụ tự soạn để chạy thử, không phải chính sách của shop thật nào; hãy thay bằng chính sách thật khi triển khai. 'cau_hoi' và 'cau_hoi_tuong_tu' dùng để lập chỉ mục tìm kiếm; 'cau_hoi_kiem_tra' để riêng ra, chỉ dùng đánh giá độ chính xác tìm kiếm: mỗi mục có một câu diễn đạt tự do và một câu không dấu. Mục có 'chuyen_nhan_vien': true thì khi bot trả lời mục đó, cuộc trò chuyện cũng được chuyển cho nhân viên (vì câu trả lời nói đã chuyển). Yêu cầu gặp người thật không nằm trong FAQ mà do công cụ chuyen_nhan_vien của router xử lý.",
   "faq": [
     {
       "id": "faq_001",
@@ -152,7 +152,7 @@
         "coi đơn mình tới đâu rồi thì vào đâu",
         "cach xem ma van don"
       ],
-      "tra_loi": "Bạn vào mục Đơn hàng của tôi trong tài khoản, chọn đơn cần xem để thấy trạng thái và mã vận đơn. Bạn cũng có thể gửi mã đơn hàng (dạng DH + 8 chữ số) ngay tại đây để mình tra giúp."
+      "tra_loi": "Bạn vào mục Đơn hàng của tôi trong tài khoản, chọn đơn cần xem để thấy trạng thái và mã vận đơn. Bạn cũng có thể gửi mã đơn hàng (dạng DH + 8 chữ số) ngay tại đây, mình sẽ chuyển cho nhân viên tra giúp."
     },
     {
       "id": "faq_010",
@@ -751,20 +751,20 @@
     },
     {
       "id": "faq_045",
-      "intent": "gap_nhan_vien",
-      "cau_hoi": "Làm sao liên hệ trực tiếp với nhân viên?",
+      "intent": "hotline",
+      "cau_hoi": "Số hotline và giờ làm việc của tổng đài?",
       "cau_hoi_tuong_tu": [
         "Số hotline của shop là gì?",
-        "Tôi muốn nói chuyện với tư vấn viên",
-        "Cho mình gặp nhân viên",
         "Shop có số điện thoại không",
-        "Gọi cho shop bằng số nào"
+        "Gọi cho shop bằng số nào",
+        "Tổng đài của shop làm việc mấy giờ",
+        "Cho mình xin hotline"
       ],
       "cau_hoi_kiem_tra": [
-        "muốn nói chuyện với người thật",
-        "so hotline cua shop"
+        "so hotline cua shop",
+        "tong dai shop lam den may gio"
       ],
-      "tra_loi": "Bạn có thể gọi tổng đài 1900 0000 (8:00-22:00 hằng ngày) hoặc nhắn 'gặp nhân viên' ngay tại đây để được chuyển cho tư vấn viên."
+      "tra_loi": "Hotline của shop là 1900 0000, làm việc 8:00-22:00 hằng ngày. Nếu muốn nói chuyện với nhân viên ngay tại đây, bạn chỉ cần nhắn 'gặp nhân viên'."
     },
     {
       "id": "faq_046",
@@ -832,7 +832,8 @@
         "nhân viên bên shop ăn nói khó nghe quá",
         "toi muon khieu nai"
       ],
-      "tra_loi": "Shop rất xin lỗi về trải nghiệm chưa tốt của bạn. Mình đã ghi nhận phản ánh và chuyển ngay cho nhân viên phụ trách; bạn sẽ được liên hệ trong vòng 2 giờ làm việc. Bạn có thể gửi thêm mã đơn hàng và chi tiết sự việc để shop xử lý nhanh hơn."
+      "tra_loi": "Shop rất xin lỗi về trải nghiệm chưa tốt của bạn. Mình đã ghi nhận phản ánh và chuyển ngay cho nhân viên phụ trách; bạn sẽ được liên hệ trong vòng 2 giờ làm việc. Bạn có thể gửi thêm mã đơn hàng và chi tiết sự việc để shop xử lý nhanh hơn.",
+      "chuyen_nhan_vien": true
     }
   ]
 }

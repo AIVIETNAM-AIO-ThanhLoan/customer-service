@@ -19,32 +19,56 @@ from psycopg import sql
 from psycopg.conninfo import make_conninfo
 
 from src.config import settings
-from src.llm import LLMClient
+from src.llm import LLMClient, LLMError
 
 STAFF_TOKEN = "staff-test-token"
 STAFF_HEADERS = {"X-Staff-Token": STAFF_TOKEN}
 PASSWORD = "matkhau123"
 
-# Mục FAQ mà LLM giả chọn cho câu hỏi về giao hàng
+# Các mục FAQ mà LLM giả chọn
 SHIP_FAQ_ID = "faq_003"
+HOTLINE_FAQ_ID = "faq_045"
+COMPLAINT_FAQ_ID = "faq_049"  # có cờ chuyen_nhan_vien
 with open(settings.DATA_FAQ_PATH, encoding="utf-8") as _f:
-    SHIP_ANSWER = next(i["tra_loi"] for i in json.load(_f)["faq"] if i["id"] == SHIP_FAQ_ID)
+    FAQ_BY_ID = {i["id"]: i for i in json.load(_f)["faq"]}
+SHIP_ANSWER = FAQ_BY_ID[SHIP_FAQ_ID]["tra_loi"]
 
 APP_TABLES = "query_logs, attachments, ticket_messages, tickets, customer_sessions, customers"
 
 
-def fake_generate(self, prompt: str) -> str:
-    """Thay cho LLM router: đọc câu hỏi trong prompt và trả mã theo từ khóa."""
-    query = prompt.rsplit("CÂU HỎI:", 1)[-1].split("MÃ:")[0].lower()
+def tool_message(name: str, **args) -> dict:
+    """Message của assistant có một tool_call, đúng định dạng DeepSeek trả về."""
+    return {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+            {"id": "call_1", "type": "function", "function": {"name": name, "arguments": json.dumps(args)}}
+        ],
+    }
+
+
+def fake_complete(self, system: str, user: str, tools=None) -> dict:
+    """Thay cho LLM router: chọn công cụ theo từ khóa trong câu của khách (message user)."""
+    query = user.lower()
     if "#llm-error" in query:
-        return "Lỗi kết nối LLM: giả lập mất mạng"
+        raise LLMError("giả lập mất mạng")
+    if "#no-tool" in query:
+        return {"role": "assistant", "content": SHIP_FAQ_ID}
+    if "#bad-faq" in query:
+        return tool_message("tra_loi_faq", ma="faq_999")
+    if "#unknown-tool" in query:
+        return tool_message("xoa_du_lieu")
+    if "khiếu nại" in query:
+        return tool_message("tra_loi_faq", ma=COMPLAINT_FAQ_ID)
+    if "hotline" in query:
+        return tool_message("tra_loi_faq", ma=HOTLINE_FAQ_ID)
     if "nhân viên" in query:
-        return "escalate"
+        return tool_message("chuyen_nhan_vien", ly_do="Khách muốn gặp người thật")
     if "mấy giờ" in query:
-        return "clock"
+        return tool_message("xem_gio")
     if "giao hàng" in query or "ship" in query:
-        return SHIP_FAQ_ID
-    return "NONE"
+        return tool_message("tra_loi_faq", ma=SHIP_FAQ_ID)
+    return tool_message("ngoai_pham_vi")
 
 
 def create_database(admin_url: str, name: str) -> None:
@@ -74,7 +98,7 @@ def test_database(admin_url):
     settings.DATABASE_URL = make_conninfo(settings.database_url, dbname=name)
     settings.STAFF_TOKEN = STAFF_TOKEN
     patcher = pytest.MonkeyPatch()
-    patcher.setattr(LLMClient, "generate", fake_generate)
+    patcher.setattr(LLMClient, "complete", fake_complete)
     yield settings.DATABASE_URL
 
     patcher.undo()

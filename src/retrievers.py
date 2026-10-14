@@ -46,6 +46,7 @@ class InternalRetriever:
         if best_score >= self.threshold:
             return {
                 "matched": True,
+                "faq_id": self.faq_items[best_idx]["id"],
                 "context": self.faq_items[best_idx]["tra_loi"],
                 "confidence": round(best_score, 3),
             }

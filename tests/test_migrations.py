@@ -47,7 +47,8 @@ def legacy_db(admin_url, monkeypatch):
 
 
 def test_0002_merges_tickets_and_moves_first_messages(legacy_db):
-    assert run_migrations() == ["0002_conversation_per_account", "0003_ticket_closed_at"]
+    assert run_migrations()[:2] == ["0002_conversation_per_account", "0003_ticket_closed_at"]
+    assert run_migrations() == []  # chạy lại không áp dụng gì thêm
 
     with psycopg.connect(legacy_db) as conn:
         tickets = conn.execute(

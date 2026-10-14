@@ -347,6 +347,14 @@
 .st-actions { display: flex; gap: 8px; }
 .st-btn.danger { border-color: var(--c-waiting); color: var(--c-waiting); }
 .st-btn.danger:hover { background: rgba(225, 29, 72, 0.08); }
+.st-reason {
+  margin: 0;
+  padding: 8px 16px;
+  background: rgba(245, 158, 11, 0.12);
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  line-height: 1.4;
+}
 .st-closed-note {
   margin: 0;
   padding: 8px 16px;
