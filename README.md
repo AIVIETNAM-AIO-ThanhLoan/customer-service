@@ -12,7 +12,7 @@ Chatbot chăm sóc khách hàng cho shop đồ điện tử và phụ kiện onl
 - **Chuyển nhân viên**: khi khách yêu cầu gặp người thật, hoặc khi câu hỏi chứa dữ liệu cá nhân (SĐT, email, CCCD, số thẻ) hoặc nội dung vi phạm chính sách. Hệ thống tạo ticket để nhân viên trả lời.
 - **Tài khoản khách hàng**: khách phải đăng ký, đăng nhập mới chat được. Mỗi tài khoản có một cuộc trò chuyện duy nhất, lịch sử được giữ khi tải lại trang hoặc đổi thiết bị.
 - **Gửi ảnh**: khách gửi ảnh JPEG, PNG, GIF, WebP (tối đa 5 MB); ảnh được chuyển cho nhân viên.
-- **Trang nhân viên**: xem danh sách cuộc trò chuyện cần hỗ trợ (tin chưa đọc in đậm), đọc toàn bộ lịch sử, trả lời và đóng. Khi nhân viên đã trả lời, bot im lặng cho đến khi đóng; khách nhắn lại sau khi đóng thì cuộc trò chuyện được mở lại.
+- **Trang nhân viên** (`/staff`): bảng quản lý có tìm kiếm (tên, email, nội dung tin nhắn), các tab Cần hỗ trợ / Chưa đọc / Tất cả / Chỉ bot / Đã đóng kèm số đếm, dải màu và nhãn theo trạng thái, cột "Liên hệ lần cuối", phân trang. Bấm một dòng để mở panel hội thoại: đọc toàn bộ lịch sử và ảnh, trả lời (Enter để gửi), đóng hoặc mở lại. Ticket đã đóng được giữ ở tab "Đã đóng". Khi nhân viên đã trả lời, bot im lặng cho đến khi đóng; khách nhắn lại sau khi đóng thì cuộc trò chuyện được mở lại.
 - **Ghi log**: mọi câu hỏi và nguồn trả lời được ghi vào Postgres (bảng `query_logs`).
 
 ## Kiến trúc
@@ -217,12 +217,13 @@ Thư mục `data/customers_service/` còn các file nguồn và file phục vụ
 | GET | `/api/chat/messages?after_id=0` | Lịch sử trò chuyện; `after_id` để chỉ lấy tin mới. |
 | GET | `/api/chat/attachments/{id}` | Ảnh trong cuộc trò chuyện của chính khách đó. |
 | GET | `/api/staff/login` | Kiểm tra mật khẩu nhân viên. |
-| GET | `/api/staff/tickets?status=open` | Danh sách cuộc trò chuyện (`bot`, `open`, `closed`). |
+| GET | `/api/staff/tickets` | Danh sách, tham số tùy chọn: `status` (`bot`, `open`, `closed`), `unread=true`, `q` (tìm kiếm), `limit`, `offset`. Trả kèm `total` và `counts` cho các tab. |
 | GET | `/api/staff/tickets/{id}` | Chi tiết và toàn bộ tin nhắn. |
 | GET | `/api/staff/attachments/{id}` | Ảnh khách gửi. |
 | POST | `/api/staff/tickets/{id}/read` | Đánh dấu đã đọc. |
 | POST | `/api/staff/tickets/{id}/reply` | Nhân viên trả lời. Body: `{text}`. |
-| POST | `/api/staff/tickets/{id}/close` | Đóng. |
+| POST | `/api/staff/tickets/{id}/close` | Đóng (không xóa, chuyển sang tab "Đã đóng"). |
+| POST | `/api/staff/tickets/{id}/reopen` | Mở lại cuộc trò chuyện đã đóng. |
 
 Các endpoint `/api/chat/...` cần đăng nhập (cookie `cs_session`, do `/api/auth/login` đặt). Các endpoint `/api/staff/...` cần header `X-Staff-Token`. Tài liệu tự động của FastAPI có tại http://localhost:8000/docs.
 

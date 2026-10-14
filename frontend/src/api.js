@@ -52,8 +52,14 @@ export async function fetchAttachment(token, id) {
 
 export const staffLogin = (token) => request("/staff/login", { token });
 
-export const listTickets = (token, status = "open") =>
-  request(`/staff/tickets?status=${status}`, { token });
+// status: bot | open | closed (bỏ trống là tất cả); unread: chỉ ticket chưa đọc; q: từ khóa tìm kiếm
+export function listTickets(token, { status, unread, q, limit = 20, offset = 0 } = {}) {
+  const params = new URLSearchParams({ limit, offset });
+  if (status) params.set("status", status);
+  if (unread) params.set("unread", "true");
+  if (q) params.set("q", q);
+  return request(`/staff/tickets?${params}`, { token });
+}
 
 export const getTicket = (token, id) => request(`/staff/tickets/${id}`, { token });
 
@@ -65,3 +71,6 @@ export const markTicketRead = (token, id) =>
 
 export const closeTicket = (token, id) =>
   request(`/staff/tickets/${id}/close`, { method: "POST", token });
+
+export const reopenTicket = (token, id) =>
+  request(`/staff/tickets/${id}/reopen`, { method: "POST", token });

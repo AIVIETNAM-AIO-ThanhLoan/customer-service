@@ -101,7 +101,7 @@ def add_turn(
             new_messages.append(_insert_message(conn, ticket_id, "bot", bot_text))
 
         conn.execute(
-            "UPDATE tickets SET status = %s, last_activity_at = now(), "
+            "UPDATE tickets SET status = %s, last_activity_at = now(), closed_at = NULL, "
             # Chỉ báo chưa đọc khi nhân viên nhìn thấy cuộc trò chuyện (trạng thái open)
             " staff_unread = staff_unread OR %s, "
             # Mở lại sau khi đóng: bot trả lời lại từ đầu
@@ -143,11 +143,49 @@ def get_attachment(attachment_id: int, customer_id: int | None = None) -> dict |
         return conn.execute(sql, params).fetchone()
 
 
-def list_tickets(status: str | None = None) -> list[dict]:
-    """Danh sách cho nhân viên: chưa đọc lên đầu, kèm tên khách và tin gần nhất của khách."""
-    sql = """
+def _like_pattern(text: str) -> str:
+    """Chuỗi tìm kiếm an toàn cho ILIKE: ký tự % và _ do người dùng gõ chỉ là chữ thường."""
+    escaped = text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+    return f"%{escaped}%"
+
+
+def list_tickets(
+    status: str | None = None,
+    unread: bool = False,
+    q: str = "",
+    limit: int = 20,
+    offset: int = 0,
+) -> tuple[list[dict], int]:
+    """
+    Danh sách cho nhân viên và tổng số dòng khớp bộ lọc (để phân trang).
+
+    q tìm theo tên, email khách hoặc nội dung bất kỳ tin nhắn nào trong cuộc trò chuyện.
+    Tab "Đã đóng" xếp theo lúc đóng; các tab còn lại để chưa đọc lên đầu rồi theo hoạt động gần nhất.
+    """
+    where, params = [], []
+    if status:
+        where.append("t.status = %s")
+        params.append(status)
+    if unread:
+        where.append("t.staff_unread")
+    q = q.strip()
+    if q:
+        pattern = _like_pattern(q)
+        where.append(
+            "(c.full_name ILIKE %s OR c.email ILIKE %s OR EXISTS ("
+            "SELECT 1 FROM ticket_messages mq WHERE mq.ticket_id = t.id AND mq.text ILIKE %s))"
+        )
+        params += [pattern, pattern, pattern]
+    where_sql = f" WHERE {' AND '.join(where)}" if where else ""
+
+    order = (
+        "t.closed_at DESC NULLS LAST, t.id DESC"
+        if status == "closed"
+        else "t.staff_unread DESC, t.last_activity_at DESC, t.id DESC"
+    )
+    sql = f"""
         SELECT t.id, t.session_id, t.customer_id, t.status, t.staff_unread, t.bot_paused,
-               t.created_at, t.last_activity_at,
+               t.created_at, t.last_activity_at, t.closed_at,
                c.full_name AS customer_name, c.email AS customer_email,
                last_msg.preview
         FROM tickets t
@@ -159,14 +197,31 @@ def list_tickets(status: str | None = None) -> list[dict]:
             ORDER BY m.created_at DESC, m.id DESC
             LIMIT 1
         ) last_msg ON true
+        {where_sql}
+        ORDER BY {order}
+        LIMIT %s OFFSET %s
     """
-    params: tuple = ()
-    if status:
-        sql += " WHERE t.status = %s"
-        params = (status,)
-    sql += " ORDER BY t.staff_unread DESC, t.last_activity_at DESC, t.id DESC"
+    count_sql = (
+        "SELECT count(*) AS n FROM tickets t LEFT JOIN customers c ON c.id = t.customer_id"
+        + where_sql
+    )
     with connect() as conn:
-        return conn.execute(sql, params).fetchall()
+        rows = conn.execute(sql, (*params, limit, offset)).fetchall()
+        total = conn.execute(count_sql, params).fetchone()["n"]
+    return rows, total
+
+
+def counts() -> dict:
+    """Số cuộc trò chuyện ở mỗi tab của trang nhân viên."""
+    with connect() as conn:
+        return conn.execute(
+            "SELECT count(*) AS all, "
+            "       count(*) FILTER (WHERE status = 'bot') AS bot, "
+            "       count(*) FILTER (WHERE status = 'open') AS open, "
+            "       count(*) FILTER (WHERE staff_unread) AS unread, "
+            "       count(*) FILTER (WHERE status = 'closed') AS closed "
+            "FROM tickets"
+        ).fetchone()
 
 
 def get_ticket(ticket_id: int) -> dict | None:
@@ -197,9 +252,11 @@ def mark_read(ticket_id: int) -> bool:
 
 def add_staff_reply(ticket_id: int, text: str) -> bool:
     with connect() as conn:
-        # Nhân viên đã trả lời: bot tạm dừng cho đến khi đóng
+        # Nhân viên đã trả lời: cuộc trò chuyện mở (kể cả khi đã đóng trước đó),
+        # bot tạm dừng cho đến khi đóng
         cur = conn.execute(
-            "UPDATE tickets SET last_activity_at = now(), bot_paused = true WHERE id = %s",
+            "UPDATE tickets SET status = 'open', closed_at = NULL, bot_paused = true, "
+            "last_activity_at = now() WHERE id = %s",
             (ticket_id,),
         )
         if cur.rowcount == 0:
@@ -209,9 +266,21 @@ def add_staff_reply(ticket_id: int, text: str) -> bool:
 
 
 def close_ticket(ticket_id: int) -> bool:
+    """Đóng nhưng không xóa: cuộc trò chuyện chuyển sang tab "Đã đóng" để xem lại hoặc mở lại."""
     with connect() as conn:
         cur = conn.execute(
-            "UPDATE tickets SET status = 'closed', bot_paused = false, staff_unread = false "
+            "UPDATE tickets SET status = 'closed', closed_at = now(), bot_paused = false, "
+            "staff_unread = false WHERE id = %s",
+            (ticket_id,),
+        )
+        return cur.rowcount > 0
+
+
+def reopen_ticket(ticket_id: int) -> bool:
+    """Nhân viên mở lại để tiếp tục hỗ trợ. Bot vẫn trả lời cho đến khi nhân viên nhắn."""
+    with connect() as conn:
+        cur = conn.execute(
+            "UPDATE tickets SET status = 'open', closed_at = NULL, last_activity_at = now() "
             "WHERE id = %s",
             (ticket_id,),
         )
