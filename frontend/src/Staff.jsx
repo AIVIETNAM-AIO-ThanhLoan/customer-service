@@ -109,6 +109,8 @@ export default function Staff() {
   const [reply, setReply] = useState("");
   const [error, setError] = useState("");
   const threadEnd = useRef(null);
+  const sendingRef = useRef(false);
+  const [sending, setSending] = useState(false);
 
   const refresh = () => setRefreshKey((k) => k + 1);
 
@@ -266,15 +268,27 @@ export default function Staff() {
     }
   }
 
-  const send = (e) => {
+  async function send(e) {
     e?.preventDefault();
     const text = reply.trim();
-    if (!text) return;
-    act(async () => {
+    // Khóa bằng ref chứ không bằng state: hai sự kiện gửi sát nhau (Enter hai lần, Enter rồi bấm nút) đều thấy
+    // cùng một `reply` và state chưa kịp cập nhật giữa hai lần, nên chỉ ref chặn được lần thứ hai.
+    if (!text || sendingRef.current) return;
+    sendingRef.current = true;
+    setSending(true);
+    setReply(""); // xóa ngay, không đợi máy chủ trả lời
+    try {
       await replyTicket(token, selectedId, text);
-      setReply("");
-    });
-  };
+      setDetail(await getTicket(token, selectedId));
+      refresh();
+    } catch (err) {
+      setReply(text); // lỗi: trả lại nội dung để nhân viên gửi lại, không mất tin đã gõ
+      handleError(err);
+    } finally {
+      sendingRef.current = false;
+      setSending(false);
+    }
+  }
 
   if (checking) return <div className="page" />;
 
@@ -498,7 +512,8 @@ export default function Staff() {
                   value={reply}
                   onChange={(e) => setReply(e.target.value)}
                   onKeyDown={(e) => {
-                    if (e.key === "Enter" && !e.shiftKey) send(e);
+                    // Enter dùng để chốt chữ khi đang gõ tiếng Việt (isComposing, keyCode 229) thì không phải lệnh gửi
+                    if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing && e.keyCode !== 229) send(e);
                   }}
                   placeholder={
                     detail.status === "closed"
@@ -508,7 +523,7 @@ export default function Staff() {
                   rows={2}
                   maxLength={2000}
                 />
-                <button type="submit" disabled={!reply.trim()}>Gửi</button>
+                <button type="submit" disabled={!reply.trim() || sending}>Gửi</button>
               </form>
             </>
           )}

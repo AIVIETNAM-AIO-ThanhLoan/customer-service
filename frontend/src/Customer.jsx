@@ -31,6 +31,7 @@ export default function Customer() {
   const fileRef = useRef(null);
   const lastId = useRef(0);
   const bottomRef = useRef(null);
+  const sendingRef = useRef(false); // khóa đồng bộ: `busy` là state nên không chặn được hai lần gửi sát nhau
 
   const hasUserMessage = messages.some((m) => m.sender === "customer" || m.kind === "pending");
 
@@ -110,7 +111,8 @@ export default function Customer() {
   async function send(text) {
     const content = text.trim();
     const image = pending;
-    if (busy || (!content && !image)) return;
+    if (busy || sendingRef.current || (!content && !image)) return;
+    sendingRef.current = true;
     setInput("");
     setPending(null);
 
@@ -130,6 +132,7 @@ export default function Customer() {
       showError(`Không gửi được: ${err.message}`);
     } finally {
       if (image) URL.revokeObjectURL(image.url);
+      sendingRef.current = false;
       setBusy(false);
     }
   }
@@ -293,6 +296,10 @@ export default function Customer() {
             onChange={(e) => setInput(e.target.value)}
             placeholder={pending ? "Thêm lời nhắn (không bắt buộc)..." : "Nhập câu hỏi của bạn..."}
             maxLength={1000}
+            // Enter dùng để chốt chữ khi đang gõ tiếng Việt thì không được gửi form
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && (e.nativeEvent.isComposing || e.keyCode === 229)) e.preventDefault();
+            }}
             aria-label="Nhập câu hỏi"
           />
           <button
