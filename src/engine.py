@@ -4,8 +4,10 @@ from dataclasses import dataclass
 
 from src.clock import now_vn_text
 from src.logger import QueryLogger
+from src.order_answers import HUMAN_HINT, describe_order
+from src.orders import ORDER_CODE, TRACKING_CODE, OrderClient, OrderLookupError
 from src.retrievers import InternalRetriever, fold_vi
-from src.router import CLOCK, ERROR, ESCALATE, FAQ, OUT_OF_SCOPE, FAQRouter
+from src.router import CLOCK, ERROR, ESCALATE, FAQ, OUT_OF_SCOPE, FAQRouter, Route
 from src.safety import check_risk
 
 ESCALATE_MESSAGE = (
@@ -18,9 +20,6 @@ REFUSE_MESSAGE = (
     "thanh toán và sản phẩm của shop. Bạn có thể hỏi mình về những nội dung đó, "
     "hoặc gõ \"gặp nhân viên\" để được hỗ trợ thêm."
 )
-
-# Mã đơn dạng DH + 8 chữ số: mã nhận ra chắc chắn được thì không cần hỏi LLM, chuyển nhân viên tra giúp
-ORDER_CODE = re.compile(r"(?<![A-Za-z0-9])DH\d{8}(?!\d)", re.IGNORECASE)
 
 # Khách xin gặp người thật. Chỉ dùng khi LLM router lỗi, để yêu cầu này vẫn tới được nhân viên
 # thay vì phụ thuộc vào việc TF-IDF có tình cờ khớp một mục FAQ nào đó hay không. So khớp trên chữ bỏ dấu.
@@ -54,6 +53,7 @@ class ChatbotEngine:
     def __init__(self):
         self.faq_router = FAQRouter()
         self.internal_retriever = InternalRetriever()  # dự phòng khi LLM router lỗi
+        self.orders = OrderClient()  # tra đơn qua hệ thống đơn hàng
         self.logger = QueryLogger()
 
     def process_query(
@@ -73,20 +73,19 @@ class ChatbotEngine:
         if risk:
             return self._escalate(turn, RISK_REASONS[risk], route="safety")
 
-        # 1. Mã đơn hàng: mã tự nhận ra, không cần LLM
-        order = ORDER_CODE.search(query)
-        if order:
-            code = order.group(0).upper()
-            return self._escalate(
-                turn,
-                f"Khách hỏi về đơn hàng {code}",
-                route="order_code",
-                response=f"Mình đã chuyển mã đơn {code} cho nhân viên tra giúp, bạn vui lòng chờ trong giây lát.",
-            )
-
-        # 2. LLM chọn một công cụ; mã chạy công cụ và trả lời bằng nội dung cố định
+        # 1. LLM chọn một công cụ. Chạy một lần cho mọi trường hợp bên dưới (kể cả tin có mã đơn: cần biết
+        #    khách có đang đòi gặp người hay khiếu nại không).
         route = self.faq_router.route(query, history)
 
+        # 2. Tin có mã đơn hoặc mã vận đơn: tra đơn và trả lời bằng nội dung cố định
+        answer = self._answer_order(turn, route)
+        if answer:
+            return answer
+
+        return self._dispatch(turn, route)
+
+    def _dispatch(self, turn: _Turn, route: Route) -> dict:
+        """Chạy công cụ mà router đã chọn. Mã chạy công cụ và trả lời bằng nội dung cố định."""
         if route.kind == CLOCK:
             # Giờ lấy từ đồng hồ hệ thống, không để LLM nói
             return self._finish(turn, "TIME_CLOCK", now_vn_text(), route=route.tool)
@@ -98,6 +97,63 @@ class ChatbotEngine:
             return self._finish(turn, "OUT_OF_SCOPE", REFUSE_MESSAGE, route=route.tool)
         assert route.kind == ERROR
         return self._fallback(turn, route.error)
+
+    def _wants_human(self, query: str, route: Route) -> bool:
+        """Khách đòi gặp người hoặc đang khiếu nại: việc này ưu tiên hơn tra đơn."""
+        if route.kind == ESCALATE:
+            return True
+        if route.kind == FAQ:
+            return bool(self.faq_router.by_id[route.faq_id].get("chuyen_nhan_vien"))
+        # LLM lỗi: không có kết quả để dựa vào nên nhận ra bằng từ khóa
+        return route.kind == ERROR and bool(HUMAN_REQUEST.search(fold_vi(query)))
+
+    def _answer_order(self, turn: _Turn, route: Route) -> dict | None:
+        """
+        Tra đơn khi tin có mã đơn (DH + 8 chữ số) hoặc mã vận đơn (tên hàng + 4 chữ số). Trả về None khi
+        không phải việc của tra đơn, để luồng thường xử lý tiếp.
+
+        - Khách đòi gặp người hoặc khiếu nại: None, router sẽ chuyển nhân viên.
+        - Hệ thống đơn hàng lỗi: với mã đơn thì chuyển nhân viên tra giúp (không báo lỗi kỹ thuật cho khách).
+          Mã vận đơn chỉ là chữ cộng bốn chữ số nên có thể không phải mã vận đơn ("USB2024"): để bot trả lời như thường.
+        """
+        if self._wants_human(turn.query, route):
+            return None
+        match = ORDER_CODE.search(turn.query)
+        by_code = match is not None
+        match = match or TRACKING_CODE.search(turn.query)
+        if match is None:
+            return None
+        code = match.group(0).upper()
+        router_error = route.error  # LLM lỗi nhưng tra đơn không cần LLM: vẫn ghi lỗi để thống kê
+
+        try:
+            order = self.orders.get_by_code(code) if by_code else self.orders.get_by_tracking(code)
+        except OrderLookupError as err:
+            if not by_code:
+                return None
+            return self._escalate(
+                turn,
+                f"Khách hỏi về đơn hàng {code} nhưng hệ thống đơn hàng không phản hồi",
+                response=f"Hiện mình chưa tra được đơn {code}. Mình đã chuyển cho nhân viên tra giúp, "
+                         "bạn vui lòng chờ trong giây lát.",
+                route="order_lookup",
+                lookup_error=str(err)[:500],
+                router_error=router_error,
+            )
+
+        if order is None:
+            if not by_code:
+                return None
+            return self._finish(
+                turn,
+                "ORDER_LOOKUP",
+                f"Mình không tìm thấy đơn {code}. Bạn kiểm tra lại mã giúp mình nhé, hoặc {HUMAN_HINT}.",
+                route="order_lookup",
+                router_error=router_error,
+            )
+        return self._finish(
+            turn, "ORDER_LOOKUP", describe_order(order), route="order_lookup", router_error=router_error
+        )
 
     def _fallback(self, turn: _Turn, router_error: str) -> dict:
         """LLM lỗi hoặc trả kết quả không hợp lệ: dùng từ khóa và TF-IDF. Lỗi được ghi vào log để thống kê."""

@@ -19,11 +19,15 @@ class QueryLogger:
         faq_id: str | None = None,
         router_error: str | None = None,
         customer_id: int | None = None,
+        lookup_error: str | None = None,
     ):
-        """route, faq_id, router_error: xem migrations/0005. customer_id để xóa log cùng cuộc trò chuyện."""
+        """route, faq_id, router_error: xem migrations/0005; lookup_error: migrations/0006.
+        customer_id để xóa log cùng cuộc trò chuyện."""
         with connect() as conn:
             conn.execute(
                 "INSERT INTO query_logs (query, source, confidence, response, latency_ms, "
-                "route, faq_id, router_error, customer_id) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)",
-                (query, source, confidence, response, latency_ms, route, faq_id, router_error, customer_id),
+                "route, faq_id, router_error, customer_id, lookup_error) "
+                "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)",
+                (query, source, confidence, response, latency_ms, route, faq_id, router_error, customer_id,
+                 lookup_error),
             )
