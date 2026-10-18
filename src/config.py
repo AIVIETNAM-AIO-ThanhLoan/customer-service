@@ -15,6 +15,10 @@ class Settings(BaseSettings):
     # Strict mode của DeepSeek (đường dẫn /beta): ép tham số khớp JSON Schema, kể cả enum mã FAQ
     LLM_STRICT_TOOLS: bool = False
 
+    # Hệ thống đơn hàng để bot tra đơn (GET /v1/orders/{mã}). Để trống thì bot không tra đơn mà chuyển nhân viên.
+    ORDER_API_URL: str = ""
+    ORDER_API_TIMEOUT_SECONDS: float = 3.0  # khách đang chờ nên không đợi lâu; lỗi thì chuyển nhân viên
+
     # Postgres chạy bằng docker compose; mặc định khớp với docker-compose.yml
     POSTGRES_USER: str = "chatbot"
     POSTGRES_PASSWORD: str = "chatbot"

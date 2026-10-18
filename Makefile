@@ -1,10 +1,13 @@
-.PHONY: help up down restart build logs ps migrate test backup reset-db
+.PHONY: help up up-mock down restart build logs ps migrate test backup reset-db
 
 help: ## Hiện danh sách lệnh
 	@grep -E "^[a-z-]+:.*## " $(MAKEFILE_LIST) | awk -F ":.*## " "{printf \"  %-10s %s\\n\", \$$1, \$$2}"
 
 up: ## Build (nếu cần) và chạy toàn bộ stack ở nền
 	docker compose up -d --build
+
+up-mock: ## Chạy cả stack cùng mock API đơn hàng (dữ liệu giả lập) để bot tra đơn
+	docker compose --profile mock up -d --build
 
 down: ## Dừng stack, giữ nguyên dữ liệu
 	docker compose down

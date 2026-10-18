@@ -8,6 +8,7 @@ Cấu hình chung cho test.
 """
 
 import json
+from pathlib import Path
 import struct
 import uuid
 import zlib
@@ -20,6 +21,7 @@ from psycopg.conninfo import make_conninfo
 
 from src.config import settings
 from src.llm import LLMClient, LLMError
+from src.orders import OrderLookupError
 from src.router import NEW_MESSAGE_MARKER
 
 # Bản gọi DeepSeek thật của LLMClient, giữ lại trước khi fixture thay bằng bản giả (dùng cho test_llm.py)
@@ -49,6 +51,40 @@ def tool_message(name: str, **args) -> dict:
             {"id": "call_1", "type": "function", "function": {"name": name, "arguments": json.dumps(args)}}
         ],
     }
+
+
+class FakeOrders:
+    """
+    Hệ thống đơn hàng giả: dùng đúng 15 đơn mẫu của mock API, che số điện thoại như API thật.
+    Mã đặc biệt để giả lập lỗi: DH00000500 và FAIL1234 làm hệ thống đơn hàng không phản hồi.
+    Ghi lại các mã đã tra (calls) để test kiểm tra có gọi hệ thống đơn hàng hay không.
+    """
+
+    FAIL_ORDER = "DH00000500"
+    FAIL_TRACKING = "FAIL1234"
+
+    def __init__(self):
+        path = Path(__file__).resolve().parent.parent / "mock_api" / "seed" / "orders.json"
+        orders = json.loads(path.read_text(encoding="utf-8"))["orders"]
+        self.by_code = {o["ma_don_hang"]: o for o in orders}
+        self.by_tracking = {o["ma_van_don"]: o for o in orders if o.get("ma_van_don")}
+        self.calls = []
+
+    @staticmethod
+    def _public(order):
+        return None if order is None else {**order, "so_dien_thoai": order["so_dien_thoai"][:3] + "xxxxxxx"}
+
+    def get_by_code(self, code):
+        self.calls.append(code)
+        if code == self.FAIL_ORDER:
+            raise OrderLookupError("giả lập hệ thống đơn hàng không phản hồi")
+        return self._public(self.by_code.get(code))
+
+    def get_by_tracking(self, code):
+        self.calls.append(code)
+        if code == self.FAIL_TRACKING:
+            raise OrderLookupError("giả lập hệ thống đơn hàng không phản hồi")
+        return self._public(self.by_tracking.get(code))
 
 
 def fake_complete(self, system: str, user: str, tools=None) -> dict:
@@ -117,6 +153,14 @@ def app(test_database):
     # Vào context để chạy lifespan một lần: migration + nạp engine
     with TestClient(app):
         yield app
+
+
+@pytest.fixture(autouse=True)
+def fake_orders(app):
+    """Mọi test dùng hệ thống đơn hàng giả: không gọi mạng, dù .env có đặt ORDER_API_URL."""
+    orders = FakeOrders()
+    app.state.engine.orders = orders
+    return orders
 
 
 @pytest.fixture(autouse=True)

@@ -9,7 +9,8 @@ Chatbot chăm sóc khách hàng cho shop đồ điện tử và phụ kiện onl
 - **Trả lời từ FAQ**: câu trả lời lấy nguyên văn từ kho FAQ, không để LLM viết lại.
 - **Giờ hiện tại**: trả giờ theo múi giờ Việt Nam từ đồng hồ hệ thống.
 - **Ngoài phạm vi**: từ chối lịch sự.
-- **Chuyển nhân viên**: khi khách yêu cầu gặp người thật, khi khách gửi mã đơn hàng (DH + 8 chữ số), khi câu hỏi chứa dữ liệu cá nhân (SĐT, email, CCCD, số thẻ) hoặc nội dung vi phạm chính sách, hoặc khi hỏi một mục FAQ có cờ `chuyen_nhan_vien` (ví dụ khiếu nại). Nhân viên thấy lý do chuyển ở đầu cuộc trò chuyện.
+- **Tra đơn hàng**: khách gửi mã đơn (`DH` + 8 chữ số) hoặc mã vận đơn (ví dụ `ROBOT3044`), bot tra qua hệ thống đơn hàng và trả lời trạng thái, ngày giao dự kiến, hoàn tiền bằng câu mẫu cố định theo từng trạng thái (không để LLM viết lời, không nói số điện thoại hay tổng tiền). Khách đòi gặp người hoặc khiếu nại thì vẫn chuyển nhân viên, không tra đơn. Hệ thống đơn hàng lỗi thì chuyển nhân viên tra giúp, khách không thấy lỗi kỹ thuật.
+- **Chuyển nhân viên**: khi khách yêu cầu gặp người thật, khi câu hỏi chứa dữ liệu cá nhân (SĐT, email, CCCD, số thẻ) hoặc nội dung vi phạm chính sách, hoặc khi hỏi một mục FAQ có cờ `chuyen_nhan_vien` (ví dụ khiếu nại). Nhân viên thấy lý do chuyển ở đầu cuộc trò chuyện.
 - **Tài khoản khách hàng**: khách phải đăng ký, đăng nhập mới chat được. Mỗi tài khoản có một cuộc trò chuyện duy nhất, lịch sử được giữ khi tải lại trang hoặc đổi thiết bị.
 - **Gửi ảnh**: khách gửi ảnh JPEG, PNG, GIF, WebP (tối đa 5 MB); ảnh được chuyển cho nhân viên.
 - **Trang nhân viên** (`/staff`): bảng quản lý có tìm kiếm (tên, email, nội dung tin nhắn), các tab Cần hỗ trợ / Chưa đọc / Tất cả / Chỉ bot / Đã đóng kèm số đếm, dải màu và nhãn theo trạng thái, cột "Liên hệ lần cuối", phân trang. Bấm một dòng để mở panel hội thoại: đọc toàn bộ lịch sử và ảnh, trả lời (Enter để gửi), đóng hoặc mở lại. Ticket đã đóng được giữ ở tab "Đã đóng". Khi nhân viên đã trả lời, bot im lặng cho đến khi đóng; khách nhắn lại sau khi đóng thì cuộc trò chuyện được mở lại.
@@ -31,7 +32,7 @@ viên (/staff)                             │   ├─ router.py   (LLM chọn 
 Luồng xử lý một câu hỏi:
 
 1. Bộ lọc an toàn → chuyển nhân viên, không gọi LLM: số điện thoại (kể cả có dấu cách hoặc chấm), email, số thẻ (đi kèm chữ "thẻ", hoặc 15 đến 16 chữ số đúng thuật toán Luhn), giấy tờ hoặc tài khoản ngân hàng khi đi kèm từ như "cccd", "stk"; nội dung vi phạm chính sách; chửi bậy. Giá tiền, mã đơn, số lượng, IMEI, serial và mã vận đơn không bị chặn. Các từ dễ trùng với từ thường ("ma túy", "mã độc") chỉ so khớp có dấu; chỉ khi khách gõ cả câu không dấu mới so khớp dạng không dấu.
-2. Có mã đơn dạng `DH` + 8 chữ số → chuyển nhân viên tra giúp (nhận bằng regex, không hỏi LLM).
+2. Tin có mã đơn (`DH` + 8 chữ số) hoặc mã vận đơn: tra đơn qua `ORDER_API_URL` và trả lời bằng câu mẫu theo trạng thái đơn. Đơn không tồn tại thì nhờ khách kiểm tra lại mã. Hệ thống đơn hàng lỗi thì chuyển nhân viên (với mã đơn) hoặc để bot trả lời như thường (với mã vận đơn, vì chữ cộng bốn chữ số như `USB2024` có thể không phải mã vận đơn). Nếu router (bước 3) cho thấy khách đòi gặp người hoặc khiếu nại thì không tra đơn mà chuyển nhân viên.
 3. LLM router nhận vài tin gần nhất của cuộc trò chuyện (dạng văn bản trong message của người dùng, đã che dữ liệu cá nhân) để hiểu câu hỏi nối tiếp, rồi gọi đúng một công cụ (khai báo bằng JSON Schema):
    - `tra_loi_faq(ma)`: `ma` là enum các id FAQ, nên LLM không thể trả mã không tồn tại → trả nguyên văn câu trả lời của FAQ. Mục có cờ `chuyen_nhan_vien` còn chuyển cuộc trò chuyện cho nhân viên;
    - `chuyen_nhan_vien(ly_do)`: khách muốn gặp người thật → chuyển nhân viên, `ly_do` được ghi lại;
@@ -78,6 +79,8 @@ STAFF_TOKEN=mat-khau-nhan-vien-cua-ban
 | `LLM_MODEL` | Không | Mặc định `deepseek-flash`. |
 | `LLM_THINKING` | Không | Mặc định `false`: tắt chế độ suy luận của router cho nhanh (khoảng 0,8 giây mỗi câu). Đặt `true` nếu thấy chọn sai nhiều. |
 | `LLM_TIMEOUT_SECONDS` | Không | Mặc định `10`. Thời gian chờ mỗi lần gọi LLM; lỗi tạm thời được thử lại một lần nên khách chờ tối đa khoảng gấp đôi. |
+| `ORDER_API_URL` | Không | Địa chỉ hệ thống đơn hàng để bot tra đơn (`GET /v1/orders/{mã}`). Để trống thì bot không tra đơn, chỉ chuyển nhân viên. Trong Docker mặc định là mock API `http://mock-api:8000`; đặt `ORDER_API_URL=` (trống) trong `.env` để tắt. |
+| `ORDER_API_TIMEOUT_SECONDS` | Không | Mặc định `3`. Thời gian chờ hệ thống đơn hàng; quá hạn thì chuyển nhân viên. |
 | `LLM_STRICT_TOOLS` | Không | Mặc định `false`. Bật strict mode của DeepSeek (đường dẫn `/beta`); khi thử cho kết quả kém hơn nên để tắt. |
 | `CONFIDENCE_THRESHOLD` | Không | Ngưỡng TF-IDF dự phòng, mặc định `0.5`. |
 | `POSTGRES_*`, `DATABASE_URL` | Không | Kết nối Postgres. Mặc định khớp với `docker-compose.yml` (cổng `5434`). Xem `.env.example`. |
@@ -97,10 +100,11 @@ Dữ liệu Postgres nằm trong volume Docker `pgdata`; `make reset-db` sẽ x�
 
 ### 5. Chạy toàn bộ bằng Docker
 
-Stack gồm ba service: `db` (Postgres), `backend` (FastAPI) và `frontend` (giao diện qua nginx, nginx chuyển `/api` sang backend).
+Stack gồm ba service: `db` (Postgres), `backend` (FastAPI) và `frontend` (giao diện qua nginx, nginx chuyển `/api` sang backend). Thêm hai service tùy chọn thuộc profile `mock`: `mock-db` (Postgres 16 chứa đơn mẫu) và `mock-api` (API giả lập đơn hàng và ticket), để bot tra đơn khi test.
 
 ```bash
 make up        # build và chạy nền
+make up-mock   # như trên, kèm mock API đơn hàng (dữ liệu giả lập) để bot tra đơn
 make ps        # trạng thái các container
 make logs s=backend
 make down      # dừng, giữ dữ liệu
@@ -112,6 +116,7 @@ make help      # danh sách lệnh
 | http://127.0.0.1:8080 | Trang khách hàng |
 | http://127.0.0.1:8080/staff | Trang nhân viên |
 | http://127.0.0.1:5434 | Postgres (kết nối từ máy local) |
+| http://127.0.0.1:8765/docs | Mock API đơn hàng (chỉ khi chạy `make up-mock`; đơn mẫu `DH10000001` đến `DH10000015`) |
 
 Cổng frontend đổi được bằng `FRONTEND_PORT` trong `.env`. Backend không mở cổng ra ngoài; mọi request đi qua nginx.
 
@@ -178,6 +183,8 @@ Chạy `eval_router.py` sau mỗi lần sửa prompt hoặc thêm mục FAQ. Lư
 │   ├── engine.py             luồng xử lý chính
 │   ├── router.py             router tool calling: LLM chọn một công cụ
 │   ├── retrievers.py         TF-IDF dự phòng
+│   ├── orders.py             client tra đơn qua hệ thống đơn hàng
+│   ├── order_answers.py      câu trả lời cố định theo trạng thái đơn
 │   ├── safety.py             phát hiện rủi ro
 │   ├── clock.py              giờ hiện tại
 │   ├── llm.py                gọi DeepSeek
@@ -243,6 +250,7 @@ Các endpoint `/api/chat/...` cần đăng nhập (cookie `cs_session`, do `/api
 - Mật khẩu khách lưu dạng băm `scrypt`; token phiên lưu dạng băm SHA-256, gửi qua cookie `HttpOnly`. Khi chạy sau HTTPS, đặt `COOKIE_SECURE=true`.
 - Cuộc trò chuyện được xác định theo tài khoản đang đăng nhập ở phía server; khách không đọc hay ghi được vào cuộc trò chuyện của khách khác (có test kiểm tra).
 - Mật khẩu nhân viên là một mật khẩu dùng chung, không có tài khoản riêng. Chỉ phù hợp chạy nội bộ.
+- Tra đơn hiện chỉ bằng mã đơn hoặc mã vận đơn, **chưa xác minh người hỏi có phải chủ đơn không**: ai đăng nhập và biết mã đều xem được trạng thái. Vì vậy câu trả lời không có số điện thoại, tổng tiền hay địa chỉ. Trước khi dùng hệ thống đơn hàng thật cần thêm bước xác minh (ví dụ khớp số điện thoại của tài khoản với đơn).
 - Không có HTTPS và không giới hạn số request (kể cả đăng nhập). Cần thêm trước khi đưa ra internet.
 - Ticket và nhật ký lưu nguyên văn câu hỏi. Bot che dữ liệu cá nhân (số điện thoại, email, thẻ...) trong lịch sử trước khi gửi cho LLM, và tin có dữ liệu cá nhân được chuyển thẳng cho nhân viên mà không gọi LLM.
 - Xóa vĩnh viễn cuộc trò chuyện xóa cả dòng `query_logs` của khách đó. Giới hạn: dòng log từ trước migration 0005 chỉ gắn được với khách nếu ghép được đúng một tin nhắn cùng nội dung (cách nhau dưới 5 giây); dòng không ghép được không bị xóa. Bản sao lưu trong `backups/` vẫn chứa dữ liệu đã xóa cho đến khi bạn xóa chúng.
@@ -270,6 +278,19 @@ SELECT created_at, query, faq_id, confidence FROM query_logs WHERE route = 'tfid
 ```
 
 Dòng log từ trước migration 0005 có `route` trống.
+
+Lỗi khi tra đơn hàng (hệ thống đơn hàng chậm hoặc ngừng) nằm riêng ở cột `lookup_error`, không lẫn với lỗi LLM:
+
+```sql
+-- Câu hỏi về đơn mà bot không tra được và đã chuyển nhân viên
+SELECT created_at, query, lookup_error FROM query_logs WHERE lookup_error IS NOT NULL ORDER BY id DESC LIMIT 20;
+
+-- Số lần tra đơn thành công và thất bại theo ngày
+SELECT created_at::date AS ngay,
+       count(*) FILTER (WHERE route = 'order_lookup' AND lookup_error IS NULL) AS thanh_cong,
+       count(*) FILTER (WHERE lookup_error IS NOT NULL) AS that_bai
+FROM query_logs GROUP BY 1 ORDER BY 1 DESC;
+```
 
 ## Xử lý lỗi thường gặp
 
