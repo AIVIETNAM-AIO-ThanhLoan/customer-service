@@ -53,5 +53,27 @@ services:
       backend:
         condition: service_healthy
 
+  # Postgres riêng cho mock API đơn hàng/ticket (DỮ LIỆU GIẢ LẬP), chỉ chạy khi bật profile mock:
+  #   docker compose --profile mock up -d mock-db
+  mock-db:
+    image: postgres:16-alpine
+    profiles: ["mock"]
+    environment:
+      POSTGRES_USER: cskh
+      POSTGRES_PASSWORD: ${MOCK_POSTGRES_PASSWORD:-cskh_dev}
+      POSTGRES_DB: cskh
+    ports:
+      - "127.0.0.1:${MOCK_POSTGRES_PORT:-5435}:5432"
+    volumes:
+      - mock_pgdata:/var/lib/postgresql/data
+      # Schema chỉ chạy khi volume được tạo lần đầu
+      - ./mock_api/db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cskh -d cskh"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
 volumes:
   pgdata:
+  mock_pgdata:
