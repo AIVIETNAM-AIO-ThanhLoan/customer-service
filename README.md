@@ -186,8 +186,11 @@ Chạy `eval_router.py` sau mỗi lần sửa prompt hoặc thêm mục FAQ. Lư
 │   └── migrate.py            chạy migration
 ├── migrations/               schema database, mỗi file chạy một lần
 ├── tests/                    test tự động (pytest)
-├── scripts/                  đánh giá và kiểm tra thủ công
+├── scripts/                  đánh giá, dựng và kiểm tra bộ dữ liệu
+├── mock_api/                 API giả lập đơn hàng và ticket để test (xem mock_api/README.md)
+├── docs/                     tài liệu quy trình sản phẩm
 ├── data/customers_service/
+│   ├── README.md             mô tả bộ dữ liệu, 19 nhóm vấn đề, cách dựng lại
 │   └── kb/faq.json           kho FAQ mà bot dùng để trả lời
 ├── backups/                  bản sao lưu từ `make backup` (không commit)
 ├── requirements.txt
@@ -209,7 +212,7 @@ Yêu cầu gặp người thật **không** nằm trong FAQ mà do công cụ `c
 
 Các số liệu trong FAQ (phí ship, thời gian giao, hotline, giờ làm việc) là giá trị giả để chạy thử. **Cần thay bằng chính sách thật trước khi triển khai.**
 
-Thư mục `data/customers_service/` còn các file nguồn và file phục vụ phân tích (`raw/`, `processed/`, `public/`, `reports/`, `kb/lexicon.json`, `kb/intents.json`). Bot không đọc các file này khi chạy.
+Thư mục `data/customers_service/` còn các file nguồn và file phục vụ phân tích (`raw/`, `processed/`, `public/`, `reports/`, `kb/lexicon.json`, `kb/intents.json`). Bot không đọc các file này khi chạy. Cách dựng lại và kiểm tra bộ dữ liệu (`scripts/build_dataset.py`, `scripts/check_dataset.py`) nằm trong [data/customers_service/README.md](data/customers_service/README.md).
 
 ## API
 

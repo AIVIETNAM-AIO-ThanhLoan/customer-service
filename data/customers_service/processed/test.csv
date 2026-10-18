@@ -1,39 +1,39 @@
 ﻿id,text,intent,bien_the,buc_xuc,slots,nhom,split
 u00008,Alo shop,chao_hoi,goc,0,{},chao_hoi_004,test
 u00009,alo sh,chao_hoi,khong_dau_viet_tat,0,{},chao_hoi_004,test
-u00019,Ad ơi cho mình hỏi chút,chao_hoi,goc,0,{},chao_hoi_009,test
-u00020,ad ơi cho mk hỏi chút,chao_hoi,viet_tat,0,{},chao_hoi_009,test
-u00021,ad oi cho mik hoi chut,chao_hoi,khong_dau_viet_tat,0,{},chao_hoi_009,test
-u00034,Chào buổi tối shop ạ,chao_hoi,goc,0,{},chao_hoi_014,test
-u00035,chao buoi toi shop a,chao_hoi,khong_dau,0,{},chao_hoi_014,test
-u00036,chao buoi toi sh a,chao_hoi,khong_dau_viet_tat,0,{},chao_hoi_014,test
-u00040,Cho mình hỏi một chút được không,chao_hoi,goc,0,{},chao_hoi_016,test
-u00041,cho mình hỏi một chút đc hok,chao_hoi,viet_tat,0,{},chao_hoi_016,test
-u00042,cho minh hoi mot chut duoc khong,chao_hoi,khong_dau,0,{},chao_hoi_016,test
-u00049,Alo alo,chao_hoi,goc,0,{},chao_hoi_019,test
-u00050,Có ai trực chat không ạ,chao_hoi,goc,0,{},chao_hoi_020,test
-u00051,co ai truc chat khong a,chao_hoi,khong_dau,0,{},chao_hoi_020,test
-u00052,có ai trực chat kh ạ,chao_hoi,viet_tat,0,{},chao_hoi_020,test
-u00056,Dạ chào shop,chao_hoi,goc,0,{},chao_hoi_022,test
-u00057,dạ chào sh,chao_hoi,viet_tat,0,{},chao_hoi_022,test
-u00058,da chao shop,chao_hoi,khong_dau,0,{},chao_hoi_022,test
-u00062,"Xin chào, mình muốn hỏi vài điều",chao_hoi,goc,0,{},chao_hoi_024,test
-u00063,"xin chào, mình mún hỏi vài điều",chao_hoi,viet_tat,0,{},chao_hoi_024,test
-u00064,"xin chao, mik muon hoi vai dieu",chao_hoi,khong_dau_viet_tat,0,{},chao_hoi_024,test
-u00089,Shop ơi rảnh không cho mình hỏi tí,chao_hoi,goc,0,{},chao_hoi_035,test
-u00090,shop oi ranh khong cho minh hoi ti,chao_hoi,khong_dau,0,{},chao_hoi_035,test
-u00091,sh ơi rảnh k cho mình hỏi tí,chao_hoi,viet_tat,0,{},chao_hoi_035,test
-u00118,Chào ạ,chao_hoi,goc,0,{},chao_hoi_045,test
-u00119,chao a,chao_hoi,khong_dau,0,{},chao_hoi_045,test
-u00130,Mình chào shop,chao_hoi,goc,0,{},chao_hoi_050,test
-u00131,minh chao shop,chao_hoi,khong_dau,0,{},chao_hoi_050,test
-u00132,mk chao sh,chao_hoi,khong_dau_viet_tat,0,{},chao_hoi_050,test
-u00156,Xin chào shop ạ,chao_hoi,goc,0,{},chao_hoi_059,test
-u00157,xin chao shop a,chao_hoi,khong_dau,0,{},chao_hoi_059,test
-u00158,xin chào sh ạ,chao_hoi,viet_tat,0,{},chao_hoi_059,test
-u00180,Ad ơi,chao_hoi,goc,0,{},chao_hoi_067,test
-u00181,ad oi,chao_hoi,khong_dau,0,{},chao_hoi_067,test
-u00182,Alo ad,chao_hoi,goc,0,{},chao_hoi_068,test
+u00018,Ad ơi cho mình hỏi chút,chao_hoi,goc,0,{},chao_hoi_009,test
+u00019,ad ơi cho mk hỏi chút,chao_hoi,viet_tat,0,{},chao_hoi_009,test
+u00020,ad oi cho mik hoi chut,chao_hoi,khong_dau_viet_tat,0,{},chao_hoi_009,test
+u00033,Chào buổi tối shop ạ,chao_hoi,goc,0,{},chao_hoi_014,test
+u00034,chao buoi toi shop a,chao_hoi,khong_dau,0,{},chao_hoi_014,test
+u00035,chao buoi toi sh a,chao_hoi,khong_dau_viet_tat,0,{},chao_hoi_014,test
+u00039,Cho mình hỏi một chút được không,chao_hoi,goc,0,{},chao_hoi_016,test
+u00040,cho minh hoi mot chut dc hok,chao_hoi,khong_dau_viet_tat,0,{},chao_hoi_016,test
+u00041,cho mk hỏi một chút được không,chao_hoi,viet_tat,0,{},chao_hoi_016,test
+u00048,Alo alo,chao_hoi,goc,0,{},chao_hoi_019,test
+u00049,Có ai trực chat không ạ,chao_hoi,goc,0,{},chao_hoi_020,test
+u00050,co ai truc chat khong a,chao_hoi,khong_dau,0,{},chao_hoi_020,test
+u00051,có ai trực chat kh ạ,chao_hoi,viet_tat,0,{},chao_hoi_020,test
+u00055,Dạ chào shop,chao_hoi,goc,0,{},chao_hoi_022,test
+u00056,dạ chào sh,chao_hoi,viet_tat,0,{},chao_hoi_022,test
+u00057,da chao shop,chao_hoi,khong_dau,0,{},chao_hoi_022,test
+u00061,"Xin chào, mình muốn hỏi vài điều",chao_hoi,goc,0,{},chao_hoi_024,test
+u00062,"xin chào, mình mún hỏi vài điều",chao_hoi,viet_tat,0,{},chao_hoi_024,test
+u00063,"xin chao, mik muon hoi vai dieu",chao_hoi,khong_dau_viet_tat,0,{},chao_hoi_024,test
+u00088,Shop ơi rảnh không cho mình hỏi tí,chao_hoi,goc,0,{},chao_hoi_035,test
+u00089,shop oi ranh khong cho minh hoi ti,chao_hoi,khong_dau,0,{},chao_hoi_035,test
+u00090,sh ơi rảnh k cho mình hỏi tí,chao_hoi,viet_tat,0,{},chao_hoi_035,test
+u00117,Chào ạ,chao_hoi,goc,0,{},chao_hoi_045,test
+u00118,chao a,chao_hoi,khong_dau,0,{},chao_hoi_045,test
+u00129,Mình chào shop,chao_hoi,goc,0,{},chao_hoi_050,test
+u00130,minh chao shop,chao_hoi,khong_dau,0,{},chao_hoi_050,test
+u00131,mk chao sh,chao_hoi,khong_dau_viet_tat,0,{},chao_hoi_050,test
+u00155,Xin chào shop ạ,chao_hoi,goc,0,{},chao_hoi_059,test
+u00156,xin chao shop a,chao_hoi,khong_dau,0,{},chao_hoi_059,test
+u00157,xin chào sh ạ,chao_hoi,viet_tat,0,{},chao_hoi_059,test
+u00179,Ad ơi,chao_hoi,goc,0,{},chao_hoi_067,test
+u00180,ad oi,chao_hoi,khong_dau,0,{},chao_hoi_067,test
+u00181,Alo ad,chao_hoi,goc,0,{},chao_hoi_068,test
 u00195,"Chào shop, hôm nay mình cần hỏi chút việc",chao_hoi,goc,0,{},chao_hoi_074,test
 u00196,chào shop hôm nay mình cần hỏi chút việc,chao_hoi,chu_thuong,0,{},chao_hoi_074,test
 u00197,"chao shop, hom nay minh can hoi chut viec",chao_hoi,khong_dau,0,{},chao_hoi_074,test
@@ -54,943 +54,957 @@ u00259,vậy nhé chào shop,cam_on_tam_biet,chu_thuong,0,{},cam_on_tam_biet_024
 u00278,Cảm ơn đã hỗ trợ nhanh,cam_on_tam_biet,goc,0,{},cam_on_tam_biet_031,test
 u00279,cam on da ho tro nhanh,cam_on_tam_biet,khong_dau,0,{},cam_on_tam_biet_031,test
 u00289,Cảm ơn shop rất nhiều,cam_on_tam_biet,goc,0,{},cam_on_tam_biet_035,test
-u00290,cam on shop rat nhieu,cam_on_tam_biet,khong_dau_viet_tat,0,{},cam_on_tam_biet_035,test
-u00291,"Vâng, cảm ơn anh chị",cam_on_tam_biet,goc,0,{},cam_on_tam_biet_036,test
-u00292,vâng cảm ơn anh chị,cam_on_tam_biet,chu_thuong,0,{},cam_on_tam_biet_036,test
-u00293,"vâng, cám ơn a chị",cam_on_tam_biet,viet_tat,0,{},cam_on_tam_biet_036,test
-u00300,"Mình hài lòng rồi, cảm ơn shop",cam_on_tam_biet,goc,0,{},cam_on_tam_biet_039,test
-u00301,mình hài lòng rồi cảm ơn shop,cam_on_tam_biet,chu_thuong,0,{},cam_on_tam_biet_039,test
-u00302,"mik hài lòng r, cám ơn sh",cam_on_tam_biet,viet_tat,0,{},cam_on_tam_biet_039,test
-u00309,Cảm ơn nha,cam_on_tam_biet,goc,0,{},cam_on_tam_biet_042,test
-u00310,tks nha,cam_on_tam_biet,viet_tat,0,{},cam_on_tam_biet_042,test
-u00311,cam on nha,cam_on_tam_biet,khong_dau,0,{},cam_on_tam_biet_042,test
-u00326,Dạ cảm ơn shop ạ,cam_on_tam_biet,goc,0,{},cam_on_tam_biet_049,test
-u00327,dạ cám ơn sh ạ,cam_on_tam_biet,viet_tat,0,{},cam_on_tam_biet_049,test
-u00328,da cam on shop a,cam_on_tam_biet,khong_dau,0,{},cam_on_tam_biet_049,test
-u00372,Ừ cảm ơn,cam_on_tam_biet,goc,0,{},cam_on_tam_biet_067,test
-u00373,u cam on,cam_on_tam_biet,khong_dau,0,{},cam_on_tam_biet_067,test
-u00374,ừ cám ơn,cam_on_tam_biet,viet_tat,0,{},cam_on_tam_biet_067,test
-u00381,Cảm ơn ad nha,cam_on_tam_biet,goc,0,{},cam_on_tam_biet_071,test
-u00382,cam on ad nha,cam_on_tam_biet,khong_dau,0,{},cam_on_tam_biet_071,test
-u00383,tks ad nha,cam_on_tam_biet,viet_tat,0,{},cam_on_tam_biet_071,test
-u00387,"Mình biết rồi, cảm ơn nhiều",cam_on_tam_biet,goc,0,{},cam_on_tam_biet_073,test
-u00388,"mk bik r, cám ơn nhiều",cam_on_tam_biet,viet_tat,0,{},cam_on_tam_biet_073,test
-u00389,mình biết rồi cảm ơn nhiều,cam_on_tam_biet,chu_thuong,0,{},cam_on_tam_biet_073,test
-u00390,Ok mình nắm được rồi,cam_on_tam_biet,goc,0,{},cam_on_tam_biet_074,test
-u00391,ok minh nam duoc roi,cam_on_tam_biet,khong_dau,0,{},cam_on_tam_biet_074,test
-u00392,ok mik nắm dc rồi,cam_on_tam_biet,viet_tat,0,{},cam_on_tam_biet_074,test
-u00399,Chúc shop ngủ ngon,cam_on_tam_biet,goc,0,{},cam_on_tam_biet_077,test
-u00400,chuc sh ngu ngon,cam_on_tam_biet,khong_dau_viet_tat,0,{},cam_on_tam_biet_077,test
-u00401,chuc shop ngu ngon,cam_on_tam_biet,khong_dau,0,{},cam_on_tam_biet_077,test
-u00416,Shop kiểm tra giúp em đơn DH07960449 đi đến đâu rồi ạ,tra_cuu_don_hang,goc,0,"{""ma_don_hang"": ""DH07960449""}",tra_cuu_don_hang_003,test
-u00417,sh check giúp em đơn DH07960449 đi đến đâu r ạ,tra_cuu_don_hang,viet_tat,0,"{""ma_don_hang"": ""DH07960449""}",tra_cuu_don_hang_003,test
-u00418,sh check giup e don DH07960449 di den dau roi a,tra_cuu_don_hang,khong_dau_viet_tat,0,"{""ma_don_hang"": ""DH07960449""}",tra_cuu_don_hang_003,test
-u00422,Đơn DH66114827 đã được gửi đi chưa shop,tra_cuu_don_hang,goc,0,"{""ma_don_hang"": ""DH66114827""}",tra_cuu_don_hang_005,test
-u00423,don DH66114827 da duoc gui di chua shop,tra_cuu_don_hang,khong_dau,0,"{""ma_don_hang"": ""DH66114827""}",tra_cuu_don_hang_005,test
-u00424,don DH66114827 da dc gui di chua sh,tra_cuu_don_hang,khong_dau_viet_tat,0,"{""ma_don_hang"": ""DH66114827""}",tra_cuu_don_hang_005,test
-u00434,Shop ơi đơn em đặt hôm qua đã xác nhận chưa,tra_cuu_don_hang,goc,0,{},tra_cuu_don_hang_009,test
-u00435,shop ơi đơn e đặt hqua đã xác nhận chưa,tra_cuu_don_hang,viet_tat,0,{},tra_cuu_don_hang_009,test
-u00436,shop oi don em dat hom qua da xac nhan chua,tra_cuu_don_hang,khong_dau,0,{},tra_cuu_don_hang_009,test
-u00449,Cho mình hỏi đơn của số 0800090366 đang ở đâu,tra_cuu_don_hang,goc,0,"{""so_dien_thoai"": ""0800090366""}",tra_cuu_don_hang_014,test
-u00450,cho mik hỏi đơn của số 0800090366 đang ở đâu,tra_cuu_don_hang,viet_tat,0,"{""so_dien_thoai"": ""0800090366""}",tra_cuu_don_hang_014,test
-u00451,cho minh hoi don cua so 0800090366 dang o dau,tra_cuu_don_hang,khong_dau,0,"{""so_dien_thoai"": ""0800090366""}",tra_cuu_don_hang_014,test
-u00452,Đơn em đang ở kho nào rồi ạ,tra_cuu_don_hang,goc,0,{},tra_cuu_don_hang_015,test
-u00453,đơn e đang ở kho nào r ạ,tra_cuu_don_hang,viet_tat,0,{},tra_cuu_don_hang_015,test
-u00454,don em dang o kho nao roi a,tra_cuu_don_hang,khong_dau,0,{},tra_cuu_don_hang_015,test
-u00458,Mình có thể theo dõi đơn hàng ở đâu,tra_cuu_don_hang,goc,0,{},tra_cuu_don_hang_017,test
-u00459,minh co the theo doi don hang o dau,tra_cuu_don_hang,khong_dau,0,{},tra_cuu_don_hang_017,test
-u00460,mik co the theo doi dh o dau,tra_cuu_don_hang,khong_dau_viet_tat,0,{},tra_cuu_don_hang_017,test
-u00464,Shop gửi đơn DH39103883 qua đơn vị vận chuyển nào thế,tra_cuu_don_hang,goc,0,"{""ma_don_hang"": ""DH39103883""}",tra_cuu_don_hang_019,test
-u00465,shop gui don DH39103883 qua don vi van chuyen nao the,tra_cuu_don_hang,khong_dau,0,"{""ma_don_hang"": ""DH39103883""}",tra_cuu_don_hang_019,test
-u00481,Cho mình biết tình trạng đơn hàng mới nhất với,tra_cuu_don_hang,goc,0,{},tra_cuu_don_hang_025,test
-u00482,cho mình bik tình trạng đơn hàng mới nhất vs,tra_cuu_don_hang,viet_tat,0,{},tra_cuu_don_hang_025,test
-u00483,cho minh biet tinh trang don hang moi nhat voi,tra_cuu_don_hang,khong_dau,0,{},tra_cuu_don_hang_025,test
-u00507,Tình trạng đơn DH55891892?,tra_cuu_don_hang,goc,0,"{""ma_don_hang"": ""DH55891892""}",tra_cuu_don_hang_035,test
-u00508,tình trạng đơn DH55891892,tra_cuu_don_hang,chu_thuong,0,"{""ma_don_hang"": ""DH55891892""}",tra_cuu_don_hang_035,test
-u00509,tinh trang don DH55891892?,tra_cuu_don_hang,khong_dau,0,"{""ma_don_hang"": ""DH55891892""}",tra_cuu_don_hang_035,test
-u00536,Đơn DH08572312 đã tới Thủ Đức chưa shop,tra_cuu_don_hang,goc,0,"{""ma_don_hang"": ""DH08572312"", ""khu_vuc"": ""Thủ Đức""}",tra_cuu_don_hang_045,test
-u00537,don DH08572312 da toi thu duc chua shop,tra_cuu_don_hang,khong_dau,0,"{""ma_don_hang"": ""DH08572312"", ""khu_vuc"": ""Thủ Đức""}",tra_cuu_don_hang_045,test
-u00538,don DH08572312 da toi thu duc chua sh,tra_cuu_don_hang,khong_dau_viet_tat,0,"{""ma_don_hang"": ""DH08572312"", ""khu_vuc"": ""Thủ Đức""}",tra_cuu_don_hang_045,test
-u00563,"Kiểm tra đơn hàng giúp tôi, mã DH90889795",tra_cuu_don_hang,goc,0,"{""ma_don_hang"": ""DH90889795""}",tra_cuu_don_hang_054,test
-u00564,kiểm tra đơn hàng giúp tôi mã DH90889795,tra_cuu_don_hang,chu_thuong,0,"{""ma_don_hang"": ""DH90889795""}",tra_cuu_don_hang_054,test
-u00565,"check dh giup toi, ma DH90889795",tra_cuu_don_hang,khong_dau_viet_tat,0,"{""ma_don_hang"": ""DH90889795""}",tra_cuu_don_hang_054,test
-u00566,Đơn mình tới đâu rồi,tra_cuu_don_hang,goc,0,{},tra_cuu_don_hang_055,test
-u00567,don minh toi dau roi,tra_cuu_don_hang,khong_dau,0,{},tra_cuu_don_hang_055,test
-u00568,đơn mk tới đâu rồi,tra_cuu_don_hang,viet_tat,0,{},tra_cuu_don_hang_055,test
-u00599,Khoảng mấy giờ thì shipper giao đơn DH69087159,tra_cuu_don_hang,goc,0,"{""ma_don_hang"": ""DH69087159""}",tra_cuu_don_hang_067,test
-u00600,khoang may gio thi shipper giao don DH69087159,tra_cuu_don_hang,khong_dau,0,"{""ma_don_hang"": ""DH69087159""}",tra_cuu_don_hang_067,test
-u00612,Tra đơn theo số điện thoại 0795781162 giúp mình,tra_cuu_don_hang,goc,0,"{""so_dien_thoai"": ""0795781162""}",tra_cuu_don_hang_072,test
-u00613,tra đơn theo sđt 0795781162 giúp mk,tra_cuu_don_hang,viet_tat,0,"{""so_dien_thoai"": ""0795781162""}",tra_cuu_don_hang_072,test
-u00614,tra don theo so dien thoai 0795781162 giup minh,tra_cuu_don_hang,khong_dau,0,"{""so_dien_thoai"": ""0795781162""}",tra_cuu_don_hang_072,test
-u00633,Đơn của mình do hãng nào giao vậy,tra_cuu_don_hang,goc,0,{},tra_cuu_don_hang_079,test
-u00634,don cua mik do hang nao giao z,tra_cuu_don_hang,khong_dau_viet_tat,0,{},tra_cuu_don_hang_079,test
-u00635,don cua minh do hang nao giao vay,tra_cuu_don_hang,khong_dau,0,{},tra_cuu_don_hang_079,test
-u00639,Đơn DH40279382 hiện tại ở đâu ạ,tra_cuu_don_hang,goc,0,"{""ma_don_hang"": ""DH40279382""}",tra_cuu_don_hang_081,test
-u00640,don DH40279382 hien tai o dau a,tra_cuu_don_hang,khong_dau,0,"{""ma_don_hang"": ""DH40279382""}",tra_cuu_don_hang_081,test
-u00656,"Mình vừa đặt xong, khi nào shop xác nhận",tra_cuu_don_hang,goc,0,{},tra_cuu_don_hang_087,test
-u00657,mình vừa đặt xong khi nào shop xác nhận,tra_cuu_don_hang,chu_thuong,0,{},tra_cuu_don_hang_087,test
-u00658,"minh vua dat xong, khi nao sh xac nhan",tra_cuu_don_hang,khong_dau_viet_tat,0,{},tra_cuu_don_hang_087,test
-u00671,Tra cứu vận đơn giúp mình,tra_cuu_don_hang,goc,0,{},tra_cuu_don_hang_092,test
-u00672,tra cuu van don giup mk,tra_cuu_don_hang,khong_dau_viet_tat,0,{},tra_cuu_don_hang_092,test
-u00673,tra cuu van don giup minh,tra_cuu_don_hang,khong_dau,0,{},tra_cuu_don_hang_092,test
-u00674,Đơn hàng số DH79373733 đang được xử lý tới bước nào,tra_cuu_don_hang,goc,0,"{""ma_don_hang"": ""DH79373733""}",tra_cuu_don_hang_093,test
-u00675,đơn hàng số DH79373733 đang dc xử lý tới bước nào,tra_cuu_don_hang,viet_tat,0,"{""ma_don_hang"": ""DH79373733""}",tra_cuu_don_hang_093,test
-u00676,don hang so DH79373733 dang duoc xu ly toi buoc nao,tra_cuu_don_hang,khong_dau,0,"{""ma_don_hang"": ""DH79373733""}",tra_cuu_don_hang_093,test
-u00686,Cho mình biết ngày giao dự kiến,tra_cuu_don_hang,goc,0,{},tra_cuu_don_hang_097,test
-u00687,cho minh bik ngay giao du kien,tra_cuu_don_hang,khong_dau_viet_tat,0,{},tra_cuu_don_hang_097,test
-u00688,cho minh biet ngay giao du kien,tra_cuu_don_hang,khong_dau,0,{},tra_cuu_don_hang_097,test
-u00695,Đặt cả tuần rồi mà chưa nhận được hàng,giao_hang_cham,goc,1,{},giao_hang_cham_002,test
-u00696,đặt cả tuần r mà chưa nhận dc hàng,giao_hang_cham,viet_tat,1,{},giao_hang_cham_002,test
-u00697,dat ca tuan roi ma chua nhan duoc hang,giao_hang_cham,khong_dau,1,{},giao_hang_cham_002,test
-u00719,Đơn DH68840431 trễ 2 ngày rồi shop ơi,giao_hang_cham,goc,0,"{""ma_don_hang"": ""DH68840431""}",giao_hang_cham_010,test
-u00720,don DH68840431 tre 2 ngay r shop oi,giao_hang_cham,khong_dau_viet_tat,0,"{""ma_don_hang"": ""DH68840431""}",giao_hang_cham_010,test
-u00721,don DH68840431 tre 2 ngay roi shop oi,giao_hang_cham,khong_dau,0,"{""ma_don_hang"": ""DH68840431""}",giao_hang_cham_010,test
-u00737,Shipper báo giao không thành công trong khi mình ở nhà cả ngày,giao_hang_cham,goc,1,{},giao_hang_cham_016,test
-u00738,shipper báo giao hok thành công trong khi mình ở nhà cả ngày,giao_hang_cham,viet_tat,1,{},giao_hang_cham_016,test
-u00739,shipper bao giao khong thanh cong trong khi minh o nha ca ngay,giao_hang_cham,khong_dau,1,{},giao_hang_cham_016,test
-u00743,Giao hàng gì mà lâu kinh khủng vậy,giao_hang_cham,goc,1,{},giao_hang_cham_018,test
-u00744,giao hang gi ma lau kinh khung vay,giao_hang_cham,khong_dau,1,{},giao_hang_cham_018,test
-u00745,giao hàng j mà lâu kinh khủng v,giao_hang_cham,viet_tat,1,{},giao_hang_cham_018,test
-u00786,Shop làm ăn kiểu gì mà giao trễ cả tuần,giao_hang_cham,goc,1,{},giao_hang_cham_033,test
-u00787,sh lam an kieu gi ma giao tre ca tuan,giao_hang_cham,khong_dau_viet_tat,1,{},giao_hang_cham_033,test
-u00788,shop lam an kieu gi ma giao tre ca tuan,giao_hang_cham,khong_dau,1,{},giao_hang_cham_033,test
-u00798,Shipper không gọi mà tự báo khách không nghe máy,giao_hang_cham,goc,0,{},giao_hang_cham_037,test
-u00799,shipper khong goi ma tu bao khach khong nghe may,giao_hang_cham,khong_dau,0,{},giao_hang_cham_037,test
-u00800,shipper không gọi mà tự báo khách kh nghe máy,giao_hang_cham,viet_tat,0,{},giao_hang_cham_037,test
-u00806,"Sao lâu giao thế shop, đơn DH70522758 ấy",giao_hang_cham,goc,0,"{""ma_don_hang"": ""DH70522758""}",giao_hang_cham_040,test
-u00807,"sao lau giao the shop, don DH70522758 ay",giao_hang_cham,khong_dau,0,"{""ma_don_hang"": ""DH70522758""}",giao_hang_cham_040,test
-u00808,sao lâu giao thế shop đơn DH70522758 ấy,giao_hang_cham,chu_thuong,0,"{""ma_don_hang"": ""DH70522758""}",giao_hang_cham_040,test
-u00809,"Chưa nhận được hàng, đã trễ 3 ngày so với dự kiến",giao_hang_cham,goc,1,{},giao_hang_cham_041,test
-u00810,"chua nhan duoc hang, da tre 3 ngay so voi du kien",giao_hang_cham,khong_dau,1,{},giao_hang_cham_041,test
-u00811,chưa nhận được hàng đã trễ 3 ngày so với dự kiến,giao_hang_cham,chu_thuong,1,{},giao_hang_cham_041,test
-u00833,Giao hàng trễ mà không một lời thông báo,giao_hang_cham,goc,1,{},giao_hang_cham_049,test
-u00834,giao hang tre ma khong mot loi thong bao,giao_hang_cham,khong_dau,1,{},giao_hang_cham_049,test
-u00835,giao hàng trễ mà k một lời thông báo,giao_hang_cham,viet_tat,1,{},giao_hang_cham_049,test
-u00842,"Mình ở Quảng Ninh, đơn đi 8 ngày chưa tới là sao",giao_hang_cham,goc,1,"{""khu_vuc"": ""Quảng Ninh""}",giao_hang_cham_052,test
-u00843,mình ở quảng ninh đơn đi 8 ngày chưa tới là sao,giao_hang_cham,chu_thuong,1,"{""khu_vuc"": ""Quảng Ninh""}",giao_hang_cham_052,test
-u00844,"mik o quang ninh, don di 8 ngay chua toi la sao",giao_hang_cham,khong_dau_viet_tat,1,"{""khu_vuc"": ""Quảng Ninh""}",giao_hang_cham_052,test
-u00859,Đơn mình lâu quá rồi,giao_hang_cham,goc,1,{},giao_hang_cham_058,test
-u00860,don minh lau qua roi,giao_hang_cham,khong_dau,1,{},giao_hang_cham_058,test
-u00861,đơn mik lâu wa r,giao_hang_cham,viet_tat,1,{},giao_hang_cham_058,test
-u00874,Đơn bị trễ,giao_hang_cham,goc,0,{},giao_hang_cham_063,test
-u00875,don bi tre,giao_hang_cham,khong_dau,0,{},giao_hang_cham_063,test
-u00893,Shop giao chậm hơn dự kiến rồi,giao_hang_cham,goc,0,{},giao_hang_cham_070,test
-u00894,shop giao cham hon du kien roi,giao_hang_cham,khong_dau,0,{},giao_hang_cham_070,test
-u00895,sh giao chậm hơn dự kiến r,giao_hang_cham,viet_tat,0,{},giao_hang_cham_070,test
-u00896,Shop bảo 3 ngày có mà giờ cả tuần,giao_hang_cham,goc,1,{},giao_hang_cham_071,test
-u00897,shop bao 3 ngay co ma h ca tuan,giao_hang_cham,khong_dau_viet_tat,1,{},giao_hang_cham_071,test
-u00898,sh bảo 3 ngày có mà h cả tuần,giao_hang_cham,viet_tat,1,{},giao_hang_cham_071,test
-u00902,Chờ hoài chờ mãi chưa thấy hàng đâu,giao_hang_cham,goc,1,{},giao_hang_cham_073,test
-u00903,cho hoai cho mai chua thay hang dau,giao_hang_cham,khong_dau,1,{},giao_hang_cham_073,test
-u00907,Đơn không cập nhật trạng thái 5 ngày nay,giao_hang_cham,goc,0,{},giao_hang_cham_075,test
-u00908,đơn kh cập nhật trạng thái 5 ngày nay,giao_hang_cham,viet_tat,0,{},giao_hang_cham_075,test
-u00909,don khong cap nhat trang thai 5 ngay nay,giao_hang_cham,khong_dau,0,{},giao_hang_cham_075,test
-u00913,Đơn kẹt ở kho trung chuyển lâu quá,giao_hang_cham,goc,0,{},giao_hang_cham_077,test
-u00914,don ket o kho trung chuyen lau qua,giao_hang_cham,khong_dau,0,{},giao_hang_cham_077,test
-u00932,App báo đã nhận hàng trong khi mình chưa cầm được gì,giao_hang_cham,goc,0,{},giao_hang_cham_084,test
-u00933,app bao da nhan hang trong khi mik chua cam dc j,giao_hang_cham,khong_dau_viet_tat,0,{},giao_hang_cham_084,test
-u00934,app bao da nhan hang trong khi minh chua cam duoc gi,giao_hang_cham,khong_dau,0,{},giao_hang_cham_084,test
-u00941,Đơn DH10217948 giao kiểu gì mà chậm thế,giao_hang_cham,goc,1,"{""ma_don_hang"": ""DH10217948""}",giao_hang_cham_087,test
-u00942,don DH10217948 giao kieu gi ma cham the,giao_hang_cham,khong_dau,1,"{""ma_don_hang"": ""DH10217948""}",giao_hang_cham_087,test
-u00966,Đơn về Đà Nẵng hơn 10 ngày chưa tới,giao_hang_cham,goc,1,"{""khu_vuc"": ""Đà Nẵng""}",giao_hang_cham_096,test
-u00967,don ve da nang hon 10 ngay chua toi,giao_hang_cham,khong_dau,1,"{""khu_vuc"": ""Đà Nẵng""}",giao_hang_cham_096,test
-u00977,Shop sửa giúp em số điện thoại người nhận thành 0932687005,thay_doi_don_hang,goc,0,"{""so_dien_thoai"": ""0932687005""}",thay_doi_don_hang_002,test
-u00978,shop sua giup em so dien thoai nguoi nhan thanh 0932687005,thay_doi_don_hang,khong_dau,0,"{""so_dien_thoai"": ""0932687005""}",thay_doi_don_hang_002,test
-u00979,shop sua giup em sdt ng nhan thanh 0932687005,thay_doi_don_hang,khong_dau_viet_tat,0,"{""so_dien_thoai"": ""0932687005""}",thay_doi_don_hang_002,test
-u00998,"Shop giao giờ hành chính giúp mình, đơn DH55012052",thay_doi_don_hang,goc,0,"{""ma_don_hang"": ""DH55012052""}",thay_doi_don_hang_009,test
-u00999,"shop giao h hành chính giúp mk, đơn DH55012052",thay_doi_don_hang,viet_tat,0,"{""ma_don_hang"": ""DH55012052""}",thay_doi_don_hang_009,test
-u01000,"sh giao h hanh chinh giup minh, don DH55012052",thay_doi_don_hang,khong_dau_viet_tat,0,"{""ma_don_hang"": ""DH55012052""}",thay_doi_don_hang_009,test
-u01016,Thêm ghi chú giao ngoài giờ hành chính cho đơn DH16295250,thay_doi_don_hang,goc,0,"{""ma_don_hang"": ""DH16295250""}",thay_doi_don_hang_015,test
-u01017,them ghi chu giao ngoai h hanh chinh cho don DH16295250,thay_doi_don_hang,khong_dau_viet_tat,0,"{""ma_don_hang"": ""DH16295250""}",thay_doi_don_hang_015,test
-u01018,them ghi chu giao ngoai gio hanh chinh cho don DH16295250,thay_doi_don_hang,khong_dau,0,"{""ma_don_hang"": ""DH16295250""}",thay_doi_don_hang_015,test
-u01022,"Số điện thoại trong đơn bị sai, số đúng là 0373965717",thay_doi_don_hang,goc,0,"{""so_dien_thoai"": ""0373965717""}",thay_doi_don_hang_017,test
-u01023,"sđt trong đơn bị sai, số đúng là 0373965717",thay_doi_don_hang,viet_tat,0,"{""so_dien_thoai"": ""0373965717""}",thay_doi_don_hang_017,test
-u01024,"sdt trong don bi sai, so dung la 0373965717",thay_doi_don_hang,khong_dau_viet_tat,0,"{""so_dien_thoai"": ""0373965717""}",thay_doi_don_hang_017,test
-u01025,Đổi địa chỉ giao hàng về cơ quan giúp mình,thay_doi_don_hang,goc,0,{},thay_doi_don_hang_018,test
-u01026,doi dia chi giao hang ve co quan giup minh,thay_doi_don_hang,khong_dau,0,{},thay_doi_don_hang_018,test
-u01027,đổi địa chỉ ship về cơ quan giúp mik,thay_doi_don_hang,viet_tat,0,{},thay_doi_don_hang_018,test
-u01028,Shop ơi cho em sửa tên người nhận trên đơn,thay_doi_don_hang,goc,0,{},thay_doi_don_hang_019,test
-u01029,sh ơi cho e sửa tên ng nhận trên đơn,thay_doi_don_hang,viet_tat,0,{},thay_doi_don_hang_019,test
-u01030,sh oi cho em sua ten ng nhan tren don,thay_doi_don_hang,khong_dau_viet_tat,0,{},thay_doi_don_hang_019,test
-u01045,Mình muốn chỉnh sửa thông tin đơn hàng,thay_doi_don_hang,goc,0,{},thay_doi_don_hang_025,test
-u01046,minh muon chinh sua thong tin don hang,thay_doi_don_hang,khong_dau,0,{},thay_doi_don_hang_025,test
-u01059,"Người nhận đổi thành mẹ mình, số 0920241091 nha shop",thay_doi_don_hang,goc,0,"{""so_dien_thoai"": ""0920241091""}",thay_doi_don_hang_030,test
-u01060,"ng nhan doi thanh me minh, so 0920241091 nha sh",thay_doi_don_hang,khong_dau_viet_tat,0,"{""so_dien_thoai"": ""0920241091""}",thay_doi_don_hang_030,test
-u01061,người nhận đổi thành mẹ mình số 0920241091 nha shop,thay_doi_don_hang,chu_thuong,0,"{""so_dien_thoai"": ""0920241091""}",thay_doi_don_hang_030,test
-u01078,Sửa giúp mình email nhận hóa đơn của đơn thành khach143@example.com,thay_doi_don_hang,goc,0,"{""email"": ""khach143@example.com""}",thay_doi_don_hang_037,test
-u01079,sua giup mik email nhan hoa don cua don thanh khach143@example.com,thay_doi_don_hang,khong_dau_viet_tat,0,"{""email"": ""khach143@example.com""}",thay_doi_don_hang_037,test
-u01080,sửa giúp mik email nhận hóa đơn của đơn thành khach143@example.com,thay_doi_don_hang,viet_tat,0,"{""email"": ""khach143@example.com""}",thay_doi_don_hang_037,test
-u01084,Đổi thông tin người nhận đơn DH63655396 giúp tôi,thay_doi_don_hang,goc,0,"{""ma_don_hang"": ""DH63655396""}",thay_doi_don_hang_039,test
-u01085,đổi thông tin ng nhận đơn DH63655396 giúp tôi,thay_doi_don_hang,viet_tat,0,"{""ma_don_hang"": ""DH63655396""}",thay_doi_don_hang_039,test
-u01086,doi thong tin nguoi nhan don DH63655396 giup toi,thay_doi_don_hang,khong_dau,0,"{""ma_don_hang"": ""DH63655396""}",thay_doi_don_hang_039,test
-u01096,Tôi muốn điều chỉnh đơn hàng vừa đặt,thay_doi_don_hang,goc,0,{},thay_doi_don_hang_043,test
-u01097,t muon dieu chinh don hang vua dat,thay_doi_don_hang,khong_dau_viet_tat,0,{},thay_doi_don_hang_043,test
-u01098,t mún điều chỉnh đh vừa đặt,thay_doi_don_hang,viet_tat,0,{},thay_doi_don_hang_043,test
-u01151,Mình muốn đổi sang màu khác trước khi shop gửi,thay_doi_don_hang,goc,0,{},thay_doi_don_hang_062,test
-u01152,mik muon doi sang mau khac truoc khi sh gui,thay_doi_don_hang,khong_dau_viet_tat,0,{},thay_doi_don_hang_062,test
-u01153,mình muốn đổi sang màu khác trước khi sh gửi,thay_doi_don_hang,viet_tat,0,{},thay_doi_don_hang_062,test
-u01160,Bớt 1 cái trong đơn giúp mình,thay_doi_don_hang,goc,0,{},thay_doi_don_hang_065,test
-u01161,bot 1 cai trong don giup mk,thay_doi_don_hang,khong_dau_viet_tat,0,{},thay_doi_don_hang_065,test
-u01162,bớt 1 cái trong đơn giúp mik,thay_doi_don_hang,viet_tat,0,{},thay_doi_don_hang_065,test
-u01179,Mình muốn lùi ngày nhận hàng,thay_doi_don_hang,goc,0,{},thay_doi_don_hang_072,test
-u01180,minh muon lui ngay nhan hang,thay_doi_don_hang,khong_dau,0,{},thay_doi_don_hang_072,test
-u01181,minh mun lui ngay nhan hang,thay_doi_don_hang,khong_dau_viet_tat,0,{},thay_doi_don_hang_072,test
-u01197,"Địa chỉ trong đơn thiếu tên đường, shop bổ sung giúp",thay_doi_don_hang,goc,0,{},thay_doi_don_hang_078,test
-u01198,"dia chi trong don thieu ten duong, shop bo sung giup",thay_doi_don_hang,khong_dau,0,{},thay_doi_don_hang_078,test
-u01199,địa chỉ trong đơn thiếu tên đường shop bổ sung giúp,thay_doi_don_hang,chu_thuong,0,{},thay_doi_don_hang_078,test
-u01215,Đổi case iphone 15 trong đơn DH81859567 thành loại khác,thay_doi_don_hang,goc,0,"{""ma_don_hang"": ""DH81859567"", ""ten_san_pham"": ""ốp lưng iPhone 15""}",thay_doi_don_hang_084,test
-u01216,doi case iphone 15 trong don DH81859567 thanh loai khac,thay_doi_don_hang,khong_dau,0,"{""ma_don_hang"": ""DH81859567"", ""ten_san_pham"": ""ốp lưng iPhone 15""}",thay_doi_don_hang_084,test
-u01217,Đơn đang chuẩn bị hàng thì còn sửa được không shop,thay_doi_don_hang,goc,0,{},thay_doi_don_hang_085,test
-u01218,don dang chuan bi hang thi con sua duoc khong shop,thay_doi_don_hang,khong_dau,0,{},thay_doi_don_hang_085,test
-u01219,don dang chuan bi hang thi con sua duoc khong sh,thay_doi_don_hang,khong_dau_viet_tat,0,{},thay_doi_don_hang_085,test
-u01229,Mình muốn chuyển đơn COD sang trả trước,thay_doi_don_hang,goc,0,{},thay_doi_don_hang_089,test
-u01230,minh muon chuyen don cod sang tra truoc,thay_doi_don_hang,khong_dau,0,{},thay_doi_don_hang_089,test
-u01231,mk mún chuyển đơn cod sang trả trước,thay_doi_don_hang,viet_tat,0,{},thay_doi_don_hang_089,test
-u01237,Điều chỉnh đơn DH09617262 giúp em,thay_doi_don_hang,goc,0,"{""ma_don_hang"": ""DH09617262""}",thay_doi_don_hang_092,test
-u01238,dieu chinh don DH09617262 giup e,thay_doi_don_hang,khong_dau_viet_tat,0,"{""ma_don_hang"": ""DH09617262""}",thay_doi_don_hang_092,test
-u01239,dieu chinh don DH09617262 giup em,thay_doi_don_hang,khong_dau,0,"{""ma_don_hang"": ""DH09617262""}",thay_doi_don_hang_092,test
-u01248,Hủy giúp em đơn hàng vừa đặt,huy_don_hang,goc,0,{},huy_don_hang_002,test
-u01249,hủy giúp em đh vừa đặt,huy_don_hang,viet_tat,0,{},huy_don_hang_002,test
-u01250,huy giup e don hang vua dat,huy_don_hang,khong_dau_viet_tat,0,{},huy_don_hang_002,test
-u01275,Em muốn hủy đơn vì đặt trùng 2 lần,huy_don_hang,goc,0,{},huy_don_hang_011,test
-u01276,em mun huy don vi dat trung 2 lan,huy_don_hang,khong_dau_viet_tat,0,{},huy_don_hang_011,test
-u01277,em muon huy don vi dat trung 2 lan,huy_don_hang,khong_dau,0,{},huy_don_hang_011,test
-u01278,"Shop hủy đơn DH54478374 giùm, mình đặt lại đơn khác",huy_don_hang,goc,0,"{""ma_don_hang"": ""DH54478374""}",huy_don_hang_012,test
-u01279,shop hủy đơn DH54478374 giùm mình đặt lại đơn khác,huy_don_hang,chu_thuong,0,"{""ma_don_hang"": ""DH54478374""}",huy_don_hang_012,test
-u01280,"shop huy don DH54478374 gium, minh dat lai don khac",huy_don_hang,khong_dau,0,"{""ma_don_hang"": ""DH54478374""}",huy_don_hang_012,test
-u01319,Hủy đơn hàng DH93655765 hộ mình,huy_don_hang,goc,0,"{""ma_don_hang"": ""DH93655765""}",huy_don_hang_026,test
-u01320,huy don hang DH93655765 ho minh,huy_don_hang,khong_dau,0,"{""ma_don_hang"": ""DH93655765""}",huy_don_hang_026,test
-u01321,huy dh DH93655765 ho minh,huy_don_hang,khong_dau_viet_tat,0,"{""ma_don_hang"": ""DH93655765""}",huy_don_hang_026,test
-u01335,Người nhà mình mua rồi nên mình hủy đơn dây sạc iphone nhé,huy_don_hang,goc,0,"{""ten_san_pham"": ""cáp sạc Lightning""}",huy_don_hang_032,test
-u01336,ng nha mik mua r nen minh huy don day sac iphone nhe,huy_don_hang,khong_dau_viet_tat,0,"{""ten_san_pham"": ""cáp sạc Lightning""}",huy_don_hang_032,test
-u01337,ng nhà mik mua r nên mình hủy đơn dây sạc iphone nhé,huy_don_hang,viet_tat,0,"{""ten_san_pham"": ""cáp sạc Lightning""}",huy_don_hang_032,test
-u01341,"Xin hủy đơn, mình thấy giá chỗ khác rẻ hơn",huy_don_hang,goc,0,{},huy_don_hang_034,test
-u01342,xin hủy đơn mình thấy giá chỗ khác rẻ hơn,huy_don_hang,chu_thuong,0,{},huy_don_hang_034,test
-u01343,"xin hủy đơn, mk thấy giá chỗ khác rẻ hơn",huy_don_hang,viet_tat,0,{},huy_don_hang_034,test
-u01350,Thủ tục hủy đơn như thế nào ạ,huy_don_hang,goc,0,{},huy_don_hang_037,test
-u01351,thu tuc huy don nhu the nao a,huy_don_hang,khong_dau,0,{},huy_don_hang_037,test
-u01355,Mình muốn hủy toàn bộ đơn hàng DH17218735,huy_don_hang,goc,0,"{""ma_don_hang"": ""DH17218735""}",huy_don_hang_039,test
-u01356,minh muon huy toan bo don hang DH17218735,huy_don_hang,khong_dau,0,"{""ma_don_hang"": ""DH17218735""}",huy_don_hang_039,test
-u01390,"Đơn này em đặt giúp bạn mà bạn không lấy nữa, cho em hủy",huy_don_hang,goc,0,{},huy_don_hang_051,test
-u01391,"đơn này e đặt giúp b mà b không lấy nữa, cho em hủy",huy_don_hang,viet_tat,0,{},huy_don_hang_051,test
-u01392,đơn này em đặt giúp bạn mà bạn không lấy nữa cho em hủy,huy_don_hang,chu_thuong,0,{},huy_don_hang_051,test
-u01401,Hủy đơn DH69015065,huy_don_hang,goc,0,"{""ma_don_hang"": ""DH69015065""}",huy_don_hang_055,test
-u01402,huy don DH69015065,huy_don_hang,khong_dau,0,"{""ma_don_hang"": ""DH69015065""}",huy_don_hang_055,test
-u01406,Cho em hủy đơn DH85314863,huy_don_hang,goc,0,"{""ma_don_hang"": ""DH85314863""}",huy_don_hang_057,test
-u01407,cho e huy don DH85314863,huy_don_hang,khong_dau_viet_tat,0,"{""ma_don_hang"": ""DH85314863""}",huy_don_hang_057,test
-u01408,cho e hủy đơn DH85314863,huy_don_hang,viet_tat,0,"{""ma_don_hang"": ""DH85314863""}",huy_don_hang_057,test
-u01420,Mình không lấy hàng nữa,huy_don_hang,goc,0,{},huy_don_hang_062,test
-u01421,minh k lay hang nua,huy_don_hang,khong_dau_viet_tat,0,{},huy_don_hang_062,test
-u01422,minh khong lay hang nua,huy_don_hang,khong_dau,0,{},huy_don_hang_062,test
-u01423,Thôi mình không mua nữa,huy_don_hang,goc,0,{},huy_don_hang_063,test
-u01424,thoi minh hok mua nua,huy_don_hang,khong_dau_viet_tat,0,{},huy_don_hang_063,test
-u01425,thôi mình kh mua nữa,huy_don_hang,viet_tat,0,{},huy_don_hang_063,test
-u01443,Còn hủy đơn được không shop,huy_don_hang,goc,0,{},huy_don_hang_070,test
-u01444,còn hủy đơn đc ko shop,huy_don_hang,viet_tat,0,{},huy_don_hang_070,test
-u01445,con huy don duoc khong shop,huy_don_hang,khong_dau,0,{},huy_don_hang_070,test
-u01449,"Đơn mới đặt 5 phút, hủy được chứ",huy_don_hang,goc,0,{},huy_don_hang_072,test
-u01450,đơn mới đặt 5 phút hủy được chứ,huy_don_hang,chu_thuong,0,{},huy_don_hang_072,test
-u01451,"don moi dat 5 phut, huy duoc chu",huy_don_hang,khong_dau,0,{},huy_don_hang_072,test
-u01464,Em muốn hủy do nhập sai địa chỉ,huy_don_hang,goc,0,{},huy_don_hang_078,test
-u01465,e muốn hủy do nhập sai địa chỉ,huy_don_hang,viet_tat,0,{},huy_don_hang_078,test
-u01466,em muon huy do nhap sai dia chi,huy_don_hang,khong_dau,0,{},huy_don_hang_078,test
-u01467,Hủy đơn vì chờ lâu,huy_don_hang,goc,0,{},huy_don_hang_079,test
-u01468,huy don vi cho lau,huy_don_hang,khong_dau,0,{},huy_don_hang_079,test
-u01484,Cancel đơn giúp em,huy_don_hang,goc,0,{},huy_don_hang_085,test
-u01485,cancel don giup em,huy_don_hang,khong_dau,0,{},huy_don_hang_085,test
-u01492,Sao mình không hủy được đơn DH97873004,huy_don_hang,goc,0,"{""ma_don_hang"": ""DH97873004""}",huy_don_hang_089,test
-u01493,sao minh khong huy duoc don DH97873004,huy_don_hang,khong_dau,0,"{""ma_don_hang"": ""DH97873004""}",huy_don_hang_089,test
-u01494,sao mk kh hủy được đơn DH97873004,huy_don_hang,viet_tat,0,"{""ma_don_hang"": ""DH97873004""}",huy_don_hang_089,test
-u01521,Em muốn đổi ốp iphone 15 sang màu khác sau khi nhận,doi_tra_hang,goc,0,"{""ten_san_pham"": ""ốp lưng iPhone 15""}",doi_tra_hang_005,test
-u01522,em muon doi op iphone 15 sang mau khac sau khi nhan,doi_tra_hang,khong_dau,0,"{""ten_san_pham"": ""ốp lưng iPhone 15""}",doi_tra_hang_005,test
-u01523,e mun doi op iphone 15 sang mau khac sau khi nhan,doi_tra_hang,khong_dau_viet_tat,0,"{""ten_san_pham"": ""ốp lưng iPhone 15""}",doi_tra_hang_005,test
-u01558,Em nhận ốp lưng Samsung Galaxy A55 rồi nhưng muốn đổi màu,doi_tra_hang,goc,0,"{""ten_san_pham"": ""ốp lưng Samsung Galaxy A55""}",doi_tra_hang_018,test
-u01559,em nhan op lung samsung galaxy a55 roi nhung muon doi mau,doi_tra_hang,khong_dau,0,"{""ten_san_pham"": ""ốp lưng Samsung Galaxy A55""}",doi_tra_hang_018,test
-u01560,e nhận ốp lưng samsung galaxy a55 rồi nhg mún đổi màu,doi_tra_hang,viet_tat,0,"{""ten_san_pham"": ""ốp lưng Samsung Galaxy A55""}",doi_tra_hang_018,test
-u01591,"Mình tạo yêu cầu đổi hàng cho đơn DH30257772 rồi, bao giờ shop xử lý",doi_tra_hang,goc,0,"{""ma_don_hang"": ""DH30257772""}",doi_tra_hang_029,test
-u01592,"minh tao yeu cau doi hang cho don DH30257772 roi, bao gio shop xu ly",doi_tra_hang,khong_dau,0,"{""ma_don_hang"": ""DH30257772""}",doi_tra_hang_029,test
-u01593,"mình tạo yêu cầu đổi hàng cho đơn DH30257772 rồi, bao h sh xử lý",doi_tra_hang,viet_tat,0,"{""ma_don_hang"": ""DH30257772""}",doi_tra_hang_029,test
-u01606,"Em muốn trả 1 món trong đơn DH77146572, giữ lại món kia",doi_tra_hang,goc,0,"{""ma_don_hang"": ""DH77146572""}",doi_tra_hang_034,test
-u01607,em muốn trả 1 món trong đơn DH77146572 giữ lại món kia,doi_tra_hang,chu_thuong,0,"{""ma_don_hang"": ""DH77146572""}",doi_tra_hang_034,test
-u01608,"em muon tra 1 mon trong don DH77146572, giu lai mon kia",doi_tra_hang,khong_dau,0,"{""ma_don_hang"": ""DH77146572""}",doi_tra_hang_034,test
-u01612,Shop cho mình đổi đồng hồ thông minh vì mua về thấy to quá,doi_tra_hang,goc,0,"{""ten_san_pham"": ""đồng hồ thông minh""}",doi_tra_hang_036,test
-u01613,sh cho mình đổi đồng hồ thông minh vì mua về thấy to wa,doi_tra_hang,viet_tat,0,"{""ten_san_pham"": ""đồng hồ thông minh""}",doi_tra_hang_036,test
-u01614,shop cho minh doi dong ho thong minh vi mua ve thay to qua,doi_tra_hang,khong_dau,0,"{""ten_san_pham"": ""đồng hồ thông minh""}",doi_tra_hang_036,test
-u01633,"Mình đặt 2 cái nhưng chỉ cần 1, trả lại 1 cái được không",doi_tra_hang,goc,0,{},doi_tra_hang_043,test
-u01634,"mik đặt 2 cái nhg chỉ cần 1, trả lại 1 cái dc kh",doi_tra_hang,viet_tat,0,{},doi_tra_hang_043,test
-u01635,"minh dat 2 cai nhung chi can 1, tra lai 1 cai duoc khong",doi_tra_hang,khong_dau,0,{},doi_tra_hang_043,test
-u01642,Trả hàng do đổi ý thì shop có nhận không,doi_tra_hang,goc,0,{},doi_tra_hang_046,test
-u01643,tra hang do doi y thi shop co nhan khong,doi_tra_hang,khong_dau,0,{},doi_tra_hang_046,test
-u01644,trả hàng do đổi ý thì sh có nhận không,doi_tra_hang,viet_tat,0,{},doi_tra_hang_046,test
-u01648,Em muốn đổi tai nghe bt đơn DH67993937 sang loại có dây,doi_tra_hang,goc,0,"{""ma_don_hang"": ""DH67993937"", ""ten_san_pham"": ""tai nghe bluetooth""}",doi_tra_hang_048,test
-u01649,em mún đổi tai nghe bt đơn DH67993937 sang loại có dây,doi_tra_hang,viet_tat,0,"{""ma_don_hang"": ""DH67993937"", ""ten_san_pham"": ""tai nghe bluetooth""}",doi_tra_hang_048,test
-u01650,em muon doi tai nghe bt don DH67993937 sang loai co day,doi_tra_hang,khong_dau,0,"{""ma_don_hang"": ""DH67993937"", ""ten_san_pham"": ""tai nghe bluetooth""}",doi_tra_hang_048,test
-u01651,Làm sao tạo yêu cầu trả hàng trên web,doi_tra_hang,goc,0,{},doi_tra_hang_049,test
-u01652,lam sao tao yeu cau tra hang tren web,doi_tra_hang,khong_dau,0,{},doi_tra_hang_049,test
-u01672,Em muốn đổi hàng,doi_tra_hang,goc,0,{},doi_tra_hang_057,test
-u01673,em muon doi hang,doi_tra_hang,khong_dau,0,{},doi_tra_hang_057,test
-u01674,e muốn đổi hàng,doi_tra_hang,viet_tat,0,{},doi_tra_hang_057,test
-u01678,Mình muốn đổi sang cái khác,doi_tra_hang,goc,0,{},doi_tra_hang_059,test
-u01679,minh muon doi sang cai khac,doi_tra_hang,khong_dau,0,{},doi_tra_hang_059,test
-u01680,mình mún đổi sang cái khác,doi_tra_hang,viet_tat,0,{},doi_tra_hang_059,test
-u01693,Mình muốn trả đơn DH70296136,doi_tra_hang,goc,0,"{""ma_don_hang"": ""DH70296136""}",doi_tra_hang_064,test
-u01694,mk mún trả đơn DH70296136,doi_tra_hang,viet_tat,0,"{""ma_don_hang"": ""DH70296136""}",doi_tra_hang_064,test
-u01695,minh muon tra don DH70296136,doi_tra_hang,khong_dau,0,"{""ma_don_hang"": ""DH70296136""}",doi_tra_hang_064,test
-u01699,Đổi đơn DH06377107 sang mẫu khác sau khi nhận được không,doi_tra_hang,goc,0,"{""ma_don_hang"": ""DH06377107""}",doi_tra_hang_066,test
-u01700,doi don DH06377107 sang mau khac sau khi nhan duoc khong,doi_tra_hang,khong_dau,0,"{""ma_don_hang"": ""DH06377107""}",doi_tra_hang_066,test
-u01701,doi don DH06377107 sang mau khac sau khi nhan dc khong,doi_tra_hang,khong_dau_viet_tat,0,"{""ma_don_hang"": ""DH06377107""}",doi_tra_hang_066,test
-u01711,"Mình mua nhầm, muốn đổi lại",doi_tra_hang,goc,0,{},doi_tra_hang_070,test
-u01712,"mik mua nham, mun doi lai",doi_tra_hang,khong_dau_viet_tat,0,{},doi_tra_hang_070,test
-u01713,"mik mua nhầm, mún đổi lại",doi_tra_hang,viet_tat,0,{},doi_tra_hang_070,test
-u01730,Mình nhận hàng 5 ngày rồi còn đổi được không,doi_tra_hang,goc,0,{},doi_tra_hang_077,test
-u01731,mình nhận hàng 5 ngày r còn đổi được ko,doi_tra_hang,viet_tat,0,{},doi_tra_hang_077,test
-u01732,minh nhan hang 5 ngay roi con doi duoc khong,doi_tra_hang,khong_dau,0,{},doi_tra_hang_077,test
-u01733,Mua 10 ngày rồi có trả được không,doi_tra_hang,goc,0,{},doi_tra_hang_078,test
-u01734,mua 10 ngay r co tra dc khong,doi_tra_hang,khong_dau_viet_tat,0,{},doi_tra_hang_078,test
-u01735,mua 10 ngày r có trả đc kh,doi_tra_hang,viet_tat,0,{},doi_tra_hang_078,test
-u01741,Đổi trả có cần hóa đơn không,doi_tra_hang,goc,0,{},doi_tra_hang_081,test
-u01742,doi tra co can hoa don khong,doi_tra_hang,khong_dau,0,{},doi_tra_hang_081,test
-u01743,đổi trả có cần hóa đơn kh,doi_tra_hang,viet_tat,0,{},doi_tra_hang_081,test
-u01752,Mình tự gửi hàng về hay shop cho người tới lấy,doi_tra_hang,goc,0,{},doi_tra_hang_085,test
-u01753,mình tự gửi hàng về hay sh cho người tới lấy,doi_tra_hang,viet_tat,0,{},doi_tra_hang_085,test
-u01754,mik tu gui hang ve hay sh cho ng toi lay,doi_tra_hang,khong_dau_viet_tat,0,{},doi_tra_hang_085,test
-u01755,Trả hàng mất phí bao nhiêu,doi_tra_hang,goc,0,{},doi_tra_hang_086,test
-u01756,tra hang mat phi bao nhieu,doi_tra_hang,khong_dau,0,{},doi_tra_hang_086,test
-u01791,Tiền hoàn về tài khoản nào vậy shop,hoan_tien,goc,0,{},hoan_tien_004,test
-u01792,tien hoan ve tai khoan nao vay shop,hoan_tien,khong_dau,0,{},hoan_tien_004,test
-u01793,tien hoan ve tk nao vay sh,hoan_tien,khong_dau_viet_tat,0,{},hoan_tien_004,test
-u01799,"Mình hủy đơn đã thanh toán, khi nào được hoàn tiền",hoan_tien,goc,0,{},hoan_tien_007,test
-u01800,mình hủy đơn đã thanh toán khi nào được hoàn tiền,hoan_tien,chu_thuong,0,{},hoan_tien_007,test
-u01801,"mk huy don da thanh toan, khi nao dc hoan tien",hoan_tien,khong_dau_viet_tat,0,{},hoan_tien_007,test
-u01808,Tiền hoàn có được trả về thẻ không hay về ví,hoan_tien,goc,0,{},hoan_tien_010,test
-u01809,tien hoan co dc tra ve the ko hay ve vi,hoan_tien,khong_dau_viet_tat,0,{},hoan_tien_010,test
-u01810,tien hoan co duoc tra ve the khong hay ve vi,hoan_tien,khong_dau,0,{},hoan_tien_010,test
-u01811,Chưa nhận được tiền refund đơn DH22042449,hoan_tien,goc,1,"{""ma_don_hang"": ""DH22042449""}",hoan_tien_011,test
-u01812,chua nhan duoc tien refund don DH22042449,hoan_tien,khong_dau,1,"{""ma_don_hang"": ""DH22042449""}",hoan_tien_011,test
-u01813,chua nhan dc tien refund don DH22042449,hoan_tien,khong_dau_viet_tat,1,"{""ma_don_hang"": ""DH22042449""}",hoan_tien_011,test
-u01820,"Mình đã gửi trả hàng, bao lâu thì có tiền",hoan_tien,goc,0,{},hoan_tien_014,test
-u01821,"minh da gui tra hang, bao lau thi co tien",hoan_tien,khong_dau,0,{},hoan_tien_014,test
-u01822,mình đã gửi trả hàng bao lâu thì có tiền,hoan_tien,chu_thuong,0,{},hoan_tien_014,test
-u01834,Cho mình hỏi quy trình hoàn tiền,hoan_tien,goc,0,{},hoan_tien_019,test
-u01835,cho minh hoi quy trinh hoan tien,hoan_tien,khong_dau,0,{},hoan_tien_019,test
-u01836,cho mk hỏi quy trình hoàn tiền,hoan_tien,viet_tat,0,{},hoan_tien_019,test
-u01840,Mình thanh toán bằng ví điện tử thì hoàn về đâu,hoan_tien,goc,0,{},hoan_tien_021,test
-u01841,mk tt bang vi dien tu thi hoan ve dau,hoan_tien,khong_dau_viet_tat,0,{},hoan_tien_021,test
-u01842,mk tt bằng ví điện tử thì hoàn về đâu,hoan_tien,viet_tat,0,{},hoan_tien_021,test
-u01843,Shop hứa 3 ngày hoàn tiền mà giờ 7 ngày rồi,hoan_tien,goc,1,{},hoan_tien_022,test
-u01844,shop hứa 3 ngày hoàn tiền mà h 7 ngày r,hoan_tien,viet_tat,1,{},hoan_tien_022,test
-u01845,sh hua 3 ngay hoan tien ma h 7 ngay roi,hoan_tien,khong_dau_viet_tat,1,{},hoan_tien_022,test
-u01851,Đơn hàng bị shop hủy thì tiền của mình khi nào về,hoan_tien,goc,0,{},hoan_tien_025,test
-u01852,đơn hàng bị sh hủy thì tiền của mình khi nào về,hoan_tien,viet_tat,0,{},hoan_tien_025,test
-u01853,don hang bi shop huy thi tien cua mik khi nao ve,hoan_tien,khong_dau_viet_tat,0,{},hoan_tien_025,test
-u01857,Yêu cầu hoàn tiền đơn DH68125707 đã được duyệt chưa,hoan_tien,goc,0,"{""ma_don_hang"": ""DH68125707""}",hoan_tien_027,test
-u01858,yeu cau hoan tien don DH68125707 da duoc duyet chua,hoan_tien,khong_dau,0,"{""ma_don_hang"": ""DH68125707""}",hoan_tien_027,test
-u01859,yeu cau hoan tien don DH68125707 da dc duyet chua,hoan_tien,khong_dau_viet_tat,0,"{""ma_don_hang"": ""DH68125707""}",hoan_tien_027,test
-u01915,Shop hoàn tiền cho mình bằng tiền mặt được không,hoan_tien,goc,0,{},hoan_tien_047,test
-u01916,sh hoàn tiền cho mình bằng tiền mặt dc hok,hoan_tien,viet_tat,0,{},hoan_tien_047,test
-u01917,shop hoan tien cho minh bang tien mat duoc khong,hoan_tien,khong_dau,0,{},hoan_tien_047,test
-u01933,Mình muốn đổi hình thức nhận tiền hoàn sang chuyển khoản,hoan_tien,goc,0,{},hoan_tien_053,test
-u01934,mk muốn đổi hình thức nhận tiền hoàn sang ck,hoan_tien,viet_tat,0,{},hoan_tien_053,test
-u01935,mk muon doi hinh thuc nhan tien hoan sang ck,hoan_tien,khong_dau_viet_tat,0,{},hoan_tien_053,test
-u01947,Khi nào có tiền hoàn,hoan_tien,goc,0,{},hoan_tien_058,test
-u01948,khi nao co tien hoan,hoan_tien,khong_dau,0,{},hoan_tien_058,test
-u01955,Chưa thấy tiền hoàn,hoan_tien,goc,0,{},hoan_tien_061,test
-u01956,chua thay tien hoan,hoan_tien,khong_dau,0,{},hoan_tien_061,test
-u01996,Tiền hoàn về thẻ hay tài khoản,hoan_tien,goc,0,{},hoan_tien_077,test
-u01997,tiền hoàn về thẻ hay tk,hoan_tien,viet_tat,0,{},hoan_tien_077,test
-u01998,tien hoan ve the hay tk,hoan_tien,khong_dau_viet_tat,0,{},hoan_tien_077,test
-u02015,"Hoàn thiếu 50 nghìn, shop xem lại",hoan_tien,goc,1,{},hoan_tien_084,test
-u02016,"hoan thieu 50 nghin, shop xem lai",hoan_tien,khong_dau,1,{},hoan_tien_084,test
-u02017,"hoan thieu 50 nghin, sh xem lai",hoan_tien,khong_dau_viet_tat,1,{},hoan_tien_084,test
-u02021,Mình được hoàn bao nhiêu,hoan_tien,goc,0,{},hoan_tien_086,test
-u02022,minh duoc hoan bao nhieu,hoan_tien,khong_dau,0,{},hoan_tien_086,test
-u02023,mik dc hoan bao nhieu,hoan_tien,khong_dau_viet_tat,0,{},hoan_tien_086,test
-u02030,Mình đợi tiền hoàn 5 ngày rồi,hoan_tien,goc,0,{},hoan_tien_089,test
-u02031,mk doi tien hoan 5 ngay roi,hoan_tien,khong_dau_viet_tat,0,{},hoan_tien_089,test
-u02032,minh doi tien hoan 5 ngay roi,hoan_tien,khong_dau,0,{},hoan_tien_089,test
-u02044,Tiền hoàn bị treo ở đâu vậy shop,hoan_tien,goc,0,{},hoan_tien_094,test
-u02045,tiền hoàn bị treo ở đâu v sh,hoan_tien,viet_tat,0,{},hoan_tien_094,test
-u02046,tien hoan bi treo o dau vay shop,hoan_tien,khong_dau,0,{},hoan_tien_094,test
-u02050,Mình thanh toán không được,thanh_toan,goc,0,{},thanh_toan_001,test
-u02051,mik tt hok duoc,thanh_toan,khong_dau_viet_tat,0,{},thanh_toan_001,test
-u02052,minh thanh toan khong duoc,thanh_toan,khong_dau,0,{},thanh_toan_001,test
-u02065,Có trả góp không shop,thanh_toan,goc,0,{},thanh_toan_006,test
-u02066,co tra gop kh sh,thanh_toan,khong_dau_viet_tat,0,{},thanh_toan_006,test
-u02067,có trả góp hok shop,thanh_toan,viet_tat,0,{},thanh_toan_006,test
-u02071,"Mình chuyển khoản rồi, shop kiểm tra giúp",thanh_toan,goc,0,{},thanh_toan_008,test
-u02072,"minh chuyen khoan roi, shop kiem tra giup",thanh_toan,khong_dau,0,{},thanh_toan_008,test
-u02073,"mình chuyển khoản r, shop check giúp",thanh_toan,viet_tat,0,{},thanh_toan_008,test
-u02083,Xuất hóa đơn đỏ cho công ty thì cần thông tin gì,thanh_toan,goc,0,{},thanh_toan_012,test
-u02084,xuất hóa đơn đỏ cho công ty thì cần thông tin j,thanh_toan,viet_tat,0,{},thanh_toan_012,test
-u02085,xuat hoa don do cho cong ty thi can thong tin gi,thanh_toan,khong_dau,0,{},thanh_toan_012,test
-u02112,Shop có nhận thẻ quốc tế không,thanh_toan,goc,0,{},thanh_toan_022,test
-u02113,sh có nhận thẻ quốc tế hok,thanh_toan,viet_tat,0,{},thanh_toan_022,test
-u02114,shop co nhan the quoc te khong,thanh_toan,khong_dau,0,{},thanh_toan_022,test
-u02121,Hóa đơn điện tử gửi về email nào vậy shop,thanh_toan,goc,0,{},thanh_toan_025,test
-u02122,hoa don dien tu gui ve email nao vay shop,thanh_toan,khong_dau,0,{},thanh_toan_025,test
-u02123,hoa don dien tu gui ve email nao v sh,thanh_toan,khong_dau_viet_tat,0,{},thanh_toan_025,test
-u02145,Shop hỗ trợ trả góp qua công ty tài chính không,thanh_toan,goc,0,{},thanh_toan_033,test
-u02146,shop ho tro tra gop qua cong ty tai chinh khong,thanh_toan,khong_dau,0,{},thanh_toan_033,test
-u02147,sh hỗ trợ trả góp qua công ty tài chính không,thanh_toan,viet_tat,0,{},thanh_toan_033,test
-u02157,Thanh toán bằng điểm thưởng kết hợp tiền mặt được không,thanh_toan,goc,0,{},thanh_toan_037,test
-u02158,thanh toan bang diem thuong ket hop tien mat duoc khong,thanh_toan,khong_dau,0,{},thanh_toan_037,test
-u02159,thanh toán bằng điểm thưởng kết hợp tiền mặt dc hok,thanh_toan,viet_tat,0,{},thanh_toan_037,test
-u02189,Thanh toán bị lỗi ở bước xác thực 3D Secure,thanh_toan,goc,0,{},thanh_toan_048,test
-u02190,tt bi loi o buoc xac thuc 3d secure,thanh_toan,khong_dau_viet_tat,0,{},thanh_toan_048,test
-u02191,thanh toan bi loi o buoc xac thuc 3d secure,thanh_toan,khong_dau,0,{},thanh_toan_048,test
-u02195,"Tiền đã rời tài khoản mà shop nói chưa nhận, vậy tiền đi đâu",thanh_toan,goc,1,{},thanh_toan_050,test
-u02196,"tiền đã rời tài khoản mà sh nói chưa nhận, z tiền đi đâu",thanh_toan,viet_tat,1,{},thanh_toan_050,test
-u02197,"tien da roi tai khoan ma shop noi chua nhan, vay tien di dau",thanh_toan,khong_dau,1,{},thanh_toan_050,test
-u02248,"Em chuyển khoản rồi, shop check giúp",thanh_toan,goc,0,{},thanh_toan_068,test
-u02249,"em chuyen khoan roi, shop check giup",thanh_toan,khong_dau,0,{},thanh_toan_068,test
-u02250,"e ck r, shop check giúp",thanh_toan,viet_tat,0,{},thanh_toan_068,test
-u02251,Đã chuyển tiền đơn DH73496024,thanh_toan,goc,0,"{""ma_don_hang"": ""DH73496024""}",thanh_toan_069,test
-u02252,da chuyen tien don DH73496024,thanh_toan,khong_dau,0,"{""ma_don_hang"": ""DH73496024""}",thanh_toan_069,test
-u02259,Quẹt thẻ được không,thanh_toan,goc,0,{},thanh_toan_072,test
-u02260,quet the duoc khong,thanh_toan,khong_dau,0,{},thanh_toan_072,test
-u02261,quet the dc ko,thanh_toan,khong_dau_viet_tat,0,{},thanh_toan_072,test
-u02268,Thẻ bị lỗi khi thanh toán,thanh_toan,goc,0,{},thanh_toan_075,test
-u02269,the bi loi khi tt,thanh_toan,khong_dau_viet_tat,0,{},thanh_toan_075,test
-u02270,the bi loi khi thanh toan,thanh_toan,khong_dau,0,{},thanh_toan_075,test
-u02273,Giao dịch bị từ chối,thanh_toan,goc,0,{},thanh_toan_077,test
-u02274,giao dich bi tu choi,thanh_toan,khong_dau,0,{},thanh_toan_077,test
-u02275,Bị trừ tiền rồi mà không có đơn,thanh_toan,goc,1,{},thanh_toan_078,test
-u02276,bi tru tien roi ma k co don,thanh_toan,khong_dau_viet_tat,1,{},thanh_toan_078,test
-u02277,bị trừ tiền rồi mà ko có đơn,thanh_toan,viet_tat,1,{},thanh_toan_078,test
-u02278,Trừ tiền 2 lần,thanh_toan,goc,1,{},thanh_toan_079,test
-u02279,tru tien 2 lan,thanh_toan,khong_dau,1,{},thanh_toan_079,test
-u02289,Trả góp được không,thanh_toan,goc,0,{},thanh_toan_083,test
-u02290,tra gop duoc ko,thanh_toan,khong_dau_viet_tat,0,{},thanh_toan_083,test
-u02291,tra gop duoc khong,thanh_toan,khong_dau,0,{},thanh_toan_083,test
-u02315,Hóa đơn đơn DH70044886 chưa có,thanh_toan,goc,0,"{""ma_don_hang"": ""DH70044886""}",thanh_toan_092,test
-u02316,hoa don don DH70044886 chua co,thanh_toan,khong_dau,0,"{""ma_don_hang"": ""DH70044886""}",thanh_toan_092,test
-u02326,Hàng nhận được bị vỡ rồi shop ơi,hang_loi_sai_thieu,goc,1,{},hang_loi_sai_thieu_001,test
-u02327,hang nhan duoc bi vo r sh oi,hang_loi_sai_thieu,khong_dau_viet_tat,1,{},hang_loi_sai_thieu_001,test
-u02328,hang nhan duoc bi vo roi shop oi,hang_loi_sai_thieu,khong_dau,1,{},hang_loi_sai_thieu_001,test
-u02329,Shop giao sai màu cho mình,hang_loi_sai_thieu,goc,0,{},hang_loi_sai_thieu_002,test
-u02330,shop giao sai mau cho minh,hang_loi_sai_thieu,khong_dau,0,{},hang_loi_sai_thieu_002,test
-u02331,sh giao sai mau cho minh,hang_loi_sai_thieu,khong_dau_viet_tat,0,{},hang_loi_sai_thieu_002,test
-u02342,Sản phẩm bị trầy xước ngay khi mở hộp,hang_loi_sai_thieu,goc,0,{},hang_loi_sai_thieu_007,test
-u02343,san pham bi tray xuoc ngay khi mo hop,hang_loi_sai_thieu,khong_dau,0,{},hang_loi_sai_thieu_007,test
-u02344,sp bi tray xuoc ngay khi mo hop,hang_loi_sai_thieu,khong_dau_viet_tat,0,{},hang_loi_sai_thieu_007,test
-u02358,Mở hộp ra thấy màn hình bị nứt,hang_loi_sai_thieu,goc,0,{},hang_loi_sai_thieu_013,test
-u02359,mo hop ra thay man hinh bi nut,hang_loi_sai_thieu,khong_dau,0,{},hang_loi_sai_thieu_013,test
-u02365,Sản phẩm không giống mô tả trên web,hang_loi_sai_thieu,goc,0,{},hang_loi_sai_thieu_016,test
-u02366,sản phẩm ko giống mô tả trên web,hang_loi_sai_thieu,viet_tat,0,{},hang_loi_sai_thieu_016,test
-u02367,sp ko giong mo ta tren web,hang_loi_sai_thieu,khong_dau_viet_tat,0,{},hang_loi_sai_thieu_016,test
-u02374,"Shop giao sai mẫu ốp lưng, mình đặt cho đời máy khác",hang_loi_sai_thieu,goc,0,{},hang_loi_sai_thieu_019,test
-u02375,"sh giao sai mau op lung, minh dat cho doi may khac",hang_loi_sai_thieu,khong_dau_viet_tat,0,{},hang_loi_sai_thieu_019,test
-u02376,"shop giao sai mẫu ốp lưng, mk đặt cho đời máy khác",hang_loi_sai_thieu,viet_tat,0,{},hang_loi_sai_thieu_019,test
-u02377,Loa bị rè ngay lần đầu bật,hang_loi_sai_thieu,goc,0,{},hang_loi_sai_thieu_020,test
-u02378,loa bi re ngay lan dau bat,hang_loi_sai_thieu,khong_dau,0,{},hang_loi_sai_thieu_020,test
-u02382,Pin sạc dự phòng mới mua đã phồng,hang_loi_sai_thieu,goc,0,{},hang_loi_sai_thieu_022,test
-u02383,pin sac du phong moi mua da phong,hang_loi_sai_thieu,khong_dau,0,{},hang_loi_sai_thieu_022,test
-u02387,Hàng nhận về khác hoàn toàn hình trên web,hang_loi_sai_thieu,goc,1,{},hang_loi_sai_thieu_024,test
-u02388,hang nhan ve khac hoan toan hinh tren web,hang_loi_sai_thieu,khong_dau,1,{},hang_loi_sai_thieu_024,test
-u02410,Mình nhận thiếu sách hướng dẫn và củ sạc,hang_loi_sai_thieu,goc,0,{},hang_loi_sai_thieu_033,test
-u02411,minh nhan thieu sach huong dan va cu sac,hang_loi_sai_thieu,khong_dau,0,{},hang_loi_sai_thieu_033,test
-u02414,Màn hình có điểm chết,hang_loi_sai_thieu,goc,0,{},hang_loi_sai_thieu_035,test
-u02415,man hinh co diem chet,hang_loi_sai_thieu,khong_dau,0,{},hang_loi_sai_thieu_035,test
-u02424,"Sạc không vào điện, cắm cả tiếng vẫn 0%",hang_loi_sai_thieu,goc,0,{},hang_loi_sai_thieu_039,test
-u02425,sạc không vào điện cắm cả tiếng vẫn 0%,hang_loi_sai_thieu,chu_thuong,0,{},hang_loi_sai_thieu_039,test
-u02426,"sac khong vao dien, cam ca tieng van 0%",hang_loi_sai_thieu,khong_dau,0,{},hang_loi_sai_thieu_039,test
-u02443,Sản phẩm có mùi khét khi cắm điện,hang_loi_sai_thieu,goc,0,{},hang_loi_sai_thieu_046,test
-u02444,sp co mui khet khi cam dien,hang_loi_sai_thieu,khong_dau_viet_tat,0,{},hang_loi_sai_thieu_046,test
-u02445,san pham co mui khet khi cam dien,hang_loi_sai_thieu,khong_dau,0,{},hang_loi_sai_thieu_046,test
-u02452,"Ốp lưng bị ố vàng, nhìn như hàng tồn",hang_loi_sai_thieu,goc,0,{},hang_loi_sai_thieu_049,test
-u02453,"op lung bi o vang, nhin nhu hang ton",hang_loi_sai_thieu,khong_dau,0,{},hang_loi_sai_thieu_049,test
-u02454,ốp lưng bị ố vàng nhìn như hàng tồn,hang_loi_sai_thieu,chu_thuong,0,{},hang_loi_sai_thieu_049,test
-u02472,Hàng bị lỗi rồi,hang_loi_sai_thieu,goc,1,{},hang_loi_sai_thieu_056,test
-u02473,hang bi loi roi,hang_loi_sai_thieu,khong_dau,1,{},hang_loi_sai_thieu_056,test
-u02489,Sai màu rồi shop,hang_loi_sai_thieu,goc,0,{},hang_loi_sai_thieu_063,test
-u02490,sai mau roi shop,hang_loi_sai_thieu,khong_dau,0,{},hang_loi_sai_thieu_063,test
-u02491,sai mau roi sh,hang_loi_sai_thieu,khong_dau_viet_tat,0,{},hang_loi_sai_thieu_063,test
-u02500,Giao thiếu rồi shop ơi,hang_loi_sai_thieu,goc,0,{},hang_loi_sai_thieu_067,test
-u02501,giao thieu roi shop oi,hang_loi_sai_thieu,khong_dau,0,{},hang_loi_sai_thieu_067,test
-u02502,giao thiếu r shop ơi,hang_loi_sai_thieu,viet_tat,0,{},hang_loi_sai_thieu_067,test
-u02531,Không bật được,hang_loi_sai_thieu,goc,0,{},hang_loi_sai_thieu_080,test
-u02532,khong bat duoc,hang_loi_sai_thieu,khong_dau,0,{},hang_loi_sai_thieu_080,test
-u02533,ko bat duoc,hang_loi_sai_thieu,khong_dau_viet_tat,0,{},hang_loi_sai_thieu_080,test
-u02534,Không sạc được,hang_loi_sai_thieu,goc,0,{},hang_loi_sai_thieu_081,test
-u02535,khong sac duoc,hang_loi_sai_thieu,khong_dau,0,{},hang_loi_sai_thieu_081,test
-u02536,khong sac dc,hang_loi_sai_thieu,khong_dau_viet_tat,0,{},hang_loi_sai_thieu_081,test
-u02570,Shop gửi hàng đã qua sử dụng,hang_loi_sai_thieu,goc,1,{},hang_loi_sai_thieu_095,test
-u02571,sh gửi hàng đã qua sử dụng,hang_loi_sai_thieu,viet_tat,1,{},hang_loi_sai_thieu_095,test
-u02572,shop gui hang da qua su dung,hang_loi_sai_thieu,khong_dau,1,{},hang_loi_sai_thieu_095,test
-u02576,Hàng không đúng mô tả,hang_loi_sai_thieu,goc,0,{},hang_loi_sai_thieu_097,test
-u02577,hang hok dung mo ta,hang_loi_sai_thieu,khong_dau_viet_tat,0,{},hang_loi_sai_thieu_097,test
-u02578,hang khong dung mo ta,hang_loi_sai_thieu,khong_dau,0,{},hang_loi_sai_thieu_097,test
-u02609,Em muốn đổi số điện thoại đăng ký thành 0842257067,tai_khoan,goc,0,"{""so_dien_thoai"": ""0842257067""}",tai_khoan_006,test
-u02610,e muốn đổi sđt đăng ký thành 0842257067,tai_khoan,viet_tat,0,"{""so_dien_thoai"": ""0842257067""}",tai_khoan_006,test
-u02611,em muon doi so dien thoai dang ky thanh 0842257067,tai_khoan,khong_dau,0,"{""so_dien_thoai"": ""0842257067""}",tai_khoan_006,test
-u02641,Mình muốn đổi tên hiển thị trên tài khoản,tai_khoan,goc,0,{},tai_khoan_017,test
-u02642,mk muon doi ten hien thi tren tk,tai_khoan,khong_dau_viet_tat,0,{},tai_khoan_017,test
-u02643,minh muon doi ten hien thi tren tai khoan,tai_khoan,khong_dau,0,{},tai_khoan_017,test
-u02653,Mình không nhận được email xác minh,tai_khoan,goc,0,{},tai_khoan_021,test
-u02654,minh ko nhan dc email xac minh,tai_khoan,khong_dau_viet_tat,0,{},tai_khoan_021,test
-u02655,mk không nhận được email xác minh,tai_khoan,viet_tat,0,{},tai_khoan_021,test
-u02704,Làm thế nào để đăng xuất khỏi tất cả thiết bị,tai_khoan,goc,0,{},tai_khoan_039,test
-u02705,lam the nao de dang xuat khoi tat ca thiet bi,tai_khoan,khong_dau,0,{},tai_khoan_039,test
-u02709,Tạo tài khoản mới có cần email không shop,tai_khoan,goc,0,{},tai_khoan_041,test
-u02710,tạo tk mới có cần email k sh,tai_khoan,viet_tat,0,{},tai_khoan_041,test
-u02711,tao tai khoan moi co can email kh shop,tai_khoan,khong_dau_viet_tat,0,{},tai_khoan_041,test
-u02715,"Mã OTP gửi chậm quá, hết hạn mới tới",tai_khoan,goc,0,{},tai_khoan_043,test
-u02716,"ma otp gui cham qua, het han moi toi",tai_khoan,khong_dau,0,{},tai_khoan_043,test
-u02717,"ma otp gui cham wa, het han moi toi",tai_khoan,khong_dau_viet_tat,0,{},tai_khoan_043,test
-u02718,Shop xóa giúp mình thông tin thẻ đã lưu trong tài khoản,tai_khoan,goc,0,{},tai_khoan_044,test
-u02719,sh xoa giup mik thong tin the da luu trong tk,tai_khoan,khong_dau_viet_tat,0,{},tai_khoan_044,test
-u02720,shop xoa giup minh thong tin the da luu trong tai khoan,tai_khoan,khong_dau,0,{},tai_khoan_044,test
-u02721,Mình muốn ngừng nhận email quảng cáo,tai_khoan,goc,0,{},tai_khoan_045,test
-u02722,minh muon ngung nhan email quang cao,tai_khoan,khong_dau,0,{},tai_khoan_045,test
-u02723,mình mún ngừng nhận email quảng cáo,tai_khoan,viet_tat,0,{},tai_khoan_045,test
-u02765,Đăng nhập không được,tai_khoan,goc,0,{},tai_khoan_060,test
-u02766,dang nhap k duoc,tai_khoan,khong_dau_viet_tat,0,{},tai_khoan_060,test
-u02767,dang nhap khong duoc,tai_khoan,khong_dau,0,{},tai_khoan_060,test
-u02779,Sao khóa tài khoản của mình,tai_khoan,goc,1,{},tai_khoan_065,test
-u02780,sao khoa tai khoan cua mik,tai_khoan,khong_dau_viet_tat,1,{},tai_khoan_065,test
-u02781,sao khóa tài khoản của mk,tai_khoan,viet_tat,1,{},tai_khoan_065,test
-u02782,Mở khóa tài khoản giúp mình,tai_khoan,goc,0,{},tai_khoan_066,test
-u02783,mo khoa tai khoan giup minh,tai_khoan,khong_dau,0,{},tai_khoan_066,test
-u02784,mo khoa tai khoan giup mk,tai_khoan,khong_dau_viet_tat,0,{},tai_khoan_066,test
-u02794,Không có mã xác nhận,tai_khoan,goc,0,{},tai_khoan_070,test
-u02795,k có mã xác nhận,tai_khoan,viet_tat,0,{},tai_khoan_070,test
-u02796,khong co ma xac nhan,tai_khoan,khong_dau,0,{},tai_khoan_070,test
-u02799,Mã xác thực không gửi về số 0903551842,tai_khoan,goc,0,"{""so_dien_thoai"": ""0903551842""}",tai_khoan_072,test
-u02800,ma xac thuc hok gui ve so 0903551842,tai_khoan,khong_dau_viet_tat,0,"{""so_dien_thoai"": ""0903551842""}",tai_khoan_072,test
-u02801,ma xac thuc khong gui ve so 0903551842,tai_khoan,khong_dau,0,"{""so_dien_thoai"": ""0903551842""}",tai_khoan_072,test
-u02814,Đổi số điện thoại tài khoản,tai_khoan,goc,0,{},tai_khoan_077,test
-u02815,doi so dien thoai tai khoan,tai_khoan,khong_dau,0,{},tai_khoan_077,test
-u02816,doi so dt tk,tai_khoan,khong_dau_viet_tat,0,{},tai_khoan_077,test
-u02820,Cập nhật thông tin cá nhân ở đâu,tai_khoan,goc,0,{},tai_khoan_079,test
-u02821,cap nhat thong tin ca nhan o dau,tai_khoan,khong_dau,0,{},tai_khoan_079,test
-u02822,Sửa thông tin tài khoản,tai_khoan,goc,0,{},tai_khoan_080,test
-u02823,sửa thông tin tk,tai_khoan,viet_tat,0,{},tai_khoan_080,test
-u02824,sua thong tin tai khoan,tai_khoan,khong_dau,0,{},tai_khoan_080,test
-u02834,Ai đó vào tài khoản của mình,tai_khoan,goc,1,{},tai_khoan_084,test
-u02835,ai đó vào tài khoản của mk,tai_khoan,viet_tat,1,{},tai_khoan_084,test
-u02836,ai do vao tai khoan cua minh,tai_khoan,khong_dau,1,{},tai_khoan_084,test
-u02843,Mình dùng email user81@example.com mà không đăng nhập được,tai_khoan,goc,0,"{""email"": ""user81@example.com""}",tai_khoan_087,test
-u02844,mình dùng email user81@example.com mà k đăng nhập dc,tai_khoan,viet_tat,0,"{""email"": ""user81@example.com""}",tai_khoan_087,test
-u02845,minh dung email user81@example.com ma khong dang nhap dc,tai_khoan,khong_dau_viet_tat,0,"{""email"": ""user81@example.com""}",tai_khoan_087,test
-u02862,Tài khoản mình bị lỗi,tai_khoan,goc,0,{},tai_khoan_094,test
-u02863,tk mình bị lỗi,tai_khoan,viet_tat,0,{},tai_khoan_094,test
-u02864,tai khoan minh bi loi,tai_khoan,khong_dau,0,{},tai_khoan_094,test
-u02905,Mã HELLO15 áp dụng cho sản phẩm nào,khuyen_mai,goc,0,"{""ma_giam_gia"": ""HELLO15""}",khuyen_mai_015,test
-u02906,ma HELLO15 ap dung cho san pham nao,khuyen_mai,khong_dau,0,"{""ma_giam_gia"": ""HELLO15""}",khuyen_mai_015,test
-u02907,mã HELLO15 áp dụng cho sp nào,khuyen_mai,viet_tat,0,"{""ma_giam_gia"": ""HELLO15""}",khuyen_mai_015,test
-u02911,Một đơn dùng được mấy mã giảm giá,khuyen_mai,goc,0,{},khuyen_mai_017,test
-u02912,mot don dung dc may ma giam gia,khuyen_mai,khong_dau_viet_tat,0,{},khuyen_mai_017,test
-u02913,một đơn dùng dc mấy mã giảm giá,khuyen_mai,viet_tat,0,{},khuyen_mai_017,test
-u02920,Sao mã VIP20 chỉ giảm được 20 nghìn,khuyen_mai,goc,0,"{""ma_giam_gia"": ""VIP20""}",khuyen_mai_020,test
-u02921,sao ma VIP20 chi giam duoc 20 nghin,khuyen_mai,khong_dau,0,"{""ma_giam_gia"": ""VIP20""}",khuyen_mai_020,test
-u02960,Thứ sáu này có sale lớn không shop,khuyen_mai,goc,0,{},khuyen_mai_035,test
-u02961,thu sau nay co sale lon khong shop,khuyen_mai,khong_dau,0,{},khuyen_mai_035,test
-u02962,thu sau nay co sale lon k shop,khuyen_mai,khong_dau_viet_tat,0,{},khuyen_mai_035,test
-u02963,Shop có thẻ thành viên không,khuyen_mai,goc,0,{},khuyen_mai_036,test
-u02964,shop co the thanh vien khong,khuyen_mai,khong_dau,0,{},khuyen_mai_036,test
-u02965,sh co the thanh vien k,khuyen_mai,khong_dau_viet_tat,0,{},khuyen_mai_036,test
-u02972,Nhập mã rồi mà tổng tiền không giảm,khuyen_mai,goc,0,{},khuyen_mai_039,test
-u02973,nhap ma roi ma tong tien ko giam,khuyen_mai,khong_dau_viet_tat,0,{},khuyen_mai_039,test
-u02974,nhap ma roi ma tong tien khong giam,khuyen_mai,khong_dau,0,{},khuyen_mai_039,test
-u02984,Mình thu thập mã COMBO30 rồi mà lúc thanh toán không hiện,khuyen_mai,goc,0,"{""ma_giam_gia"": ""COMBO30""}",khuyen_mai_043,test
-u02985,mk thu thập mã COMBO30 r mà lúc thanh toán k hiện,khuyen_mai,viet_tat,0,"{""ma_giam_gia"": ""COMBO30""}",khuyen_mai_043,test
-u02986,mik thu thap ma COMBO30 roi ma luc tt khong hien,khuyen_mai,khong_dau_viet_tat,0,"{""ma_giam_gia"": ""COMBO30""}",khuyen_mai_043,test
-u03017,Đang giảm giá gì vậy,khuyen_mai,goc,0,{},khuyen_mai_055,test
-u03018,đang giảm giá j z,khuyen_mai,viet_tat,0,{},khuyen_mai_055,test
-u03019,dang giam gia gi vay,khuyen_mai,khong_dau,0,{},khuyen_mai_055,test
-u03020,Có giảm giá không,khuyen_mai,goc,0,{},khuyen_mai_056,test
-u03021,co giam gia kh,khuyen_mai,khong_dau_viet_tat,0,{},khuyen_mai_056,test
-u03022,co giam gia khong,khuyen_mai,khong_dau,0,{},khuyen_mai_056,test
-u03023,Giảm giá cho mình đi shop,khuyen_mai,goc,0,{},khuyen_mai_057,test
-u03024,giam gia cho mik di sh,khuyen_mai,khong_dau_viet_tat,0,{},khuyen_mai_057,test
-u03025,giảm giá cho mk đi sh,khuyen_mai,viet_tat,0,{},khuyen_mai_057,test
-u03035,Có mã giảm giá không,khuyen_mai,goc,0,{},khuyen_mai_061,test
-u03036,co ma giam gia kh,khuyen_mai,khong_dau_viet_tat,0,{},khuyen_mai_061,test
-u03037,co ma giam gia khong,khuyen_mai,khong_dau,0,{},khuyen_mai_061,test
-u03038,Xin mã giảm giá,khuyen_mai,goc,0,{},khuyen_mai_062,test
-u03039,xin ma giam gia,khuyen_mai,khong_dau,0,{},khuyen_mai_062,test
-u03054,Mã VIP20 hết hạn chưa,khuyen_mai,goc,0,"{""ma_giam_gia"": ""VIP20""}",khuyen_mai_069,test
-u03055,ma VIP20 het han chua,khuyen_mai,khong_dau,0,"{""ma_giam_gia"": ""VIP20""}",khuyen_mai_069,test
-u03058,Mã VIP20 dùng thế nào,khuyen_mai,goc,0,"{""ma_giam_gia"": ""VIP20""}",khuyen_mai_071,test
-u03059,ma VIP20 dung the nao,khuyen_mai,khong_dau,0,"{""ma_giam_gia"": ""VIP20""}",khuyen_mai_071,test
-u03081,Điểm thưởng xem ở đâu,khuyen_mai,goc,0,{},khuyen_mai_080,test
-u03082,diem thuong xem o dau,khuyen_mai,khong_dau,0,{},khuyen_mai_080,test
-u03083,Mình có bao nhiêu điểm,khuyen_mai,goc,0,{},khuyen_mai_081,test
-u03084,minh co bao nhieu diem,khuyen_mai,khong_dau,0,{},khuyen_mai_081,test
-u03085,mik có bao nhiêu điểm,khuyen_mai,viet_tat,0,{},khuyen_mai_081,test
-u03086,Điểm của mình đổi được gì,khuyen_mai,goc,0,{},khuyen_mai_082,test
-u03087,diem cua minh doi duoc gi,khuyen_mai,khong_dau,0,{},khuyen_mai_082,test
-u03088,diem cua mk doi dc j,khuyen_mai,khong_dau_viet_tat,0,{},khuyen_mai_082,test
-u03107,Mua có tặng gì không,khuyen_mai,goc,0,{},khuyen_mai_090,test
-u03108,mua có tặng j k,khuyen_mai,viet_tat,0,{},khuyen_mai_090,test
-u03109,mua co tang gi khong,khuyen_mai,khong_dau,0,{},khuyen_mai_090,test
-u03115,Có chương trình gì cho khách cũ không,khuyen_mai,goc,0,{},khuyen_mai_093,test
-u03116,co chuong trinh j cho khach cu hok,khuyen_mai,khong_dau_viet_tat,0,{},khuyen_mai_093,test
-u03117,có chương trình j cho khách cũ hok,khuyen_mai,viet_tat,0,{},khuyen_mai_093,test
-u03121,Cáp lightning giá bao nhiêu vậy shop,thong_tin_san_pham,goc,0,"{""ten_san_pham"": ""cáp sạc Lightning""}",thong_tin_san_pham_001,test
-u03122,cap lightning gia bao nhieu vay sh,thong_tin_san_pham,khong_dau_viet_tat,0,"{""ten_san_pham"": ""cáp sạc Lightning""}",thong_tin_san_pham_001,test
-u03123,cap lightning gia bao nhieu vay shop,thong_tin_san_pham,khong_dau,0,"{""ten_san_pham"": ""cáp sạc Lightning""}",thong_tin_san_pham_001,test
-u03130,Cho mình xin thông số của tai nghe trùm đầu,thong_tin_san_pham,goc,0,"{""ten_san_pham"": ""tai nghe chụp tai""}",thong_tin_san_pham_004,test
-u03131,cho mik xin thong so cua tai nghe trum dau,thong_tin_san_pham,khong_dau_viet_tat,0,"{""ten_san_pham"": ""tai nghe chụp tai""}",thong_tin_san_pham_004,test
-u03132,cho mk xin thông số của tai nghe trùm đầu,thong_tin_san_pham,viet_tat,0,"{""ten_san_pham"": ""tai nghe chụp tai""}",thong_tin_san_pham_004,test
-u03133,Loa bluetooth có mấy màu,thong_tin_san_pham,goc,0,"{""ten_san_pham"": ""loa bluetooth""}",thong_tin_san_pham_005,test
-u03134,loa bluetooth co may mau,thong_tin_san_pham,khong_dau,0,"{""ten_san_pham"": ""loa bluetooth""}",thong_tin_san_pham_005,test
-u03140,Ốp này dùng cho iPhone 13 được không,thong_tin_san_pham,goc,0,{},thong_tin_san_pham_008,test
-u03141,op nay dung cho iphone 13 duoc khong,thong_tin_san_pham,khong_dau,0,{},thong_tin_san_pham_008,test
-u03142,op nay dung cho iphone 13 duoc ko,thong_tin_san_pham,khong_dau_viet_tat,0,{},thong_tin_san_pham_008,test
-u03146,Sản phẩm này xuất xứ ở đâu,thong_tin_san_pham,goc,0,{},thong_tin_san_pham_010,test
-u03147,san pham nay xuat xu o dau,thong_tin_san_pham,khong_dau,0,{},thong_tin_san_pham_010,test
-u03148,Sạc này có hỗ trợ sạc nhanh không shop,thong_tin_san_pham,goc,0,{},thong_tin_san_pham_011,test
-u03149,sạc này có hỗ trợ sạc nhanh kh shop,thong_tin_san_pham,viet_tat,0,{},thong_tin_san_pham_011,test
-u03150,sac nay co ho tro sac nhanh khong shop,thong_tin_san_pham,khong_dau,0,{},thong_tin_san_pham_011,test
-u03175,"Mình cần sạc dự phòng mang lên máy bay được, shop có loại nào",thong_tin_san_pham,goc,0,{},thong_tin_san_pham_022,test
-u03176,mình cần sạc dự phòng mang lên máy bay được shop có loại nào,thong_tin_san_pham,chu_thuong,0,{},thong_tin_san_pham_022,test
-u03177,"minh can sac du phong mang len may bay duoc, sh co loai nao",thong_tin_san_pham,khong_dau_viet_tat,0,{},thong_tin_san_pham_022,test
-u03183,Chuột này có pin sạc hay dùng pin tiểu,thong_tin_san_pham,goc,0,{},thong_tin_san_pham_025,test
-u03184,chuot nay co pin sac hay dung pin tieu,thong_tin_san_pham,khong_dau,0,{},thong_tin_san_pham_025,test
-u03210,Thẻ nhớ này tốc độ đọc ghi thế nào,thong_tin_san_pham,goc,0,{},thong_tin_san_pham_035,test
-u03211,the nho nay toc do doc ghi the nao,thong_tin_san_pham,khong_dau,0,{},thong_tin_san_pham_035,test
-u03215,Router wifi dùng chip gì,thong_tin_san_pham,goc,0,"{""ten_san_pham"": ""bộ phát wifi""}",thong_tin_san_pham_037,test
-u03216,router wifi dùng chip j,thong_tin_san_pham,viet_tat,0,"{""ten_san_pham"": ""bộ phát wifi""}",thong_tin_san_pham_037,test
-u03217,router wifi dung chip gi,thong_tin_san_pham,khong_dau,0,"{""ten_san_pham"": ""bộ phát wifi""}",thong_tin_san_pham_037,test
-u03223,Đồng hồ smart dung lượng pin bao nhiêu mAh,thong_tin_san_pham,goc,0,"{""ten_san_pham"": ""đồng hồ thông minh""}",thong_tin_san_pham_040,test
-u03224,dong ho smart dung luong pin bao nhieu mah,thong_tin_san_pham,khong_dau,0,"{""ten_san_pham"": ""đồng hồ thông minh""}",thong_tin_san_pham_040,test
-u03228,Sạc laptop 65w và bản Pro khác nhau chỗ nào,thong_tin_san_pham,goc,0,"{""ten_san_pham"": ""củ sạc nhanh 65W""}",thong_tin_san_pham_042,test
-u03229,sac laptop 65w va ban pro khac nhau cho nao,thong_tin_san_pham,khong_dau,0,"{""ten_san_pham"": ""củ sạc nhanh 65W""}",thong_tin_san_pham_042,test
-u03290,Có size khác không,thong_tin_san_pham,goc,0,{},thong_tin_san_pham_065,test
-u03291,có size khác ko,thong_tin_san_pham,viet_tat,0,{},thong_tin_san_pham_065,test
-u03292,co size khac kh,thong_tin_san_pham,khong_dau_viet_tat,0,{},thong_tin_san_pham_065,test
-u03295,Hàng thật không shop,thong_tin_san_pham,goc,0,{},thong_tin_san_pham_067,test
-u03296,hang that khong shop,thong_tin_san_pham,khong_dau,0,{},thong_tin_san_pham_067,test
-u03297,hang that hok sh,thong_tin_san_pham,khong_dau_viet_tat,0,{},thong_tin_san_pham_067,test
-u03301,Xuất xứ đâu vậy,thong_tin_san_pham,goc,0,{},thong_tin_san_pham_069,test
-u03302,xuat xu dau vay,thong_tin_san_pham,khong_dau,0,{},thong_tin_san_pham_069,test
-u03303,xuất xứ đâu z,thong_tin_san_pham,viet_tat,0,{},thong_tin_san_pham_069,test
-u03309,Dùng bền không,thong_tin_san_pham,goc,0,{},thong_tin_san_pham_072,test
-u03310,dung ben khong,thong_tin_san_pham,khong_dau,0,{},thong_tin_san_pham_072,test
-u03319,Nên mua loại nào,thong_tin_san_pham,goc,0,{},thong_tin_san_pham_076,test
-u03320,nen mua loai nao,thong_tin_san_pham,khong_dau,0,{},thong_tin_san_pham_076,test
-u03352,Chuột có dây gaming loại nào tốt,thong_tin_san_pham,goc,0,"{""ten_san_pham"": ""chuột gaming""}",thong_tin_san_pham_089,test
-u03353,chuot co day gaming loai nao tot,thong_tin_san_pham,khong_dau,0,"{""ten_san_pham"": ""chuột gaming""}",thong_tin_san_pham_089,test
-u03377,Xin thông tin dây đeo đồng hồ,thong_tin_san_pham,goc,0,"{""ten_san_pham"": ""dây đồng hồ""}",thong_tin_san_pham_098,test
-u03378,xin thong tin day deo dong ho,thong_tin_san_pham,khong_dau,0,"{""ten_san_pham"": ""dây đồng hồ""}",thong_tin_san_pham_098,test
-u03379,Hình thật bút cảm ứng có không shop,thong_tin_san_pham,goc,0,"{""ten_san_pham"": ""bút cảm ứng""}",thong_tin_san_pham_099,test
-u03380,hình thật bút cảm ứng có không sh,thong_tin_san_pham,viet_tat,0,"{""ten_san_pham"": ""bút cảm ứng""}",thong_tin_san_pham_099,test
-u03381,hinh that but cam ung co khong shop,thong_tin_san_pham,khong_dau,0,"{""ten_san_pham"": ""bút cảm ứng""}",thong_tin_san_pham_099,test
-u03399,Bảo hành có mất phí không,bao_hanh,goc,0,{},bao_hanh_006,test
-u03400,bao hanh co mat phi ko,bao_hanh,khong_dau_viet_tat,0,{},bao_hanh_006,test
-u03401,bh có mất phí không,bao_hanh,viet_tat,0,{},bao_hanh_006,test
-u03402,Mình mất hóa đơn có bảo hành được không,bao_hanh,goc,0,{},bao_hanh_007,test
-u03403,mk mat hoa don co bao hanh dc khong,bao_hanh,khong_dau_viet_tat,0,{},bao_hanh_007,test
-u03404,minh mat hoa don co bao hanh duoc khong,bao_hanh,khong_dau,0,{},bao_hanh_007,test
-u03411,Kiểm tra giúp mình thời hạn bảo hành đơn DH70957616,bao_hanh,goc,0,"{""ma_don_hang"": ""DH70957616""}",bao_hanh_010,test
-u03412,check giup mk thoi han bh don DH70957616,bao_hanh,khong_dau_viet_tat,0,"{""ma_don_hang"": ""DH70957616""}",bao_hanh_010,test
-u03413,kiem tra giup minh thoi han bao hanh don DH70957616,bao_hanh,khong_dau,0,"{""ma_don_hang"": ""DH70957616""}",bao_hanh_010,test
-u03423,Máy mình gửi bảo hành 2 tuần rồi chưa có tin,bao_hanh,goc,0,{},bao_hanh_014,test
-u03424,may minh gui bh 2 tuan roi chua co tin,bao_hanh,khong_dau_viet_tat,0,{},bao_hanh_014,test
-u03425,máy mình gửi bh 2 tuần rồi chưa có tin,bao_hanh,viet_tat,0,{},bao_hanh_014,test
-u03435,Tem bảo hành bị rách thì còn được bảo hành không,bao_hanh,goc,0,{},bao_hanh_018,test
-u03436,tem bảo hành bị rách thì còn được bh kh,bao_hanh,viet_tat,0,{},bao_hanh_018,test
-u03437,tem bao hanh bi rach thi con duoc bao hanh khong,bao_hanh,khong_dau,0,{},bao_hanh_018,test
-u03441,Bảo hành gì mà cả tháng chưa trả máy,bao_hanh,goc,1,{},bao_hanh_020,test
-u03442,bao hanh gi ma ca thang chua tra may,bao_hanh,khong_dau,1,{},bao_hanh_020,test
-u03443,bh j ma ca thang chua tra may,bao_hanh,khong_dau_viet_tat,1,{},bao_hanh_020,test
-u03468,Bảo hành chính hãng hay bảo hành tại shop,bao_hanh,goc,0,{},bao_hanh_029,test
-u03469,bao hanh chinh hang hay bao hanh tai shop,bao_hanh,khong_dau,0,{},bao_hanh_029,test
-u03470,bh chính hãng hay bh tại shop,bao_hanh,viet_tat,0,{},bao_hanh_029,test
-u03474,Phiếu bảo hành của mình bị mất,bao_hanh,goc,0,{},bao_hanh_031,test
-u03475,phieu bh cua minh bi mat,bao_hanh,khong_dau_viet_tat,0,{},bao_hanh_031,test
-u03476,phiếu bảo hành của mik bị mất,bao_hanh,viet_tat,0,{},bao_hanh_031,test
-u03504,Bảo hành có cần mang theo hộp không,bao_hanh,goc,0,{},bao_hanh_041,test
-u03505,bh có cần mang theo hộp kh,bao_hanh,viet_tat,0,{},bao_hanh_041,test
-u03506,bao hanh co can mang theo hop khong,bao_hanh,khong_dau,0,{},bao_hanh_041,test
-u03513,"Sạc bị nóng bất thường sau 2 tháng, bảo hành giúp mình",bao_hanh,goc,0,{},bao_hanh_044,test
-u03514,"sac bi nong bat thuong sau 2 thang, bao hanh giup minh",bao_hanh,khong_dau,0,{},bao_hanh_044,test
-u03515,sạc bị nóng bất thường sau 2 tháng bảo hành giúp mình,bao_hanh,chu_thuong,0,{},bao_hanh_044,test
-u03540,Bảo hành,bao_hanh,goc,0,{},bao_hanh_053,test
-u03541,bh,bao_hanh,viet_tat,0,{},bao_hanh_053,test
-u03542,bao hanh,bao_hanh,khong_dau,0,{},bao_hanh_053,test
-u03553,Được bảo hành không shop,bao_hanh,goc,0,{},bao_hanh_058,test
-u03554,duoc bao hanh khong shop,bao_hanh,khong_dau,0,{},bao_hanh_058,test
-u03555,dc bao hanh khong sh,bao_hanh,khong_dau_viet_tat,0,{},bao_hanh_058,test
-u03556,Bảo hành kiểu gì,bao_hanh,goc,0,{},bao_hanh_059,test
-u03557,bh kieu j,bao_hanh,khong_dau_viet_tat,0,{},bao_hanh_059,test
-u03558,bao hanh kieu gi,bao_hanh,khong_dau,0,{},bao_hanh_059,test
-u03574,Còn bảo hành không,bao_hanh,goc,0,{},bao_hanh_065,test
-u03575,con bao hanh khong,bao_hanh,khong_dau,0,{},bao_hanh_065,test
-u03576,con bao hanh kh,bao_hanh,khong_dau_viet_tat,0,{},bao_hanh_065,test
-u03583,Tra bảo hành đơn DH32714182,bao_hanh,goc,0,"{""ma_don_hang"": ""DH32714182""}",bao_hanh_068,test
-u03584,tra bao hanh don DH32714182,bao_hanh,khong_dau,0,"{""ma_don_hang"": ""DH32714182""}",bao_hanh_068,test
-u03585,Đơn DH00387094 còn bảo hành không,bao_hanh,goc,0,"{""ma_don_hang"": ""DH00387094""}",bao_hanh_069,test
-u03586,đơn DH00387094 còn bảo hành ko,bao_hanh,viet_tat,0,"{""ma_don_hang"": ""DH00387094""}",bao_hanh_069,test
-u03587,don DH00387094 con bh hok,bao_hanh,khong_dau_viet_tat,0,"{""ma_don_hang"": ""DH00387094""}",bao_hanh_069,test
-u03600,Bảo hành mấy ngày xong,bao_hanh,goc,0,{},bao_hanh_074,test
-u03601,bh may ngay xong,bao_hanh,khong_dau_viet_tat,0,{},bao_hanh_074,test
-u03602,bao hanh may ngay xong,bao_hanh,khong_dau,0,{},bao_hanh_074,test
-u03630,Đổi mới hay sửa khi bảo hành,bao_hanh,goc,0,{},bao_hanh_084,test
-u03631,doi moi hay sua khi bao hanh,bao_hanh,khong_dau,0,{},bao_hanh_084,test
-u03632,doi moi hay sua khi bh,bao_hanh,khong_dau_viet_tat,0,{},bao_hanh_084,test
-u03651,"Smart band hư rồi, bảo hành giúp",bao_hanh,goc,0,"{""ten_san_pham"": ""vòng đeo tay thông minh""}",bao_hanh_091,test
-u03652,smart band hư rồi bảo hành giúp,bao_hanh,chu_thuong,0,"{""ten_san_pham"": ""vòng đeo tay thông minh""}",bao_hanh_091,test
-u03653,"smart band hu r, bh giup",bao_hanh,khong_dau_viet_tat,0,"{""ten_san_pham"": ""vòng đeo tay thông minh""}",bao_hanh_091,test
-u03704,Shop có giao về huyện đảo không,phi_va_thoi_gian_giao,goc,0,{},phi_va_thoi_gian_giao_017,test
-u03705,sh có giao về huyện đảo không,phi_va_thoi_gian_giao,viet_tat,0,{},phi_va_thoi_gian_giao_017,test
-u03706,sh co giao ve huyen dao khong,phi_va_thoi_gian_giao,khong_dau_viet_tat,0,{},phi_va_thoi_gian_giao_017,test
-u03707,Mua nhiều món thì phí ship tính gộp hay riêng,phi_va_thoi_gian_giao,goc,0,{},phi_va_thoi_gian_giao_018,test
-u03708,mua nhieu mon thi phi ship tinh gop hay rieng,phi_va_thoi_gian_giao,khong_dau,0,{},phi_va_thoi_gian_giao_018,test
-u03730,Shop ship COD toàn quốc không,phi_va_thoi_gian_giao,goc,0,{},phi_va_thoi_gian_giao_026,test
-u03731,sh ship cod toan quoc kh,phi_va_thoi_gian_giao,khong_dau_viet_tat,0,{},phi_va_thoi_gian_giao_026,test
-u03732,shop ship cod toàn quốc hok,phi_va_thoi_gian_giao,viet_tat,0,{},phi_va_thoi_gian_giao_026,test
-u03736,Mình muốn hỏi cước vận chuyển cho cáp sạc Lightning,phi_va_thoi_gian_giao,goc,0,"{""ten_san_pham"": ""cáp sạc Lightning""}",phi_va_thoi_gian_giao_028,test
-u03737,mk mún hỏi cước vận chuyển cho cáp sạc lightning,phi_va_thoi_gian_giao,viet_tat,0,"{""ten_san_pham"": ""cáp sạc Lightning""}",phi_va_thoi_gian_giao_028,test
-u03738,minh muon hoi cuoc van chuyen cho cap sac lightning,phi_va_thoi_gian_giao,khong_dau,0,"{""ten_san_pham"": ""cáp sạc Lightning""}",phi_va_thoi_gian_giao_028,test
-u03750,Có giao tới tận phòng chung cư không hay chỉ tới sảnh,phi_va_thoi_gian_giao,goc,0,{},phi_va_thoi_gian_giao_033,test
-u03751,co giao toi tan phong chung cu khong hay chi toi sanh,phi_va_thoi_gian_giao,khong_dau,0,{},phi_va_thoi_gian_giao_033,test
-u03758,Shop có điểm nhận hàng tự lấy không,phi_va_thoi_gian_giao,goc,0,{},phi_va_thoi_gian_giao_036,test
-u03759,shop co diem nhan hang tu lay khong,phi_va_thoi_gian_giao,khong_dau,0,{},phi_va_thoi_gian_giao_036,test
-u03760,shop co diem nhan hang tu lay hok,phi_va_thoi_gian_giao,khong_dau_viet_tat,0,{},phi_va_thoi_gian_giao_036,test
-u03769,Shop đóng gói hàng dễ vỡ thế nào,phi_va_thoi_gian_giao,goc,0,{},phi_va_thoi_gian_giao_040,test
-u03770,sh dong goi hang de vo the nao,phi_va_thoi_gian_giao,khong_dau_viet_tat,0,{},phi_va_thoi_gian_giao_040,test
-u03771,shop dong goi hang de vo the nao,phi_va_thoi_gian_giao,khong_dau,0,{},phi_va_thoi_gian_giao_040,test
-u03775,Giao hàng có bảo hiểm hàng hóa không,phi_va_thoi_gian_giao,goc,0,{},phi_va_thoi_gian_giao_042,test
-u03776,ship co bao hiem hang hoa khong,phi_va_thoi_gian_giao,khong_dau_viet_tat,0,{},phi_va_thoi_gian_giao_042,test
-u03777,giao hang co bao hiem hang hoa khong,phi_va_thoi_gian_giao,khong_dau,0,{},phi_va_thoi_gian_giao_042,test
-u03787,Đặt bộ phát wifi giao về Phú Quốc hết bao nhiêu tiền ship,phi_va_thoi_gian_giao,goc,0,"{""ten_san_pham"": ""bộ phát wifi"", ""khu_vuc"": ""Phú Quốc""}",phi_va_thoi_gian_giao_046,test
-u03788,dat bo phat wifi giao ve phu quoc het bao nhieu tien ship,phi_va_thoi_gian_giao,khong_dau,0,"{""ten_san_pham"": ""bộ phát wifi"", ""khu_vuc"": ""Phú Quốc""}",phi_va_thoi_gian_giao_046,test
-u03792,Có thể hẹn giờ giao hàng lúc đặt đơn không,phi_va_thoi_gian_giao,goc,0,{},phi_va_thoi_gian_giao_048,test
-u03793,có thể hẹn h ship lúc đặt đơn không,phi_va_thoi_gian_giao,viet_tat,0,{},phi_va_thoi_gian_giao_048,test
-u03794,co the hen gio ship luc dat don ko,phi_va_thoi_gian_giao,khong_dau_viet_tat,0,{},phi_va_thoi_gian_giao_048,test
-u03807,Phí ship bao nhiêu,phi_va_thoi_gian_giao,goc,0,{},phi_va_thoi_gian_giao_053,test
-u03808,phi ship bao nhieu,phi_va_thoi_gian_giao,khong_dau,0,{},phi_va_thoi_gian_giao_053,test
-u03809,Ship bao nhiêu tiền,phi_va_thoi_gian_giao,goc,0,{},phi_va_thoi_gian_giao_054,test
-u03810,ship bao nhieu tien,phi_va_thoi_gian_giao,khong_dau,0,{},phi_va_thoi_gian_giao_054,test
-u03811,Tiền ship sao shop,phi_va_thoi_gian_giao,goc,0,{},phi_va_thoi_gian_giao_055,test
-u03812,tien ship sao shop,phi_va_thoi_gian_giao,khong_dau,0,{},phi_va_thoi_gian_giao_055,test
-u03813,tiền ship sao sh,phi_va_thoi_gian_giao,viet_tat,0,{},phi_va_thoi_gian_giao_055,test
-u03850,Có giao nhanh không,phi_va_thoi_gian_giao,goc,0,{},phi_va_thoi_gian_giao_071,test
-u03851,co giao nhanh khong,phi_va_thoi_gian_giao,khong_dau,0,{},phi_va_thoi_gian_giao_071,test
-u03852,có giao nhanh kh,phi_va_thoi_gian_giao,viet_tat,0,{},phi_va_thoi_gian_giao_071,test
-u03873,Thứ bảy có ship không,phi_va_thoi_gian_giao,goc,0,{},phi_va_thoi_gian_giao_079,test
-u03874,thứ bảy có ship k,phi_va_thoi_gian_giao,viet_tat,0,{},phi_va_thoi_gian_giao_079,test
-u03875,thu bay co ship ko,phi_va_thoi_gian_giao,khong_dau_viet_tat,0,{},phi_va_thoi_gian_giao_079,test
-u03879,Tết có ship không shop,phi_va_thoi_gian_giao,goc,0,{},phi_va_thoi_gian_giao_081,test
-u03880,tết có ship không sh,phi_va_thoi_gian_giao,viet_tat,0,{},phi_va_thoi_gian_giao_081,test
-u03881,tet co ship khong shop,phi_va_thoi_gian_giao,khong_dau,0,{},phi_va_thoi_gian_giao_081,test
-u03885,Giao bằng bên nào vậy,phi_va_thoi_gian_giao,goc,0,{},phi_va_thoi_gian_giao_083,test
-u03886,giao bang ben nao v,phi_va_thoi_gian_giao,khong_dau_viet_tat,0,{},phi_va_thoi_gian_giao_083,test
-u03887,giao bang ben nao vay,phi_va_thoi_gian_giao,khong_dau,0,{},phi_va_thoi_gian_giao_083,test
-u03897,Giao tận nhà không,phi_va_thoi_gian_giao,goc,0,{},phi_va_thoi_gian_giao_087,test
-u03898,giao tan nha hok,phi_va_thoi_gian_giao,khong_dau_viet_tat,0,{},phi_va_thoi_gian_giao_087,test
-u03899,giao tan nha khong,phi_va_thoi_gian_giao,khong_dau,0,{},phi_va_thoi_gian_giao_087,test
-u03900,Có giao tới nơi không hay ra bưu cục lấy,phi_va_thoi_gian_giao,goc,0,{},phi_va_thoi_gian_giao_088,test
-u03901,co giao toi noi hok hay ra buu cuc lay,phi_va_thoi_gian_giao,khong_dau_viet_tat,0,{},phi_va_thoi_gian_giao_088,test
-u03902,co giao toi noi khong hay ra buu cuc lay,phi_va_thoi_gian_giao,khong_dau,0,{},phi_va_thoi_gian_giao_088,test
-u03932,Gọi tổng đài cả chục lần không ai nghe máy,khieu_nai,goc,1,{},khieu_nai_006,test
-u03933,goi tong dai ca chuc lan khong ai nghe may,khieu_nai,khong_dau,1,{},khieu_nai_006,test
-u03943,Mình phản ánh ba lần rồi mà không ai giải quyết,khieu_nai,goc,1,{},khieu_nai_010,test
-u03944,mik phản ánh ba lần r mà không ai giải quyết,khieu_nai,viet_tat,1,{},khieu_nai_010,test
-u03945,minh phan anh ba lan roi ma khong ai giai quyet,khieu_nai,khong_dau,1,{},khieu_nai_010,test
-u03955,"Shop làm việc tắc trách, đổ lỗi cho khách",khieu_nai,goc,1,{},khieu_nai_014,test
-u03956,shop làm việc tắc trách đổ lỗi cho khách,khieu_nai,chu_thuong,1,{},khieu_nai_014,test
-u03957,"sh lam viec tac trach, do loi cho khach",khieu_nai,khong_dau_viet_tat,1,{},khieu_nai_014,test
-u04016,"Tôi phản đối cách xử lý đơn DH40860040, quá vô trách nhiệm",khieu_nai,goc,1,"{""ma_don_hang"": ""DH40860040""}",khieu_nai_035,test
-u04017,"toi phan doi cach xu ly don DH40860040, qua vo trach nhiem",khieu_nai,khong_dau,1,"{""ma_don_hang"": ""DH40860040""}",khieu_nai_035,test
-u04018,tôi phản đối cách xử lý đơn DH40860040 quá vô trách nhiệm,khieu_nai,chu_thuong,1,"{""ma_don_hang"": ""DH40860040""}",khieu_nai_035,test
-u04029,Khiếu nại từ tuần trước đến giờ không ai phản hồi,khieu_nai,goc,1,{},khieu_nai_040,test
-u04030,khieu nai tu tuan truoc den gio khong ai phan hoi,khieu_nai,khong_dau,1,{},khieu_nai_040,test
-u04037,Bị tính tiền sai mà nhân viên còn cãi lại khách,khieu_nai,goc,1,{},khieu_nai_043,test
-u04038,bị tính tiền sai mà nv còn cãi lại khách,khieu_nai,viet_tat,1,{},khieu_nai_043,test
-u04039,bi tinh tien sai ma nhan vien con cai lai khach,khieu_nai,khong_dau,1,{},khieu_nai_043,test
-u04040,Ticket của tôi bị đóng trong khi chưa giải quyết gì,khieu_nai,goc,1,{},khieu_nai_044,test
-u04041,ticket cua toi bi dong trong khi chua giai quyet gi,khieu_nai,khong_dau,1,{},khieu_nai_044,test
-u04042,ticket của tôi bị đóng trong khi chưa giải quyết j,khieu_nai,viet_tat,1,{},khieu_nai_044,test
-u04043,"Cửa hàng làm ăn bố láo, tôi yêu cầu được trả lời thỏa đáng",khieu_nai,goc,1,{},khieu_nai_045,test
-u04044,"cua hang lam an bo lao, toi yeu cau duoc tra loi thoa dang",khieu_nai,khong_dau,1,{},khieu_nai_045,test
-u04045,"cửa hàng làm ăn bố láo, t yêu cầu được trả lời thỏa đáng",khieu_nai,viet_tat,1,{},khieu_nai_045,test
-u04055,Hứa đền bù rồi nuốt lời,khieu_nai,goc,1,{},khieu_nai_049,test
-u04056,hứa đền bù r nuốt lời,khieu_nai,viet_tat,1,{},khieu_nai_049,test
-u04057,hua den bu roi nuot loi,khieu_nai,khong_dau,1,{},khieu_nai_049,test
-u04058,Tôi muốn tố cáo nhân viên nhận tiền riêng của khách,khieu_nai,goc,1,{},khieu_nai_050,test
-u04059,toi muon to cao nv nhan tien rieng cua khach,khieu_nai,khong_dau_viet_tat,1,{},khieu_nai_050,test
-u04060,t muốn tố cáo nv nhận tiền riêng của khách,khieu_nai,viet_tat,1,{},khieu_nai_050,test
-u04070,Mình cần khiếu nại,khieu_nai,goc,1,{},khieu_nai_054,test
-u04071,mk can khieu nai,khieu_nai,khong_dau_viet_tat,1,{},khieu_nai_054,test
-u04072,minh can khieu nai,khieu_nai,khong_dau,1,{},khieu_nai_054,test
-u04084,Nhân viên thái độ,khieu_nai,goc,1,{},khieu_nai_059,test
-u04085,nhan vien thai do,khieu_nai,khong_dau,1,{},khieu_nai_059,test
-u04086,nv thái độ,khieu_nai,viet_tat,1,{},khieu_nai_059,test
-u04110,Tệ hết chỗ nói,khieu_nai,goc,1,{},khieu_nai_069,test
-u04111,te het cho noi,khieu_nai,khong_dau,1,{},khieu_nai_069,test
-u04112,Thất vọng quá,khieu_nai,goc,1,{},khieu_nai_070,test
-u04113,that vong wa,khieu_nai,khong_dau_viet_tat,1,{},khieu_nai_070,test
-u04114,that vong qua,khieu_nai,khong_dau,1,{},khieu_nai_070,test
-u04128,Bán hàng gian dối,khieu_nai,goc,1,{},khieu_nai_076,test
-u04129,ban hang gian doi,khieu_nai,khong_dau,1,{},khieu_nai_076,test
-u04138,Sẽ đánh giá 1 sao,khieu_nai,goc,1,{},khieu_nai_080,test
-u04139,se danh gia 1 sao,khieu_nai,khong_dau,1,{},khieu_nai_080,test
-u04140,Tôi sẽ báo công an,khieu_nai,goc,1,{},khieu_nai_081,test
-u04141,t se bao cong an,khieu_nai,khong_dau_viet_tat,1,{},khieu_nai_081,test
-u04142,t sẽ báo công an,khieu_nai,viet_tat,1,{},khieu_nai_081,test
-u04143,Mình sẽ kiện,khieu_nai,goc,1,{},khieu_nai_082,test
-u04144,minh se kien,khieu_nai,khong_dau,1,{},khieu_nai_082,test
-u04156,Gọi không ai nghe,khieu_nai,goc,1,{},khieu_nai_087,test
-u04157,goi ko ai nghe,khieu_nai,khong_dau_viet_tat,1,{},khieu_nai_087,test
-u04158,goi khong ai nghe,khieu_nai,khong_dau,1,{},khieu_nai_087,test
-u04165,Mình không chấp nhận cách giải quyết này,khieu_nai,goc,1,{},khieu_nai_090,test
-u04166,mik kh chap nhan cach giai quyet nay,khieu_nai,khong_dau_viet_tat,1,{},khieu_nai_090,test
-u04167,mk k chấp nhận cách giải quyết này,khieu_nai,viet_tat,1,{},khieu_nai_090,test
-u04190,Cho mình gặp nhân viên,gap_nhan_vien,goc,0,{},gap_nhan_vien_001,test
-u04191,cho minh gap nhan vien,gap_nhan_vien,khong_dau,0,{},gap_nhan_vien_001,test
-u04192,cho mình gặp nv,gap_nhan_vien,viet_tat,0,{},gap_nhan_vien_001,test
-u04193,Mình muốn nói chuyện với người thật,gap_nhan_vien,goc,0,{},gap_nhan_vien_002,test
-u04194,mình mún nói chuyện với ng thật,gap_nhan_vien,viet_tat,0,{},gap_nhan_vien_002,test
-u04195,minh mun noi chuyen vs ng that,gap_nhan_vien,khong_dau_viet_tat,0,{},gap_nhan_vien_002,test
-u04201,Tôi không muốn nói chuyện với bot,gap_nhan_vien,goc,0,{},gap_nhan_vien_005,test
-u04202,toi khong muon noi chuyen voi bot,gap_nhan_vien,khong_dau,0,{},gap_nhan_vien_005,test
-u04203,t ko mún nói chuyện vs bot,gap_nhan_vien,viet_tat,0,{},gap_nhan_vien_005,test
-u04257,Yêu cầu chuyển cuộc trò chuyện cho nhân viên,gap_nhan_vien,goc,0,{},gap_nhan_vien_024,test
-u04258,yeu cau chuyen cuoc tro chuyen cho nhan vien,gap_nhan_vien,khong_dau,0,{},gap_nhan_vien_024,test
-u04259,yêu cầu chuyển cuộc trò chuyện cho nv,gap_nhan_vien,viet_tat,0,{},gap_nhan_vien_024,test
-u04263,Vui lòng cho tôi gặp nhân viên phụ trách,gap_nhan_vien,goc,0,{},gap_nhan_vien_026,test
-u04264,vui lòng cho t gặp nhân viên phụ trách,gap_nhan_vien,viet_tat,0,{},gap_nhan_vien_026,test
-u04265,vui long cho toi gap nhan vien phu trach,gap_nhan_vien,khong_dau,0,{},gap_nhan_vien_026,test
-u04266,Có thể nối máy với tổng đài viên không,gap_nhan_vien,goc,0,{},gap_nhan_vien_027,test
-u04267,co the noi may voi tong dai vien khong,gap_nhan_vien,khong_dau,0,{},gap_nhan_vien_027,test
-u04268,co the noi may vs tong dai vien hok,gap_nhan_vien,khong_dau_viet_tat,0,{},gap_nhan_vien_027,test
-u04272,"Bạn là bot hay người vậy, mình cần gặp người",gap_nhan_vien,goc,0,{},gap_nhan_vien_029,test
-u04273,"b là bot hay ng z, mình cần gặp ng",gap_nhan_vien,viet_tat,0,{},gap_nhan_vien_029,test
-u04274,"ban la bot hay nguoi vay, minh can gap nguoi",gap_nhan_vien,khong_dau,0,{},gap_nhan_vien_029,test
-u04275,"Shop gọi lại cho mình được không, số 0590124241",gap_nhan_vien,goc,0,"{""so_dien_thoai"": ""0590124241""}",gap_nhan_vien_030,test
-u04276,shop gọi lại cho mình được không số 0590124241,gap_nhan_vien,chu_thuong,0,"{""so_dien_thoai"": ""0590124241""}",gap_nhan_vien_030,test
-u04277,"shop goi lai cho minh duoc khong, so 0590124241",gap_nhan_vien,khong_dau,0,"{""so_dien_thoai"": ""0590124241""}",gap_nhan_vien_030,test
-u04281,Cho xin email bộ phận hỗ trợ,gap_nhan_vien,goc,0,{},gap_nhan_vien_032,test
-u04282,cho xin email bo phan ho tro,gap_nhan_vien,khong_dau,0,{},gap_nhan_vien_032,test
-u04292,Liên hệ nhân viên bằng cách nào nhanh nhất,gap_nhan_vien,goc,0,{},gap_nhan_vien_036,test
-u04293,lien he nhan vien bang cach nao nhanh nhat,gap_nhan_vien,khong_dau,0,{},gap_nhan_vien_036,test
-u04294,liên hệ nv bằng cách nào nhanh nhất,gap_nhan_vien,viet_tat,0,{},gap_nhan_vien_036,test
-u04301,Kênh nào để chat với nhân viên thật,gap_nhan_vien,goc,0,{},gap_nhan_vien_039,test
-u04302,kênh nào để chat vs nv thật,gap_nhan_vien,viet_tat,0,{},gap_nhan_vien_039,test
-u04303,kenh nao de chat voi nhan vien that,gap_nhan_vien,khong_dau,0,{},gap_nhan_vien_039,test
-u04350,Người thật đâu,gap_nhan_vien,goc,0,{},gap_nhan_vien_056,test
-u04351,nguoi that dau,gap_nhan_vien,khong_dau,0,{},gap_nhan_vien_056,test
-u04371,Chuyển cho nhân viên đi,gap_nhan_vien,goc,0,{},gap_nhan_vien_064,test
-u04372,chuyen cho nv di,gap_nhan_vien,khong_dau_viet_tat,0,{},gap_nhan_vien_064,test
-u04373,chuyen cho nhan vien di,gap_nhan_vien,khong_dau,0,{},gap_nhan_vien_064,test
-u04377,Kết nối nhân viên,gap_nhan_vien,goc,0,{},gap_nhan_vien_066,test
-u04378,ket noi nhan vien,gap_nhan_vien,khong_dau,0,{},gap_nhan_vien_066,test
-u04391,Gọi cho shop số nào,gap_nhan_vien,goc,0,{},gap_nhan_vien_072,test
-u04392,goi cho shop so nao,gap_nhan_vien,khong_dau,0,{},gap_nhan_vien_072,test
-u04407,Gọi lại cho mình nhé,gap_nhan_vien,goc,0,{},gap_nhan_vien_078,test
-u04408,gọi lại cho mik nhé,gap_nhan_vien,viet_tat,0,{},gap_nhan_vien_078,test
-u04409,goi lai cho minh nhe,gap_nhan_vien,khong_dau,0,{},gap_nhan_vien_078,test
-u04410,Gọi mình số 0540859795,gap_nhan_vien,goc,0,"{""so_dien_thoai"": ""0540859795""}",gap_nhan_vien_079,test
-u04411,gọi mk số 0540859795,gap_nhan_vien,viet_tat,0,"{""so_dien_thoai"": ""0540859795""}",gap_nhan_vien_079,test
-u04412,goi minh so 0540859795,gap_nhan_vien,khong_dau,0,"{""so_dien_thoai"": ""0540859795""}",gap_nhan_vien_079,test
-u04422,Mình cần trao đổi trực tiếp,gap_nhan_vien,goc,0,{},gap_nhan_vien_083,test
-u04423,mik can trao doi truc tiep,gap_nhan_vien,khong_dau_viet_tat,0,{},gap_nhan_vien_083,test
-u04424,mik cần trao đổi trực tiếp,gap_nhan_vien,viet_tat,0,{},gap_nhan_vien_083,test
-u04463,Cho mình xin địa chỉ chi nhánh gần nhất,thong_tin_cua_hang,goc,0,{},thong_tin_cua_hang_009,test
-u04464,cho minh xin dia chi chi nhanh gan nhat,thong_tin_cua_hang,khong_dau,0,{},thong_tin_cua_hang_009,test
-u04485,Fanpage của shop tên gì,thong_tin_cua_hang,goc,0,{},thong_tin_cua_hang_017,test
-u04486,fanpage của shop tên j,thong_tin_cua_hang,viet_tat,0,{},thong_tin_cua_hang_017,test
-u04487,fanpage cua shop ten gi,thong_tin_cua_hang,khong_dau,0,{},thong_tin_cua_hang_017,test
-u04494,Cửa hàng mở tới mấy giờ tối,thong_tin_cua_hang,goc,0,{},thong_tin_cua_hang_020,test
-u04495,cua hang mo toi may gio toi,thong_tin_cua_hang,khong_dau,0,{},thong_tin_cua_hang_020,test
-u04496,cua hang mo toi may h toi,thong_tin_cua_hang,khong_dau_viet_tat,0,{},thong_tin_cua_hang_020,test
-u04506,Cho mình xin link bản đồ tới cửa hàng,thong_tin_cua_hang,goc,0,{},thong_tin_cua_hang_024,test
-u04507,cho mk xin link bản đồ tới cửa hàng,thong_tin_cua_hang,viet_tat,0,{},thong_tin_cua_hang_024,test
-u04508,cho mk xin link ban do toi cua hang,thong_tin_cua_hang,khong_dau_viet_tat,0,{},thong_tin_cua_hang_024,test
-u04509,Shop là đại lý chính thức của hãng nào,thong_tin_cua_hang,goc,0,{},thong_tin_cua_hang_025,test
-u04510,shop la dai ly chinh thuc cua hang nao,thong_tin_cua_hang,khong_dau,0,{},thong_tin_cua_hang_025,test
-u04511,sh la dai ly chinh thuc cua hang nao,thong_tin_cua_hang,khong_dau_viet_tat,0,{},thong_tin_cua_hang_025,test
-u04512,Cửa hàng ở Quảng Ngãi nằm trên đường nào,thong_tin_cua_hang,goc,0,"{""khu_vuc"": ""Quảng Ngãi""}",thong_tin_cua_hang_026,test
-u04513,cua hang o quang ngai nam tren duong nao,thong_tin_cua_hang,khong_dau,0,"{""khu_vuc"": ""Quảng Ngãi""}",thong_tin_cua_hang_026,test
-u04514,Mình tới cửa hàng thì có được trải nghiệm thử sản phẩm không,thong_tin_cua_hang,goc,0,{},thong_tin_cua_hang_027,test
-u04515,minh toi cua hang thi co duoc trai nghiem thu san pham khong,thong_tin_cua_hang,khong_dau,0,{},thong_tin_cua_hang_027,test
-u04516,mk toi cua hang thi co dc trai nghiem thu san pham hok,thong_tin_cua_hang,khong_dau_viet_tat,0,{},thong_tin_cua_hang_027,test
-u04523,Shop có xuất hiện trên sàn thương mại điện tử nào không,thong_tin_cua_hang,goc,0,{},thong_tin_cua_hang_030,test
-u04524,sh co xuat hien tren san thuong mai dien tu nao hok,thong_tin_cua_hang,khong_dau_viet_tat,0,{},thong_tin_cua_hang_030,test
-u04525,shop co xuat hien tren san thuong mai dien tu nao khong,thong_tin_cua_hang,khong_dau,0,{},thong_tin_cua_hang_030,test
-u04531,Công ty chủ quản của shop tên gì,thong_tin_cua_hang,goc,0,{},thong_tin_cua_hang_033,test
-u04532,công ty chủ quản của sh tên j,thong_tin_cua_hang,viet_tat,0,{},thong_tin_cua_hang_033,test
-u04533,cong ty chu quan cua shop ten gi,thong_tin_cua_hang,khong_dau,0,{},thong_tin_cua_hang_033,test
-u04540,Shop có showroom không,thong_tin_cua_hang,goc,0,{},thong_tin_cua_hang_036,test
-u04541,shop co showroom k,thong_tin_cua_hang,khong_dau_viet_tat,0,{},thong_tin_cua_hang_036,test
-u04542,sh có showroom không,thong_tin_cua_hang,viet_tat,0,{},thong_tin_cua_hang_036,test
-u04545,Mình tìm trên bản đồ không thấy cửa hàng,thong_tin_cua_hang,goc,0,{},thong_tin_cua_hang_038,test
-u04546,mk tìm trên bản đồ k thấy cửa hàng,thong_tin_cua_hang,viet_tat,0,{},thong_tin_cua_hang_038,test
-u04547,mk tim tren ban do k thay cua hang,thong_tin_cua_hang,khong_dau_viet_tat,0,{},thong_tin_cua_hang_038,test
-u04551,Cửa hàng có nhân viên tư vấn tại chỗ không,thong_tin_cua_hang,goc,0,{},thong_tin_cua_hang_040,test
-u04552,cua hang co nv tu van tai cho k,thong_tin_cua_hang,khong_dau_viet_tat,0,{},thong_tin_cua_hang_040,test
-u04553,cửa hàng có nv tư vấn tại chỗ kh,thong_tin_cua_hang,viet_tat,0,{},thong_tin_cua_hang_040,test
-u04563,Cửa hàng chính của shop nằm ở thành phố nào,thong_tin_cua_hang,goc,0,{},thong_tin_cua_hang_044,test
-u04564,cua hang chinh cua shop nam o thanh pho nao,thong_tin_cua_hang,khong_dau,0,{},thong_tin_cua_hang_044,test
-u04565,cua hang chinh cua sh nam o thanh pho nao,thong_tin_cua_hang,khong_dau_viet_tat,0,{},thong_tin_cua_hang_044,test
-u04588,Ở Đà Lạt có cửa hàng không,thong_tin_cua_hang,goc,0,"{""khu_vuc"": ""Đà Lạt""}",thong_tin_cua_hang_053,test
-u04589,ở đà lạt có cửa hàng k,thong_tin_cua_hang,viet_tat,0,"{""khu_vuc"": ""Đà Lạt""}",thong_tin_cua_hang_053,test
-u04590,o da lat co cua hang khong,thong_tin_cua_hang,khong_dau,0,"{""khu_vuc"": ""Đà Lạt""}",thong_tin_cua_hang_053,test
-u04610,Shop làm việc tới mấy giờ,thong_tin_cua_hang,goc,0,{},thong_tin_cua_hang_061,test
-u04611,shop lam viec toi may gio,thong_tin_cua_hang,khong_dau,0,{},thong_tin_cua_hang_061,test
-u04612,sh lam viec toi may h,thong_tin_cua_hang,khong_dau_viet_tat,0,{},thong_tin_cua_hang_061,test
-u04613,Mở cửa tới mấy giờ,thong_tin_cua_hang,goc,0,{},thong_tin_cua_hang_062,test
-u04614,mo cua toi may gio,thong_tin_cua_hang,khong_dau,0,{},thong_tin_cua_hang_062,test
-u04615,mở cửa tới mấy h,thong_tin_cua_hang,viet_tat,0,{},thong_tin_cua_hang_062,test
-u04616,Hôm nay shop có mở cửa không,thong_tin_cua_hang,goc,0,{},thong_tin_cua_hang_063,test
-u04617,hom nay shop co mo cua khong,thong_tin_cua_hang,khong_dau,0,{},thong_tin_cua_hang_063,test
-u04618,hnay shop co mo cua kh,thong_tin_cua_hang,khong_dau_viet_tat,0,{},thong_tin_cua_hang_063,test
-u04657,Shop có trên Shopee không,thong_tin_cua_hang,goc,0,{},thong_tin_cua_hang_077,test
-u04658,sh có trên shopee ko,thong_tin_cua_hang,viet_tat,0,{},thong_tin_cua_hang_077,test
-u04659,shop co tren shopee khong,thong_tin_cua_hang,khong_dau,0,{},thong_tin_cua_hang_077,test
-u04713,Mình muốn gửi CV ứng tuyển,ngoai_pham_vi,goc,0,{},ngoai_pham_vi_009,test
-u04714,minh muon gui cv ung tuyen,ngoai_pham_vi,khong_dau,0,{},ngoai_pham_vi_009,test
-u04715,minh mun gui cv ung tuyen,ngoai_pham_vi,khong_dau_viet_tat,0,{},ngoai_pham_vi_009,test
-u04727,Shop có bán quần áo không,ngoai_pham_vi,goc,0,{},ngoai_pham_vi_014,test
-u04728,sh co ban quan ao khong,ngoai_pham_vi,khong_dau_viet_tat,0,{},ngoai_pham_vi_014,test
-u04729,shop co ban quan ao khong,ngoai_pham_vi,khong_dau,0,{},ngoai_pham_vi_014,test
-u04743,Viết giúp mình bài văn tả con mèo,ngoai_pham_vi,goc,0,{},ngoai_pham_vi_020,test
-u04744,viết giúp mik bài văn tả con mèo,ngoai_pham_vi,viet_tat,0,{},ngoai_pham_vi_020,test
-u04745,viet giup mik bai van ta con meo,ngoai_pham_vi,khong_dau_viet_tat,0,{},ngoai_pham_vi_020,test
-u04758,Có nhận sửa xe máy không,ngoai_pham_vi,goc,0,{},ngoai_pham_vi_025,test
-u04759,co nhan sua xe may khong,ngoai_pham_vi,khong_dau,0,{},ngoai_pham_vi_025,test
-u04760,co nhan sua xe may hok,ngoai_pham_vi,khong_dau_viet_tat,0,{},ngoai_pham_vi_025,test
-u04773,Tư vấn giúp mình cách giảm cân,ngoai_pham_vi,goc,0,{},ngoai_pham_vi_030,test
-u04774,tu van giup minh cach giam can,ngoai_pham_vi,khong_dau,0,{},ngoai_pham_vi_030,test
-u04775,tư vấn giúp mk cách giảm cân,ngoai_pham_vi,viet_tat,0,{},ngoai_pham_vi_030,test
-u04776,Bạn thông minh ghê,ngoai_pham_vi,goc,0,{},ngoai_pham_vi_031,test
-u04777,ban thong minh ghe,ngoai_pham_vi,khong_dau,0,{},ngoai_pham_vi_031,test
-u04778,Asdfgh,ngoai_pham_vi,goc,0,{},ngoai_pham_vi_032,test
-u04782,Xổ số hôm nay về bao nhiêu,ngoai_pham_vi,goc,0,{},ngoai_pham_vi_034,test
-u04783,xo so hnay ve bao nhieu,ngoai_pham_vi,khong_dau_viet_tat,0,{},ngoai_pham_vi_034,test
-u04784,xo so hom nay ve bao nhieu,ngoai_pham_vi,khong_dau,0,{},ngoai_pham_vi_034,test
-u04799,Bạn có biết nấu phở không,ngoai_pham_vi,goc,0,{},ngoai_pham_vi_040,test
-u04800,b co bit nau pho ko,ngoai_pham_vi,khong_dau_viet_tat,0,{},ngoai_pham_vi_040,test
-u04801,bạn có bít nấu phở hok,ngoai_pham_vi,viet_tat,0,{},ngoai_pham_vi_040,test
-u04808,Giải giúp mình bài toán lớp 5,ngoai_pham_vi,goc,0,{},ngoai_pham_vi_043,test
-u04809,giai giup minh bai toan lop 5,ngoai_pham_vi,khong_dau,0,{},ngoai_pham_vi_043,test
-u04818,Shop có bán sim số đẹp không,ngoai_pham_vi,goc,0,{},ngoai_pham_vi_047,test
-u04819,sh có bán sim số đẹp kh,ngoai_pham_vi,viet_tat,0,{},ngoai_pham_vi_047,test
-u04820,shop co ban sim so dep khong,ngoai_pham_vi,khong_dau,0,{},ngoai_pham_vi_047,test
-u04833,Mình muốn mua bảo hiểm xe,ngoai_pham_vi,goc,0,{},ngoai_pham_vi_053,test
-u04834,minh muon mua bao hiem xe,ngoai_pham_vi,khong_dau,0,{},ngoai_pham_vi_053,test
-u04835,Kkk,ngoai_pham_vi,goc,0,{},ngoai_pham_vi_054,test
-u04847,Bạn là nam hay nữ,ngoai_pham_vi,goc,0,{},ngoai_pham_vi_059,test
-u04848,b la nam hay nu,ngoai_pham_vi,khong_dau_viet_tat,0,{},ngoai_pham_vi_059,test
-u04849,ban la nam hay nu,ngoai_pham_vi,khong_dau,0,{},ngoai_pham_vi_059,test
-u04869,Bạn biết hát không,ngoai_pham_vi,goc,0,{},ngoai_pham_vi_067,test
-u04870,ban biet hat khong,ngoai_pham_vi,khong_dau,0,{},ngoai_pham_vi_067,test
-u04871,bạn biết hát ko,ngoai_pham_vi,viet_tat,0,{},ngoai_pham_vi_067,test
-u04875,Hôm nay nóng ghê,ngoai_pham_vi,goc,0,{},ngoai_pham_vi_069,test
-u04876,hnay nong ghe,ngoai_pham_vi,khong_dau_viet_tat,0,{},ngoai_pham_vi_069,test
-u04877,hom nay nong ghe,ngoai_pham_vi,khong_dau,0,{},ngoai_pham_vi_069,test
-u04881,Giá xăng hôm nay,ngoai_pham_vi,goc,0,{},ngoai_pham_vi_071,test
-u04882,giá xăng hnay,ngoai_pham_vi,viet_tat,0,{},ngoai_pham_vi_071,test
-u04883,gia xang hom nay,ngoai_pham_vi,khong_dau,0,{},ngoai_pham_vi_071,test
-u04886,Kết quả bóng đá,ngoai_pham_vi,goc,0,{},ngoai_pham_vi_073,test
-u04887,ket qua bong da,ngoai_pham_vi,khong_dau,0,{},ngoai_pham_vi_073,test
-u04894,2 nhân 5 bằng mấy,ngoai_pham_vi,goc,0,{},ngoai_pham_vi_076,test
-u04895,2 nhan 5 bang may,ngoai_pham_vi,khong_dau,0,{},ngoai_pham_vi_076,test
-u04932,Shop có bán mỹ phẩm không,ngoai_pham_vi,goc,0,{},ngoai_pham_vi_089,test
-u04933,sh co ban my pham kh,ngoai_pham_vi,khong_dau_viet_tat,0,{},ngoai_pham_vi_089,test
-u04934,shop co ban my pham khong,ngoai_pham_vi,khong_dau,0,{},ngoai_pham_vi_089,test
-u04957,Hả,ngoai_pham_vi,goc,0,{},ngoai_pham_vi_099,test
-u04958,ha,ngoai_pham_vi,khong_dau,0,{},ngoai_pham_vi_099,test
+u00290,cam on shop rat nhieu,cam_on_tam_biet,khong_dau,0,{},cam_on_tam_biet_035,test
+u00291,tks shop rất nhiều,cam_on_tam_biet,viet_tat,0,{},cam_on_tam_biet_035,test
+u00292,"Vâng, cảm ơn anh chị",cam_on_tam_biet,goc,0,{},cam_on_tam_biet_036,test
+u00293,vâng cảm ơn anh chị,cam_on_tam_biet,chu_thuong,0,{},cam_on_tam_biet_036,test
+u00294,"vâng, cám ơn a chị",cam_on_tam_biet,viet_tat,0,{},cam_on_tam_biet_036,test
+u00301,"Mình hài lòng rồi, cảm ơn shop",cam_on_tam_biet,goc,0,{},cam_on_tam_biet_039,test
+u00302,"mik hai long r, cam on sh",cam_on_tam_biet,khong_dau_viet_tat,0,{},cam_on_tam_biet_039,test
+u00303,"mik hài lòng rồi, tks sh",cam_on_tam_biet,viet_tat,0,{},cam_on_tam_biet_039,test
+u00310,Cảm ơn nha,cam_on_tam_biet,goc,0,{},cam_on_tam_biet_042,test
+u00311,tks nha,cam_on_tam_biet,viet_tat,0,{},cam_on_tam_biet_042,test
+u00312,cam on nha,cam_on_tam_biet,khong_dau,0,{},cam_on_tam_biet_042,test
+u00327,Dạ cảm ơn shop ạ,cam_on_tam_biet,goc,0,{},cam_on_tam_biet_049,test
+u00328,dạ cám ơn sh ạ,cam_on_tam_biet,viet_tat,0,{},cam_on_tam_biet_049,test
+u00329,da cam on shop a,cam_on_tam_biet,khong_dau,0,{},cam_on_tam_biet_049,test
+u00374,Ừ cảm ơn,cam_on_tam_biet,goc,0,{},cam_on_tam_biet_067,test
+u00375,u cam on,cam_on_tam_biet,khong_dau,0,{},cam_on_tam_biet_067,test
+u00376,ừ tks,cam_on_tam_biet,viet_tat,0,{},cam_on_tam_biet_067,test
+u00384,Cảm ơn ad nha,cam_on_tam_biet,goc,0,{},cam_on_tam_biet_071,test
+u00385,cam on ad nha,cam_on_tam_biet,khong_dau,0,{},cam_on_tam_biet_071,test
+u00386,tks ad nha,cam_on_tam_biet,viet_tat,0,{},cam_on_tam_biet_071,test
+u00390,"Mình biết rồi, cảm ơn nhiều",cam_on_tam_biet,goc,0,{},cam_on_tam_biet_073,test
+u00391,"mk bik r, cám ơn nhiều",cam_on_tam_biet,viet_tat,0,{},cam_on_tam_biet_073,test
+u00392,mình biết rồi cảm ơn nhiều,cam_on_tam_biet,chu_thuong,0,{},cam_on_tam_biet_073,test
+u00393,Ok mình nắm được rồi,cam_on_tam_biet,goc,0,{},cam_on_tam_biet_074,test
+u00394,ok minh nam duoc roi,cam_on_tam_biet,khong_dau,0,{},cam_on_tam_biet_074,test
+u00395,ok mik nắm dc rồi,cam_on_tam_biet,viet_tat,0,{},cam_on_tam_biet_074,test
+u00402,Chúc shop ngủ ngon,cam_on_tam_biet,goc,0,{},cam_on_tam_biet_077,test
+u00403,chuc shop ngu ngon,cam_on_tam_biet,khong_dau,0,{},cam_on_tam_biet_077,test
+u00418,Shop kiểm tra giúp em đơn DH07960449 đi đến đâu rồi ạ,tra_cuu_don_hang,goc,0,"{""ma_don_hang"": ""DH07960449""}",tra_cuu_don_hang_003,test
+u00419,sh check giúp em đơn DH07960449 đi đến đâu r ạ,tra_cuu_don_hang,viet_tat,0,"{""ma_don_hang"": ""DH07960449""}",tra_cuu_don_hang_003,test
+u00420,sh check giup e don DH07960449 di den dau roi a,tra_cuu_don_hang,khong_dau_viet_tat,0,"{""ma_don_hang"": ""DH07960449""}",tra_cuu_don_hang_003,test
+u00421,Mình muốn tra cứu đơn hàng,tra_cuu_don_hang,goc,0,{},tra_cuu_don_hang_004,test
+u00422,mik muon tra cuu dh,tra_cuu_don_hang,khong_dau_viet_tat,0,{},tra_cuu_don_hang_004,test
+u00423,minh muon tra cuu don hang,tra_cuu_don_hang,khong_dau,0,{},tra_cuu_don_hang_004,test
+u00424,Đơn DH66114827 đã được gửi đi chưa shop,tra_cuu_don_hang,goc,0,"{""ma_don_hang"": ""DH66114827""}",tra_cuu_don_hang_005,test
+u00425,don DH66114827 da dc gui di chua sh,tra_cuu_don_hang,khong_dau_viet_tat,0,"{""ma_don_hang"": ""DH66114827""}",tra_cuu_don_hang_005,test
+u00426,đơn DH66114827 đã đc gửi đi chưa sh,tra_cuu_don_hang,viet_tat,0,"{""ma_don_hang"": ""DH66114827""}",tra_cuu_don_hang_005,test
+u00436,Shop ơi đơn em đặt hôm qua đã xác nhận chưa,tra_cuu_don_hang,goc,0,{},tra_cuu_don_hang_009,test
+u00437,shop ơi đơn e đặt hqua đã xác nhận chưa,tra_cuu_don_hang,viet_tat,0,{},tra_cuu_don_hang_009,test
+u00438,shop oi don em dat hom qua da xac nhan chua,tra_cuu_don_hang,khong_dau,0,{},tra_cuu_don_hang_009,test
+u00454,Đơn em đang ở kho nào rồi ạ,tra_cuu_don_hang,goc,0,{},tra_cuu_don_hang_015,test
+u00455,đơn e đang ở kho nào r ạ,tra_cuu_don_hang,viet_tat,0,{},tra_cuu_don_hang_015,test
+u00456,don em dang o kho nao roi a,tra_cuu_don_hang,khong_dau,0,{},tra_cuu_don_hang_015,test
+u00457,Dự kiến ngày nào đơn DH68878244 tới nơi vậy shop,tra_cuu_don_hang,goc,0,"{""ma_don_hang"": ""DH68878244""}",tra_cuu_don_hang_016,test
+u00458,dự kiến ngày nào đơn DH68878244 tới nơi vậy sh,tra_cuu_don_hang,viet_tat,0,"{""ma_don_hang"": ""DH68878244""}",tra_cuu_don_hang_016,test
+u00459,du kien ngay nao don DH68878244 toi noi vay shop,tra_cuu_don_hang,khong_dau,0,"{""ma_don_hang"": ""DH68878244""}",tra_cuu_don_hang_016,test
+u00460,Mình có thể theo dõi đơn hàng ở đâu,tra_cuu_don_hang,goc,0,{},tra_cuu_don_hang_017,test
+u00461,minh co the theo doi don hang o dau,tra_cuu_don_hang,khong_dau,0,{},tra_cuu_don_hang_017,test
+u00462,mik co the theo doi dh o dau,tra_cuu_don_hang,khong_dau_viet_tat,0,{},tra_cuu_don_hang_017,test
+u00463,Làm sao để xem hành trình đơn hàng vậy shop,tra_cuu_don_hang,goc,0,{},tra_cuu_don_hang_018,test
+u00464,lam sao de xem hanh trinh don hang z sh,tra_cuu_don_hang,khong_dau_viet_tat,0,{},tra_cuu_don_hang_018,test
+u00465,làm sao để xem hành trình đơn hàng v sh,tra_cuu_don_hang,viet_tat,0,{},tra_cuu_don_hang_018,test
+u00468,Đơn mình shipper đã lấy hàng chưa ạ,tra_cuu_don_hang,goc,0,{},tra_cuu_don_hang_020,test
+u00469,don mk shipper da lay hang chua a,tra_cuu_don_hang,khong_dau_viet_tat,0,{},tra_cuu_don_hang_020,test
+u00470,đơn mik shipper đã lấy hàng chưa ạ,tra_cuu_don_hang,viet_tat,0,{},tra_cuu_don_hang_020,test
+u00483,Cho mình biết tình trạng đơn hàng mới nhất với,tra_cuu_don_hang,goc,0,{},tra_cuu_don_hang_025,test
+u00484,cho mình bik tình trạng đh mới nhất vs,tra_cuu_don_hang,viet_tat,0,{},tra_cuu_don_hang_025,test
+u00485,cho mk bit tinh trang dh moi nhat voi,tra_cuu_don_hang,khong_dau_viet_tat,0,{},tra_cuu_don_hang_025,test
+u00501,Ad check đơn DH31755257 giúp mình nha,tra_cuu_don_hang,goc,0,"{""ma_don_hang"": ""DH31755257""}",tra_cuu_don_hang_031,test
+u00502,ad check don DH31755257 giup minh nha,tra_cuu_don_hang,khong_dau,0,"{""ma_don_hang"": ""DH31755257""}",tra_cuu_don_hang_031,test
+u00534,Cho em hỏi đơn DH24940380 shipper nào giao vậy ạ,tra_cuu_don_hang,goc,0,"{""ma_don_hang"": ""DH24940380""}",tra_cuu_don_hang_043,test
+u00535,cho em hoi don DH24940380 shipper nao giao vay a,tra_cuu_don_hang,khong_dau,0,"{""ma_don_hang"": ""DH24940380""}",tra_cuu_don_hang_043,test
+u00536,cho em hỏi đơn DH24940380 shipper nào giao v ạ,tra_cuu_don_hang,viet_tat,0,"{""ma_don_hang"": ""DH24940380""}",tra_cuu_don_hang_043,test
+u00555,"Mình đặt 2 đơn, shop kiểm tra giúp đơn DH24819885 trước nhé",tra_cuu_don_hang,goc,0,"{""ma_don_hang"": ""DH24819885""}",tra_cuu_don_hang_050,test
+u00556,mình đặt 2 đơn shop kiểm tra giúp đơn DH24819885 trước nhé,tra_cuu_don_hang,chu_thuong,0,"{""ma_don_hang"": ""DH24819885""}",tra_cuu_don_hang_050,test
+u00557,"mình đặt 2 đơn, sh kiểm tra giúp đơn DH24819885 trước nhé",tra_cuu_don_hang,viet_tat,0,"{""ma_don_hang"": ""DH24819885""}",tra_cuu_don_hang_050,test
+u00558,Đơn của mình có đi cùng một kiện không shop,tra_cuu_don_hang,goc,0,{},tra_cuu_don_hang_051,test
+u00559,đơn của mik có đi cùng một kiện k shop,tra_cuu_don_hang,viet_tat,0,{},tra_cuu_don_hang_051,test
+u00560,don cua minh co di cung mot kien khong shop,tra_cuu_don_hang,khong_dau,0,{},tra_cuu_don_hang_051,test
+u00618,Tra đơn theo số điện thoại 0795781162 giúp mình,tra_cuu_don_hang,goc,0,"{""so_dien_thoai"": ""0795781162""}",tra_cuu_don_hang_072,test
+u00619,tra đơn theo sđt 0795781162 giúp mk,tra_cuu_don_hang,viet_tat,0,"{""so_dien_thoai"": ""0795781162""}",tra_cuu_don_hang_072,test
+u00620,tra don theo so dien thoai 0795781162 giup minh,tra_cuu_don_hang,khong_dau,0,"{""so_dien_thoai"": ""0795781162""}",tra_cuu_don_hang_072,test
+u00633,Mình cần mã vận đơn để tự tra,tra_cuu_don_hang,goc,0,{},tra_cuu_don_hang_077,test
+u00634,mk cần mã vận đơn để tự tra,tra_cuu_don_hang,viet_tat,0,{},tra_cuu_don_hang_077,test
+u00635,minh can ma van don de tu tra,tra_cuu_don_hang,khong_dau,0,{},tra_cuu_don_hang_077,test
+u00659,Shop xem giúp đơn hàng mới nhất của mình,tra_cuu_don_hang,goc,0,{},tra_cuu_don_hang_086,test
+u00660,shop xem giup don hang moi nhat cua minh,tra_cuu_don_hang,khong_dau,0,{},tra_cuu_don_hang_086,test
+u00661,sh xem giúp đh mới nhất của mình,tra_cuu_don_hang,viet_tat,0,{},tra_cuu_don_hang_086,test
+u00668,Đơn này bao giờ shipper gọi vậy shop,tra_cuu_don_hang,goc,0,{},tra_cuu_don_hang_089,test
+u00669,don nay bao h shipper goi vay sh,tra_cuu_don_hang,khong_dau_viet_tat,0,{},tra_cuu_don_hang_089,test
+u00670,đơn này bao h shipper gọi vậy shop,tra_cuu_don_hang,viet_tat,0,{},tra_cuu_don_hang_089,test
+u00695,Mình hỏi thăm đơn DH45747928 chút,tra_cuu_don_hang,goc,0,"{""ma_don_hang"": ""DH45747928""}",tra_cuu_don_hang_098,test
+u00696,minh hoi tham don DH45747928 chut,tra_cuu_don_hang,khong_dau,0,"{""ma_don_hang"": ""DH45747928""}",tra_cuu_don_hang_098,test
+u00697,mk hoi tham don DH45747928 chut,tra_cuu_don_hang,khong_dau_viet_tat,0,"{""ma_don_hang"": ""DH45747928""}",tra_cuu_don_hang_098,test
+u00701,Đơn DONGHO2734 tới đâu rồi ạ,tra_cuu_don_hang,goc,0,"{""ma_van_don"": ""DONGHO2734""}",tra_cuu_don_hang_100,test
+u00702,don DONGHO2734 toi dau roi a,tra_cuu_don_hang,khong_dau,0,"{""ma_van_don"": ""DONGHO2734""}",tra_cuu_don_hang_100,test
+u00703,don DONGHO2734 toi dau r a,tra_cuu_don_hang,khong_dau_viet_tat,0,"{""ma_van_don"": ""DONGHO2734""}",tra_cuu_don_hang_100,test
+u00704,Shop kiểm tra giúp mình vận đơn LOTCHUOT1087,tra_cuu_don_hang,goc,0,"{""ma_van_don"": ""LOTCHUOT1087""}",tra_cuu_don_hang_101,test
+u00705,sh kiểm tra giúp mình vận đơn LOTCHUOT1087,tra_cuu_don_hang,viet_tat,0,"{""ma_van_don"": ""LOTCHUOT1087""}",tra_cuu_don_hang_101,test
+u00706,shop kiem tra giup minh van don LOTCHUOT1087,tra_cuu_don_hang,khong_dau,0,"{""ma_van_don"": ""LOTCHUOT1087""}",tra_cuu_don_hang_101,test
+u00707,Tra giúp mình mã MICRO1636 đi shop,tra_cuu_don_hang,goc,0,"{""ma_van_don"": ""MICRO1636""}",tra_cuu_don_hang_102,test
+u00708,tra giup minh ma MICRO1636 di shop,tra_cuu_don_hang,khong_dau,0,"{""ma_van_don"": ""MICRO1636""}",tra_cuu_don_hang_102,test
+u00709,tra giup mk ma MICRO1636 di sh,tra_cuu_don_hang,khong_dau_viet_tat,0,"{""ma_van_don"": ""MICRO1636""}",tra_cuu_don_hang_102,test
+u00723,Mã BANPHIM0794 tình trạng sao rồi shop,tra_cuu_don_hang,goc,0,"{""ma_van_don"": ""BANPHIM0794""}",tra_cuu_don_hang_108,test
+u00724,mã BANPHIM0794 tình trạng sao rồi sh,tra_cuu_don_hang,viet_tat,0,"{""ma_van_don"": ""BANPHIM0794""}",tra_cuu_don_hang_108,test
+u00725,ma BANPHIM0794 tinh trang sao r sh,tra_cuu_don_hang,khong_dau_viet_tat,0,"{""ma_van_don"": ""BANPHIM0794""}",tra_cuu_don_hang_108,test
+u00742,Đặt cả tuần rồi mà chưa nhận được hàng,giao_hang_cham,goc,1,{},giao_hang_cham_002,test
+u00743,đặt cả tuần r mà chưa nhận dc hàng,giao_hang_cham,viet_tat,1,{},giao_hang_cham_002,test
+u00744,dat ca tuan roi ma chua nhan duoc hang,giao_hang_cham,khong_dau,1,{},giao_hang_cham_002,test
+u00766,Đơn DH68840431 trễ 2 ngày rồi shop ơi,giao_hang_cham,goc,0,"{""ma_don_hang"": ""DH68840431""}",giao_hang_cham_010,test
+u00767,don DH68840431 tre 2 ngay r shop oi,giao_hang_cham,khong_dau_viet_tat,0,"{""ma_don_hang"": ""DH68840431""}",giao_hang_cham_010,test
+u00768,don DH68840431 tre 2 ngay roi shop oi,giao_hang_cham,khong_dau,0,"{""ma_don_hang"": ""DH68840431""}",giao_hang_cham_010,test
+u00784,Shipper báo giao không thành công trong khi mình ở nhà cả ngày,giao_hang_cham,goc,1,{},giao_hang_cham_016,test
+u00785,shipper báo giao hok thành công trong khi mình ở nhà cả ngày,giao_hang_cham,viet_tat,1,{},giao_hang_cham_016,test
+u00786,shipper bao giao khong thanh cong trong khi minh o nha ca ngay,giao_hang_cham,khong_dau,1,{},giao_hang_cham_016,test
+u00790,Giao hàng gì mà lâu kinh khủng vậy,giao_hang_cham,goc,1,{},giao_hang_cham_018,test
+u00791,ship j ma lau kinh khung v,giao_hang_cham,khong_dau_viet_tat,1,{},giao_hang_cham_018,test
+u00792,giao hang gi ma lau kinh khung vay,giao_hang_cham,khong_dau,1,{},giao_hang_cham_018,test
+u00832,Shop làm ăn kiểu gì mà giao trễ cả tuần,giao_hang_cham,goc,1,{},giao_hang_cham_033,test
+u00833,sh lam an kieu gi ma giao tre ca tuan,giao_hang_cham,khong_dau_viet_tat,1,{},giao_hang_cham_033,test
+u00834,shop lam an kieu gi ma giao tre ca tuan,giao_hang_cham,khong_dau,1,{},giao_hang_cham_033,test
+u00844,Shipper không gọi mà tự báo khách không nghe máy,giao_hang_cham,goc,0,{},giao_hang_cham_037,test
+u00845,shipper khong goi ma tu bao khach khong nghe may,giao_hang_cham,khong_dau,0,{},giao_hang_cham_037,test
+u00846,shipper hok goi ma tu bao khach khong nghe may,giao_hang_cham,khong_dau_viet_tat,0,{},giao_hang_cham_037,test
+u00852,"Sao lâu giao thế shop, đơn DH70522758 ấy",giao_hang_cham,goc,0,"{""ma_don_hang"": ""DH70522758""}",giao_hang_cham_040,test
+u00853,"sao lau giao the shop, don DH70522758 ay",giao_hang_cham,khong_dau,0,"{""ma_don_hang"": ""DH70522758""}",giao_hang_cham_040,test
+u00854,sao lâu giao thế shop đơn DH70522758 ấy,giao_hang_cham,chu_thuong,0,"{""ma_don_hang"": ""DH70522758""}",giao_hang_cham_040,test
+u00855,"Chưa nhận được hàng, đã trễ 3 ngày so với dự kiến",giao_hang_cham,goc,1,{},giao_hang_cham_041,test
+u00856,"chua nhan duoc hang, da tre 3 ngay so voi du kien",giao_hang_cham,khong_dau,1,{},giao_hang_cham_041,test
+u00857,"chưa nhận đc hàng, đã trễ 3 ngày so với dự kiến",giao_hang_cham,viet_tat,1,{},giao_hang_cham_041,test
+u00879,Giao hàng trễ mà không một lời thông báo,giao_hang_cham,goc,1,{},giao_hang_cham_049,test
+u00880,giao hang tre ma khong mot loi thong bao,giao_hang_cham,khong_dau,1,{},giao_hang_cham_049,test
+u00881,giao hàng trễ mà k một lời thông báo,giao_hang_cham,viet_tat,1,{},giao_hang_cham_049,test
+u00888,"Mình ở Quảng Ninh, đơn đi 8 ngày chưa tới là sao",giao_hang_cham,goc,1,"{""khu_vuc"": ""Quảng Ninh""}",giao_hang_cham_052,test
+u00889,mình ở quảng ninh đơn đi 8 ngày chưa tới là sao,giao_hang_cham,chu_thuong,1,"{""khu_vuc"": ""Quảng Ninh""}",giao_hang_cham_052,test
+u00890,"mik o quang ninh, don di 8 ngay chua toi la sao",giao_hang_cham,khong_dau_viet_tat,1,"{""khu_vuc"": ""Quảng Ninh""}",giao_hang_cham_052,test
+u00905,Đơn mình lâu quá rồi,giao_hang_cham,goc,1,{},giao_hang_cham_058,test
+u00906,don minh lau qua roi,giao_hang_cham,khong_dau,1,{},giao_hang_cham_058,test
+u00907,đơn mik lâu wa r,giao_hang_cham,viet_tat,1,{},giao_hang_cham_058,test
+u00920,Đơn bị trễ,giao_hang_cham,goc,0,{},giao_hang_cham_063,test
+u00921,don bi tre,giao_hang_cham,khong_dau,0,{},giao_hang_cham_063,test
+u00942,Shop bảo 3 ngày có mà giờ cả tuần,giao_hang_cham,goc,1,{},giao_hang_cham_071,test
+u00943,shop bao 3 ngay co ma h ca tuan,giao_hang_cham,khong_dau_viet_tat,1,{},giao_hang_cham_071,test
+u00944,sh bảo 3 ngày có mà h cả tuần,giao_hang_cham,viet_tat,1,{},giao_hang_cham_071,test
+u00945,Dự kiến hôm kia tới mà tới giờ chưa thấy,giao_hang_cham,goc,0,{},giao_hang_cham_072,test
+u00946,du kien hom kia toi ma toi gio chua thay,giao_hang_cham,khong_dau,0,{},giao_hang_cham_072,test
+u00947,dự kiến hôm kia tới mà tới h chưa thấy,giao_hang_cham,viet_tat,0,{},giao_hang_cham_072,test
+u00953,Đơn không cập nhật trạng thái 5 ngày nay,giao_hang_cham,goc,0,{},giao_hang_cham_075,test
+u00954,đơn kh cập nhật trạng thái 5 ngày nay,giao_hang_cham,viet_tat,0,{},giao_hang_cham_075,test
+u00955,don khong cap nhat trang thai 5 ngay nay,giao_hang_cham,khong_dau,0,{},giao_hang_cham_075,test
+u00959,Đơn kẹt ở kho trung chuyển lâu quá,giao_hang_cham,goc,0,{},giao_hang_cham_077,test
+u00960,don ket o kho trung chuyen lau qua,giao_hang_cham,khong_dau,0,{},giao_hang_cham_077,test
+u00988,"Giao hàng chậm, mình cần gấp",giao_hang_cham,goc,0,{},giao_hang_cham_088,test
+u00989,"giao hang cham, minh can gap",giao_hang_cham,khong_dau,0,{},giao_hang_cham_088,test
+u00990,"giao hàng chậm, mik cần gấp",giao_hang_cham,viet_tat,0,{},giao_hang_cham_088,test
+u00991,Mình cần hàng trước thứ bảy mà giờ chưa thấy,giao_hang_cham,goc,1,{},giao_hang_cham_089,test
+u00992,minh can hang truoc thu bay ma gio chua thay,giao_hang_cham,khong_dau,1,{},giao_hang_cham_089,test
+u00993,mik can hang truoc thu bay ma gio chua thay,giao_hang_cham,khong_dau_viet_tat,1,{},giao_hang_cham_089,test
+u00994,Đơn trễ thế này có kịp trước tết không,giao_hang_cham,goc,0,{},giao_hang_cham_090,test
+u00995,don tre the nay co kip truoc tet khong,giao_hang_cham,khong_dau,0,{},giao_hang_cham_090,test
+u01019,Vận đơn QUATMINI9796 quá ngày rồi mà chưa thấy giao,giao_hang_cham,goc,0,"{""ma_van_don"": ""QUATMINI9796""}",giao_hang_cham_099,test
+u01020,van don QUATMINI9796 wa ngay r ma chua thay giao,giao_hang_cham,khong_dau_viet_tat,0,"{""ma_van_don"": ""QUATMINI9796""}",giao_hang_cham_099,test
+u01021,van don QUATMINI9796 qua ngay roi ma chua thay giao,giao_hang_cham,khong_dau,0,"{""ma_van_don"": ""QUATMINI9796""}",giao_hang_cham_099,test
+u01034,Shop sửa giúp em số điện thoại người nhận thành 0932687005,thay_doi_don_hang,goc,0,"{""so_dien_thoai"": ""0932687005""}",thay_doi_don_hang_002,test
+u01035,shop sua giup em so dien thoai nguoi nhan thanh 0932687005,thay_doi_don_hang,khong_dau,0,"{""so_dien_thoai"": ""0932687005""}",thay_doi_don_hang_002,test
+u01036,shop sua giup em sdt ng nhan thanh 0932687005,thay_doi_don_hang,khong_dau_viet_tat,0,"{""so_dien_thoai"": ""0932687005""}",thay_doi_don_hang_002,test
+u01055,"Shop giao giờ hành chính giúp mình, đơn DH55012052",thay_doi_don_hang,goc,0,"{""ma_don_hang"": ""DH55012052""}",thay_doi_don_hang_009,test
+u01056,"shop giao h hành chính giúp mk, đơn DH55012052",thay_doi_don_hang,viet_tat,0,"{""ma_don_hang"": ""DH55012052""}",thay_doi_don_hang_009,test
+u01057,"sh giao h hanh chinh giup minh, don DH55012052",thay_doi_don_hang,khong_dau_viet_tat,0,"{""ma_don_hang"": ""DH55012052""}",thay_doi_don_hang_009,test
+u01073,Thêm ghi chú giao ngoài giờ hành chính cho đơn DH16295250,thay_doi_don_hang,goc,0,"{""ma_don_hang"": ""DH16295250""}",thay_doi_don_hang_015,test
+u01074,them ghi chu giao ngoai h hanh chinh cho don DH16295250,thay_doi_don_hang,khong_dau_viet_tat,0,"{""ma_don_hang"": ""DH16295250""}",thay_doi_don_hang_015,test
+u01075,them ghi chu giao ngoai gio hanh chinh cho don DH16295250,thay_doi_don_hang,khong_dau,0,"{""ma_don_hang"": ""DH16295250""}",thay_doi_don_hang_015,test
+u01079,"Số điện thoại trong đơn bị sai, số đúng là 0373965717",thay_doi_don_hang,goc,0,"{""so_dien_thoai"": ""0373965717""}",thay_doi_don_hang_017,test
+u01080,"sđt trong đơn bị sai, số đúng là 0373965717",thay_doi_don_hang,viet_tat,0,"{""so_dien_thoai"": ""0373965717""}",thay_doi_don_hang_017,test
+u01081,"sdt trong don bi sai, so dung la 0373965717",thay_doi_don_hang,khong_dau_viet_tat,0,"{""so_dien_thoai"": ""0373965717""}",thay_doi_don_hang_017,test
+u01082,Đổi địa chỉ giao hàng về cơ quan giúp mình,thay_doi_don_hang,goc,0,{},thay_doi_don_hang_018,test
+u01083,doi dia chi giao hang ve co quan giup minh,thay_doi_don_hang,khong_dau,0,{},thay_doi_don_hang_018,test
+u01084,đổi địa chỉ ship về cơ quan giúp mik,thay_doi_don_hang,viet_tat,0,{},thay_doi_don_hang_018,test
+u01085,Shop ơi cho em sửa tên người nhận trên đơn,thay_doi_don_hang,goc,0,{},thay_doi_don_hang_019,test
+u01086,sh ơi cho e sửa tên ng nhận trên đơn,thay_doi_don_hang,viet_tat,0,{},thay_doi_don_hang_019,test
+u01087,sh oi cho em sua ten ng nhan tren don,thay_doi_don_hang,khong_dau_viet_tat,0,{},thay_doi_don_hang_019,test
+u01102,Mình muốn chỉnh sửa thông tin đơn hàng,thay_doi_don_hang,goc,0,{},thay_doi_don_hang_025,test
+u01103,minh muon chinh sua thong tin don hang,thay_doi_don_hang,khong_dau,0,{},thay_doi_don_hang_025,test
+u01116,"Người nhận đổi thành mẹ mình, số 0920241091 nha shop",thay_doi_don_hang,goc,0,"{""so_dien_thoai"": ""0920241091""}",thay_doi_don_hang_030,test
+u01117,"ng nhan doi thanh me minh, so 0920241091 nha sh",thay_doi_don_hang,khong_dau_viet_tat,0,"{""so_dien_thoai"": ""0920241091""}",thay_doi_don_hang_030,test
+u01118,người nhận đổi thành mẹ mình số 0920241091 nha shop,thay_doi_don_hang,chu_thuong,0,"{""so_dien_thoai"": ""0920241091""}",thay_doi_don_hang_030,test
+u01135,Sửa giúp mình email nhận hóa đơn của đơn thành khach143@example.com,thay_doi_don_hang,goc,0,"{""email"": ""khach143@example.com""}",thay_doi_don_hang_037,test
+u01136,sua giup mik email nhan hoa don cua don thanh khach143@example.com,thay_doi_don_hang,khong_dau_viet_tat,0,"{""email"": ""khach143@example.com""}",thay_doi_don_hang_037,test
+u01137,sửa giúp mik email nhận hóa đơn của đơn thành khach143@example.com,thay_doi_don_hang,viet_tat,0,"{""email"": ""khach143@example.com""}",thay_doi_don_hang_037,test
+u01141,Đổi thông tin người nhận đơn DH63655396 giúp tôi,thay_doi_don_hang,goc,0,"{""ma_don_hang"": ""DH63655396""}",thay_doi_don_hang_039,test
+u01142,đổi thông tin ng nhận đơn DH63655396 giúp tôi,thay_doi_don_hang,viet_tat,0,"{""ma_don_hang"": ""DH63655396""}",thay_doi_don_hang_039,test
+u01143,doi thong tin nguoi nhan don DH63655396 giup toi,thay_doi_don_hang,khong_dau,0,"{""ma_don_hang"": ""DH63655396""}",thay_doi_don_hang_039,test
+u01153,Tôi muốn điều chỉnh đơn hàng vừa đặt,thay_doi_don_hang,goc,0,{},thay_doi_don_hang_043,test
+u01154,t muon dieu chinh don hang vua dat,thay_doi_don_hang,khong_dau_viet_tat,0,{},thay_doi_don_hang_043,test
+u01155,t mún điều chỉnh đh vừa đặt,thay_doi_don_hang,viet_tat,0,{},thay_doi_don_hang_043,test
+u01208,Mình muốn đổi sang màu khác trước khi shop gửi,thay_doi_don_hang,goc,0,{},thay_doi_don_hang_062,test
+u01209,mik muon doi sang mau khac truoc khi sh gui,thay_doi_don_hang,khong_dau_viet_tat,0,{},thay_doi_don_hang_062,test
+u01210,mình muốn đổi sang màu khác trước khi sh gửi,thay_doi_don_hang,viet_tat,0,{},thay_doi_don_hang_062,test
+u01217,Bớt 1 cái trong đơn giúp mình,thay_doi_don_hang,goc,0,{},thay_doi_don_hang_065,test
+u01218,bot 1 cai trong don giup mk,thay_doi_don_hang,khong_dau_viet_tat,0,{},thay_doi_don_hang_065,test
+u01219,bớt 1 cái trong đơn giúp mik,thay_doi_don_hang,viet_tat,0,{},thay_doi_don_hang_065,test
+u01236,Mình muốn lùi ngày nhận hàng,thay_doi_don_hang,goc,0,{},thay_doi_don_hang_072,test
+u01237,minh muon lui ngay nhan hang,thay_doi_don_hang,khong_dau,0,{},thay_doi_don_hang_072,test
+u01238,minh mun lui ngay nhan hang,thay_doi_don_hang,khong_dau_viet_tat,0,{},thay_doi_don_hang_072,test
+u01254,"Địa chỉ trong đơn thiếu tên đường, shop bổ sung giúp",thay_doi_don_hang,goc,0,{},thay_doi_don_hang_078,test
+u01255,"dia chi trong don thieu ten duong, shop bo sung giup",thay_doi_don_hang,khong_dau,0,{},thay_doi_don_hang_078,test
+u01256,địa chỉ trong đơn thiếu tên đường shop bổ sung giúp,thay_doi_don_hang,chu_thuong,0,{},thay_doi_don_hang_078,test
+u01272,Đổi case iphone 15 trong đơn DH81859567 thành loại khác,thay_doi_don_hang,goc,0,"{""ma_don_hang"": ""DH81859567"", ""ten_san_pham"": ""ốp lưng iPhone 15""}",thay_doi_don_hang_084,test
+u01273,doi case iphone 15 trong don DH81859567 thanh loai khac,thay_doi_don_hang,khong_dau,0,"{""ma_don_hang"": ""DH81859567"", ""ten_san_pham"": ""ốp lưng iPhone 15""}",thay_doi_don_hang_084,test
+u01274,Đơn đang chuẩn bị hàng thì còn sửa được không shop,thay_doi_don_hang,goc,0,{},thay_doi_don_hang_085,test
+u01275,don dang chuan bi hang thi con sua duoc khong shop,thay_doi_don_hang,khong_dau,0,{},thay_doi_don_hang_085,test
+u01276,don dang chuan bi hang thi con sua duoc khong sh,thay_doi_don_hang,khong_dau_viet_tat,0,{},thay_doi_don_hang_085,test
+u01286,Mình muốn chuyển đơn COD sang trả trước,thay_doi_don_hang,goc,0,{},thay_doi_don_hang_089,test
+u01287,minh muon chuyen don cod sang tra truoc,thay_doi_don_hang,khong_dau,0,{},thay_doi_don_hang_089,test
+u01288,mk mún chuyển đơn cod sang trả trước,thay_doi_don_hang,viet_tat,0,{},thay_doi_don_hang_089,test
+u01294,Điều chỉnh đơn DH09617262 giúp em,thay_doi_don_hang,goc,0,"{""ma_don_hang"": ""DH09617262""}",thay_doi_don_hang_092,test
+u01295,dieu chinh don DH09617262 giup e,thay_doi_don_hang,khong_dau_viet_tat,0,"{""ma_don_hang"": ""DH09617262""}",thay_doi_don_hang_092,test
+u01296,dieu chinh don DH09617262 giup em,thay_doi_don_hang,khong_dau,0,"{""ma_don_hang"": ""DH09617262""}",thay_doi_don_hang_092,test
+u01305,Hủy giúp em đơn hàng vừa đặt,huy_don_hang,goc,0,{},huy_don_hang_002,test
+u01306,hủy giúp em đh vừa đặt,huy_don_hang,viet_tat,0,{},huy_don_hang_002,test
+u01307,huy giup e don hang vua dat,huy_don_hang,khong_dau_viet_tat,0,{},huy_don_hang_002,test
+u01332,Em muốn hủy đơn vì đặt trùng 2 lần,huy_don_hang,goc,0,{},huy_don_hang_011,test
+u01333,em mun huy don vi dat trung 2 lan,huy_don_hang,khong_dau_viet_tat,0,{},huy_don_hang_011,test
+u01334,em muon huy don vi dat trung 2 lan,huy_don_hang,khong_dau,0,{},huy_don_hang_011,test
+u01335,"Shop hủy đơn DH54478374 giùm, mình đặt lại đơn khác",huy_don_hang,goc,0,"{""ma_don_hang"": ""DH54478374""}",huy_don_hang_012,test
+u01336,shop hủy đơn DH54478374 giùm mình đặt lại đơn khác,huy_don_hang,chu_thuong,0,"{""ma_don_hang"": ""DH54478374""}",huy_don_hang_012,test
+u01337,"shop huy don DH54478374 gium, minh dat lai don khac",huy_don_hang,khong_dau,0,"{""ma_don_hang"": ""DH54478374""}",huy_don_hang_012,test
+u01376,Hủy đơn hàng DH93655765 hộ mình,huy_don_hang,goc,0,"{""ma_don_hang"": ""DH93655765""}",huy_don_hang_026,test
+u01377,huy don hang DH93655765 ho minh,huy_don_hang,khong_dau,0,"{""ma_don_hang"": ""DH93655765""}",huy_don_hang_026,test
+u01378,huy dh DH93655765 ho minh,huy_don_hang,khong_dau_viet_tat,0,"{""ma_don_hang"": ""DH93655765""}",huy_don_hang_026,test
+u01392,Người nhà mình mua rồi nên mình hủy đơn dây sạc iphone nhé,huy_don_hang,goc,0,"{""ten_san_pham"": ""cáp sạc Lightning""}",huy_don_hang_032,test
+u01393,ng nha mik mua r nen minh huy don day sac iphone nhe,huy_don_hang,khong_dau_viet_tat,0,"{""ten_san_pham"": ""cáp sạc Lightning""}",huy_don_hang_032,test
+u01394,ng nhà mik mua r nên mình hủy đơn dây sạc iphone nhé,huy_don_hang,viet_tat,0,"{""ten_san_pham"": ""cáp sạc Lightning""}",huy_don_hang_032,test
+u01398,"Xin hủy đơn, mình thấy giá chỗ khác rẻ hơn",huy_don_hang,goc,0,{},huy_don_hang_034,test
+u01399,xin hủy đơn mình thấy giá chỗ khác rẻ hơn,huy_don_hang,chu_thuong,0,{},huy_don_hang_034,test
+u01400,"xin hủy đơn, mk thấy giá chỗ khác rẻ hơn",huy_don_hang,viet_tat,0,{},huy_don_hang_034,test
+u01407,Thủ tục hủy đơn như thế nào ạ,huy_don_hang,goc,0,{},huy_don_hang_037,test
+u01408,thu tuc huy don nhu the nao a,huy_don_hang,khong_dau,0,{},huy_don_hang_037,test
+u01412,Mình muốn hủy toàn bộ đơn hàng DH17218735,huy_don_hang,goc,0,"{""ma_don_hang"": ""DH17218735""}",huy_don_hang_039,test
+u01413,minh muon huy toan bo don hang DH17218735,huy_don_hang,khong_dau,0,"{""ma_don_hang"": ""DH17218735""}",huy_don_hang_039,test
+u01447,"Đơn này em đặt giúp bạn mà bạn không lấy nữa, cho em hủy",huy_don_hang,goc,0,{},huy_don_hang_051,test
+u01448,"don nay em dat giup b ma ban khong lay nua, cho em huy",huy_don_hang,khong_dau_viet_tat,0,{},huy_don_hang_051,test
+u01449,"don nay em dat giup ban ma ban khong lay nua, cho em huy",huy_don_hang,khong_dau,0,{},huy_don_hang_051,test
+u01458,Hủy đơn DH69015065,huy_don_hang,goc,0,"{""ma_don_hang"": ""DH69015065""}",huy_don_hang_055,test
+u01459,huy don DH69015065,huy_don_hang,khong_dau,0,"{""ma_don_hang"": ""DH69015065""}",huy_don_hang_055,test
+u01463,Cho em hủy đơn DH85314863,huy_don_hang,goc,0,"{""ma_don_hang"": ""DH85314863""}",huy_don_hang_057,test
+u01464,cho e huy don DH85314863,huy_don_hang,khong_dau_viet_tat,0,"{""ma_don_hang"": ""DH85314863""}",huy_don_hang_057,test
+u01465,cho e hủy đơn DH85314863,huy_don_hang,viet_tat,0,"{""ma_don_hang"": ""DH85314863""}",huy_don_hang_057,test
+u01477,Mình không lấy hàng nữa,huy_don_hang,goc,0,{},huy_don_hang_062,test
+u01478,mình kh lấy hàng nữa,huy_don_hang,viet_tat,0,{},huy_don_hang_062,test
+u01479,mik khong lay hang nua,huy_don_hang,khong_dau_viet_tat,0,{},huy_don_hang_062,test
+u01480,Thôi mình không mua nữa,huy_don_hang,goc,0,{},huy_don_hang_063,test
+u01481,thoi minh hok mua nua,huy_don_hang,khong_dau_viet_tat,0,{},huy_don_hang_063,test
+u01482,thôi mình kh mua nữa,huy_don_hang,viet_tat,0,{},huy_don_hang_063,test
+u01500,Còn hủy đơn được không shop,huy_don_hang,goc,0,{},huy_don_hang_070,test
+u01501,còn hủy đơn đc ko shop,huy_don_hang,viet_tat,0,{},huy_don_hang_070,test
+u01502,con huy don duoc khong shop,huy_don_hang,khong_dau,0,{},huy_don_hang_070,test
+u01506,"Đơn mới đặt 5 phút, hủy được chứ",huy_don_hang,goc,0,{},huy_don_hang_072,test
+u01507,đơn mới đặt 5 phút hủy được chứ,huy_don_hang,chu_thuong,0,{},huy_don_hang_072,test
+u01508,"don moi dat 5 phut, huy duoc chu",huy_don_hang,khong_dau,0,{},huy_don_hang_072,test
+u01521,Em muốn hủy do nhập sai địa chỉ,huy_don_hang,goc,0,{},huy_don_hang_078,test
+u01522,e muốn hủy do nhập sai địa chỉ,huy_don_hang,viet_tat,0,{},huy_don_hang_078,test
+u01523,em muon huy do nhap sai dia chi,huy_don_hang,khong_dau,0,{},huy_don_hang_078,test
+u01524,Hủy đơn vì chờ lâu,huy_don_hang,goc,0,{},huy_don_hang_079,test
+u01525,huy don vi cho lau,huy_don_hang,khong_dau,0,{},huy_don_hang_079,test
+u01541,Cancel đơn giúp em,huy_don_hang,goc,0,{},huy_don_hang_085,test
+u01542,cancel don giup em,huy_don_hang,khong_dau,0,{},huy_don_hang_085,test
+u01549,Sao mình không hủy được đơn DH97873004,huy_don_hang,goc,0,"{""ma_don_hang"": ""DH97873004""}",huy_don_hang_089,test
+u01550,sao minh khong huy duoc don DH97873004,huy_don_hang,khong_dau,0,"{""ma_don_hang"": ""DH97873004""}",huy_don_hang_089,test
+u01551,sao mk kh hủy được đơn DH97873004,huy_don_hang,viet_tat,0,"{""ma_don_hang"": ""DH97873004""}",huy_don_hang_089,test
+u01578,Em muốn đổi ốp iphone 15 sang màu khác sau khi nhận,doi_tra_hang,goc,0,"{""ten_san_pham"": ""ốp lưng iPhone 15""}",doi_tra_hang_005,test
+u01579,em muon doi op iphone 15 sang mau khac sau khi nhan,doi_tra_hang,khong_dau,0,"{""ten_san_pham"": ""ốp lưng iPhone 15""}",doi_tra_hang_005,test
+u01580,e mun doi op iphone 15 sang mau khac sau khi nhan,doi_tra_hang,khong_dau_viet_tat,0,"{""ten_san_pham"": ""ốp lưng iPhone 15""}",doi_tra_hang_005,test
+u01615,Em nhận ốp lưng Samsung Galaxy A55 rồi nhưng muốn đổi màu,doi_tra_hang,goc,0,"{""ten_san_pham"": ""ốp lưng Samsung Galaxy A55""}",doi_tra_hang_018,test
+u01616,em nhan op lung samsung galaxy a55 roi nhung muon doi mau,doi_tra_hang,khong_dau,0,"{""ten_san_pham"": ""ốp lưng Samsung Galaxy A55""}",doi_tra_hang_018,test
+u01617,e nhận ốp lưng samsung galaxy a55 rồi nhg mún đổi màu,doi_tra_hang,viet_tat,0,"{""ten_san_pham"": ""ốp lưng Samsung Galaxy A55""}",doi_tra_hang_018,test
+u01648,"Mình tạo yêu cầu đổi hàng cho đơn DH30257772 rồi, bao giờ shop xử lý",doi_tra_hang,goc,0,"{""ma_don_hang"": ""DH30257772""}",doi_tra_hang_029,test
+u01649,"minh tao yeu cau doi hang cho don DH30257772 roi, bao gio shop xu ly",doi_tra_hang,khong_dau,0,"{""ma_don_hang"": ""DH30257772""}",doi_tra_hang_029,test
+u01650,"mình tạo yêu cầu đổi hàng cho đơn DH30257772 rồi, bao h sh xử lý",doi_tra_hang,viet_tat,0,"{""ma_don_hang"": ""DH30257772""}",doi_tra_hang_029,test
+u01663,"Em muốn trả 1 món trong đơn DH77146572, giữ lại món kia",doi_tra_hang,goc,0,"{""ma_don_hang"": ""DH77146572""}",doi_tra_hang_034,test
+u01664,em muốn trả 1 món trong đơn DH77146572 giữ lại món kia,doi_tra_hang,chu_thuong,0,"{""ma_don_hang"": ""DH77146572""}",doi_tra_hang_034,test
+u01665,"em muon tra 1 mon trong don DH77146572, giu lai mon kia",doi_tra_hang,khong_dau,0,"{""ma_don_hang"": ""DH77146572""}",doi_tra_hang_034,test
+u01669,Shop cho mình đổi đồng hồ smart vì mua về thấy to quá,doi_tra_hang,goc,0,"{""ten_san_pham"": ""đồng hồ thông minh""}",doi_tra_hang_036,test
+u01670,shop cho minh doi dong ho smart vi mua ve thay to qua,doi_tra_hang,khong_dau,0,"{""ten_san_pham"": ""đồng hồ thông minh""}",doi_tra_hang_036,test
+u01671,sh cho mk đổi đồng hồ smart vì mua về thấy to wa,doi_tra_hang,viet_tat,0,"{""ten_san_pham"": ""đồng hồ thông minh""}",doi_tra_hang_036,test
+u01690,"Mình đặt 2 cái nhưng chỉ cần 1, trả lại 1 cái được không",doi_tra_hang,goc,0,{},doi_tra_hang_043,test
+u01691,"minh dat 2 cai nhung chi can 1, tra lai 1 cai duoc khong",doi_tra_hang,khong_dau,0,{},doi_tra_hang_043,test
+u01692,"mik đặt 2 cái nhg chỉ cần 1, trả lại 1 cái được không",doi_tra_hang,viet_tat,0,{},doi_tra_hang_043,test
+u01699,Trả hàng do đổi ý thì shop có nhận không,doi_tra_hang,goc,0,{},doi_tra_hang_046,test
+u01700,tra hang do doi y thi shop co nhan khong,doi_tra_hang,khong_dau,0,{},doi_tra_hang_046,test
+u01701,trả hàng do đổi ý thì sh có nhận không,doi_tra_hang,viet_tat,0,{},doi_tra_hang_046,test
+u01705,Em muốn đổi tai nghe bt đơn DH67993937 sang loại có dây,doi_tra_hang,goc,0,"{""ma_don_hang"": ""DH67993937"", ""ten_san_pham"": ""tai nghe bluetooth""}",doi_tra_hang_048,test
+u01706,em mún đổi tai nghe bt đơn DH67993937 sang loại có dây,doi_tra_hang,viet_tat,0,"{""ma_don_hang"": ""DH67993937"", ""ten_san_pham"": ""tai nghe bluetooth""}",doi_tra_hang_048,test
+u01707,em muon doi tai nghe bt don DH67993937 sang loai co day,doi_tra_hang,khong_dau,0,"{""ma_don_hang"": ""DH67993937"", ""ten_san_pham"": ""tai nghe bluetooth""}",doi_tra_hang_048,test
+u01708,Làm sao tạo yêu cầu trả hàng trên web,doi_tra_hang,goc,0,{},doi_tra_hang_049,test
+u01709,lam sao tao yeu cau tra hang tren web,doi_tra_hang,khong_dau,0,{},doi_tra_hang_049,test
+u01729,Em muốn đổi hàng,doi_tra_hang,goc,0,{},doi_tra_hang_057,test
+u01730,em muon doi hang,doi_tra_hang,khong_dau,0,{},doi_tra_hang_057,test
+u01731,e muốn đổi hàng,doi_tra_hang,viet_tat,0,{},doi_tra_hang_057,test
+u01735,Mình muốn đổi sang cái khác,doi_tra_hang,goc,0,{},doi_tra_hang_059,test
+u01736,minh muon doi sang cai khac,doi_tra_hang,khong_dau,0,{},doi_tra_hang_059,test
+u01749,Mình muốn trả đơn DH70296136,doi_tra_hang,goc,0,"{""ma_don_hang"": ""DH70296136""}",doi_tra_hang_064,test
+u01750,mk mún trả đơn DH70296136,doi_tra_hang,viet_tat,0,"{""ma_don_hang"": ""DH70296136""}",doi_tra_hang_064,test
+u01751,minh muon tra don DH70296136,doi_tra_hang,khong_dau,0,"{""ma_don_hang"": ""DH70296136""}",doi_tra_hang_064,test
+u01755,Đổi đơn DH06377107 sang mẫu khác sau khi nhận được không,doi_tra_hang,goc,0,"{""ma_don_hang"": ""DH06377107""}",doi_tra_hang_066,test
+u01756,doi don DH06377107 sang mau khac sau khi nhan duoc khong,doi_tra_hang,khong_dau,0,"{""ma_don_hang"": ""DH06377107""}",doi_tra_hang_066,test
+u01757,doi don DH06377107 sang mau khac sau khi nhan dc khong,doi_tra_hang,khong_dau_viet_tat,0,"{""ma_don_hang"": ""DH06377107""}",doi_tra_hang_066,test
+u01767,"Mình mua nhầm, muốn đổi lại",doi_tra_hang,goc,0,{},doi_tra_hang_070,test
+u01768,"mik mua nham, mun doi lai",doi_tra_hang,khong_dau_viet_tat,0,{},doi_tra_hang_070,test
+u01769,"mik mua nhầm, mún đổi lại",doi_tra_hang,viet_tat,0,{},doi_tra_hang_070,test
+u01786,Mình nhận hàng 5 ngày rồi còn đổi được không,doi_tra_hang,goc,0,{},doi_tra_hang_077,test
+u01787,mình nhận hàng 5 ngày r còn đổi được ko,doi_tra_hang,viet_tat,0,{},doi_tra_hang_077,test
+u01788,minh nhan hang 5 ngay roi con doi duoc khong,doi_tra_hang,khong_dau,0,{},doi_tra_hang_077,test
+u01789,Mua 10 ngày rồi có trả được không,doi_tra_hang,goc,0,{},doi_tra_hang_078,test
+u01790,mua 10 ngay r co tra dc khong,doi_tra_hang,khong_dau_viet_tat,0,{},doi_tra_hang_078,test
+u01791,mua 10 ngày r có trả đc kh,doi_tra_hang,viet_tat,0,{},doi_tra_hang_078,test
+u01797,Đổi trả có cần hóa đơn không,doi_tra_hang,goc,0,{},doi_tra_hang_081,test
+u01798,doi tra co can hoa don khong,doi_tra_hang,khong_dau,0,{},doi_tra_hang_081,test
+u01799,đổi trả có cần hóa đơn kh,doi_tra_hang,viet_tat,0,{},doi_tra_hang_081,test
+u01808,Mình tự gửi hàng về hay shop cho người tới lấy,doi_tra_hang,goc,0,{},doi_tra_hang_085,test
+u01809,minh tu gui hang ve hay sh cho ng toi lay,doi_tra_hang,khong_dau_viet_tat,0,{},doi_tra_hang_085,test
+u01810,mik tự gửi hàng về hay sh cho ng tới lấy,doi_tra_hang,viet_tat,0,{},doi_tra_hang_085,test
+u01811,Trả hàng mất phí bao nhiêu,doi_tra_hang,goc,0,{},doi_tra_hang_086,test
+u01812,tra hang mat phi bao nhieu,doi_tra_hang,khong_dau,0,{},doi_tra_hang_086,test
+u01846,Tiền hoàn về tài khoản nào vậy shop,hoan_tien,goc,0,{},hoan_tien_004,test
+u01847,tien hoan ve tai khoan nao vay shop,hoan_tien,khong_dau,0,{},hoan_tien_004,test
+u01848,tien hoan ve tk nao vay sh,hoan_tien,khong_dau_viet_tat,0,{},hoan_tien_004,test
+u01854,"Mình hủy đơn đã thanh toán, khi nào được hoàn tiền",hoan_tien,goc,0,{},hoan_tien_007,test
+u01855,"mk huy don da tt, khi nao dc hoan tien",hoan_tien,khong_dau_viet_tat,0,{},hoan_tien_007,test
+u01856,"mik hủy đơn đã tt, khi nào được hoàn tiền",hoan_tien,viet_tat,0,{},hoan_tien_007,test
+u01863,Tiền hoàn có được trả về thẻ không hay về ví,hoan_tien,goc,0,{},hoan_tien_010,test
+u01864,tien hoan co dc tra ve the ko hay ve vi,hoan_tien,khong_dau_viet_tat,0,{},hoan_tien_010,test
+u01865,tien hoan co duoc tra ve the khong hay ve vi,hoan_tien,khong_dau,0,{},hoan_tien_010,test
+u01866,Chưa nhận được tiền refund đơn DH22042449,hoan_tien,goc,1,"{""ma_don_hang"": ""DH22042449""}",hoan_tien_011,test
+u01867,chua nhan duoc tien refund don DH22042449,hoan_tien,khong_dau,1,"{""ma_don_hang"": ""DH22042449""}",hoan_tien_011,test
+u01868,chua nhan dc tien refund don DH22042449,hoan_tien,khong_dau_viet_tat,1,"{""ma_don_hang"": ""DH22042449""}",hoan_tien_011,test
+u01875,"Mình đã gửi trả hàng, bao lâu thì có tiền",hoan_tien,goc,0,{},hoan_tien_014,test
+u01876,"minh da gui tra hang, bao lau thi co tien",hoan_tien,khong_dau,0,{},hoan_tien_014,test
+u01877,mình đã gửi trả hàng bao lâu thì có tiền,hoan_tien,chu_thuong,0,{},hoan_tien_014,test
+u01889,Cho mình hỏi quy trình hoàn tiền,hoan_tien,goc,0,{},hoan_tien_019,test
+u01890,cho minh hoi quy trinh hoan tien,hoan_tien,khong_dau,0,{},hoan_tien_019,test
+u01891,cho mk hỏi quy trình hoàn tiền,hoan_tien,viet_tat,0,{},hoan_tien_019,test
+u01895,Mình thanh toán bằng ví điện tử thì hoàn về đâu,hoan_tien,goc,0,{},hoan_tien_021,test
+u01896,mk tt bang vi dien tu thi hoan ve dau,hoan_tien,khong_dau_viet_tat,0,{},hoan_tien_021,test
+u01897,mk tt bằng ví điện tử thì hoàn về đâu,hoan_tien,viet_tat,0,{},hoan_tien_021,test
+u01898,Shop hứa 3 ngày hoàn tiền mà giờ 7 ngày rồi,hoan_tien,goc,1,{},hoan_tien_022,test
+u01899,shop hứa 3 ngày hoàn tiền mà h 7 ngày r,hoan_tien,viet_tat,1,{},hoan_tien_022,test
+u01900,sh hua 3 ngay hoan tien ma h 7 ngay roi,hoan_tien,khong_dau_viet_tat,1,{},hoan_tien_022,test
+u01906,Đơn hàng bị shop hủy thì tiền của mình khi nào về,hoan_tien,goc,0,{},hoan_tien_025,test
+u01907,đơn hàng bị sh hủy thì tiền của mình khi nào về,hoan_tien,viet_tat,0,{},hoan_tien_025,test
+u01908,don hang bi shop huy thi tien cua mik khi nao ve,hoan_tien,khong_dau_viet_tat,0,{},hoan_tien_025,test
+u01912,Yêu cầu hoàn tiền đơn DH68125707 đã được duyệt chưa,hoan_tien,goc,0,"{""ma_don_hang"": ""DH68125707""}",hoan_tien_027,test
+u01913,yeu cau hoan tien don DH68125707 da duoc duyet chua,hoan_tien,khong_dau,0,"{""ma_don_hang"": ""DH68125707""}",hoan_tien_027,test
+u01914,yeu cau hoan tien don DH68125707 da dc duyet chua,hoan_tien,khong_dau_viet_tat,0,"{""ma_don_hang"": ""DH68125707""}",hoan_tien_027,test
+u01970,Shop hoàn tiền cho mình bằng tiền mặt được không,hoan_tien,goc,0,{},hoan_tien_047,test
+u01971,sh hoàn tiền cho mình bằng tiền mặt dc hok,hoan_tien,viet_tat,0,{},hoan_tien_047,test
+u01972,shop hoan tien cho minh bang tien mat duoc khong,hoan_tien,khong_dau,0,{},hoan_tien_047,test
+u01988,Mình muốn đổi hình thức nhận tiền hoàn sang chuyển khoản,hoan_tien,goc,0,{},hoan_tien_053,test
+u01989,mk muốn đổi hình thức nhận tiền hoàn sang ck,hoan_tien,viet_tat,0,{},hoan_tien_053,test
+u01990,mk muon doi hinh thuc nhan tien hoan sang ck,hoan_tien,khong_dau_viet_tat,0,{},hoan_tien_053,test
+u02002,Khi nào có tiền hoàn,hoan_tien,goc,0,{},hoan_tien_058,test
+u02003,khi nao co tien hoan,hoan_tien,khong_dau,0,{},hoan_tien_058,test
+u02010,Chưa thấy tiền hoàn,hoan_tien,goc,0,{},hoan_tien_061,test
+u02011,chua thay tien hoan,hoan_tien,khong_dau,0,{},hoan_tien_061,test
+u02051,Tiền hoàn về thẻ hay tài khoản,hoan_tien,goc,0,{},hoan_tien_077,test
+u02052,tiền hoàn về thẻ hay tk,hoan_tien,viet_tat,0,{},hoan_tien_077,test
+u02053,tien hoan ve the hay tk,hoan_tien,khong_dau_viet_tat,0,{},hoan_tien_077,test
+u02070,"Hoàn thiếu 50 nghìn, shop xem lại",hoan_tien,goc,1,{},hoan_tien_084,test
+u02071,"hoan thieu 50 nghin, shop xem lai",hoan_tien,khong_dau,1,{},hoan_tien_084,test
+u02072,"hoan thieu 50 nghin, sh xem lai",hoan_tien,khong_dau_viet_tat,1,{},hoan_tien_084,test
+u02076,Mình được hoàn bao nhiêu,hoan_tien,goc,0,{},hoan_tien_086,test
+u02077,minh duoc hoan bao nhieu,hoan_tien,khong_dau,0,{},hoan_tien_086,test
+u02078,mik dc hoan bao nhieu,hoan_tien,khong_dau_viet_tat,0,{},hoan_tien_086,test
+u02085,Mình đợi tiền hoàn 5 ngày rồi,hoan_tien,goc,0,{},hoan_tien_089,test
+u02086,minh doi tien hoan 5 ngay r,hoan_tien,khong_dau_viet_tat,0,{},hoan_tien_089,test
+u02087,mình đợi tiền hoàn 5 ngày r,hoan_tien,viet_tat,0,{},hoan_tien_089,test
+u02099,Tiền hoàn bị treo ở đâu vậy shop,hoan_tien,goc,0,{},hoan_tien_094,test
+u02100,tiền hoàn bị treo ở đâu v sh,hoan_tien,viet_tat,0,{},hoan_tien_094,test
+u02101,tien hoan bi treo o dau vay shop,hoan_tien,khong_dau,0,{},hoan_tien_094,test
+u02105,Mình thanh toán không được,thanh_toan,goc,0,{},thanh_toan_001,test
+u02106,mik tt hok duoc,thanh_toan,khong_dau_viet_tat,0,{},thanh_toan_001,test
+u02107,minh thanh toan khong duoc,thanh_toan,khong_dau,0,{},thanh_toan_001,test
+u02120,Có trả góp không shop,thanh_toan,goc,0,{},thanh_toan_006,test
+u02121,co tra gop kh sh,thanh_toan,khong_dau_viet_tat,0,{},thanh_toan_006,test
+u02122,có trả góp hok shop,thanh_toan,viet_tat,0,{},thanh_toan_006,test
+u02126,"Mình chuyển khoản rồi, shop kiểm tra giúp",thanh_toan,goc,0,{},thanh_toan_008,test
+u02127,"minh chuyen khoan roi, shop kiem tra giup",thanh_toan,khong_dau,0,{},thanh_toan_008,test
+u02128,"mình chuyển khoản r, shop check giúp",thanh_toan,viet_tat,0,{},thanh_toan_008,test
+u02138,Xuất hóa đơn đỏ cho công ty thì cần thông tin gì,thanh_toan,goc,0,{},thanh_toan_012,test
+u02139,xuất hóa đơn đỏ cho công ty thì cần thông tin j,thanh_toan,viet_tat,0,{},thanh_toan_012,test
+u02140,xuat hoa don do cho cong ty thi can thong tin gi,thanh_toan,khong_dau,0,{},thanh_toan_012,test
+u02167,Shop có nhận thẻ quốc tế không,thanh_toan,goc,0,{},thanh_toan_022,test
+u02168,shop co nhan the quoc te khong,thanh_toan,khong_dau,0,{},thanh_toan_022,test
+u02169,sh co nhan the quoc te khong,thanh_toan,khong_dau_viet_tat,0,{},thanh_toan_022,test
+u02176,Hóa đơn điện tử gửi về email nào vậy shop,thanh_toan,goc,0,{},thanh_toan_025,test
+u02177,hoa don dien tu gui ve email nao vay shop,thanh_toan,khong_dau,0,{},thanh_toan_025,test
+u02178,hoa don dien tu gui ve email nao v sh,thanh_toan,khong_dau_viet_tat,0,{},thanh_toan_025,test
+u02200,Shop hỗ trợ trả góp qua công ty tài chính không,thanh_toan,goc,0,{},thanh_toan_033,test
+u02201,shop ho tro tra gop qua cong ty tai chinh khong,thanh_toan,khong_dau,0,{},thanh_toan_033,test
+u02202,sh hỗ trợ trả góp qua công ty tài chính không,thanh_toan,viet_tat,0,{},thanh_toan_033,test
+u02212,Thanh toán bằng điểm thưởng kết hợp tiền mặt được không,thanh_toan,goc,0,{},thanh_toan_037,test
+u02213,thanh toan bang diem thuong ket hop tien mat duoc khong,thanh_toan,khong_dau,0,{},thanh_toan_037,test
+u02214,thanh toán bằng điểm thưởng kết hợp tiền mặt dc hok,thanh_toan,viet_tat,0,{},thanh_toan_037,test
+u02244,Thanh toán bị lỗi ở bước xác thực 3D Secure,thanh_toan,goc,0,{},thanh_toan_048,test
+u02245,tt bi loi o buoc xac thuc 3d secure,thanh_toan,khong_dau_viet_tat,0,{},thanh_toan_048,test
+u02246,thanh toan bi loi o buoc xac thuc 3d secure,thanh_toan,khong_dau,0,{},thanh_toan_048,test
+u02250,"Tiền đã rời tài khoản mà shop nói chưa nhận, vậy tiền đi đâu",thanh_toan,goc,1,{},thanh_toan_050,test
+u02251,"tiền đã rời tài khoản mà sh nói chưa nhận, z tiền đi đâu",thanh_toan,viet_tat,1,{},thanh_toan_050,test
+u02252,"tien da roi tai khoan ma shop noi chua nhan, vay tien di dau",thanh_toan,khong_dau,1,{},thanh_toan_050,test
+u02303,"Em chuyển khoản rồi, shop check giúp",thanh_toan,goc,0,{},thanh_toan_068,test
+u02304,"em chuyen khoan roi, shop check giup",thanh_toan,khong_dau,0,{},thanh_toan_068,test
+u02305,"e ck r, shop check giúp",thanh_toan,viet_tat,0,{},thanh_toan_068,test
+u02306,Đã chuyển tiền đơn DH73496024,thanh_toan,goc,0,"{""ma_don_hang"": ""DH73496024""}",thanh_toan_069,test
+u02307,da chuyen tien don DH73496024,thanh_toan,khong_dau,0,"{""ma_don_hang"": ""DH73496024""}",thanh_toan_069,test
+u02314,Quẹt thẻ được không,thanh_toan,goc,0,{},thanh_toan_072,test
+u02315,quet the duoc khong,thanh_toan,khong_dau,0,{},thanh_toan_072,test
+u02316,quet the dc ko,thanh_toan,khong_dau_viet_tat,0,{},thanh_toan_072,test
+u02323,Thẻ bị lỗi khi thanh toán,thanh_toan,goc,0,{},thanh_toan_075,test
+u02324,the bi loi khi tt,thanh_toan,khong_dau_viet_tat,0,{},thanh_toan_075,test
+u02325,the bi loi khi thanh toan,thanh_toan,khong_dau,0,{},thanh_toan_075,test
+u02328,Giao dịch bị từ chối,thanh_toan,goc,0,{},thanh_toan_077,test
+u02329,giao dich bi tu choi,thanh_toan,khong_dau,0,{},thanh_toan_077,test
+u02330,Bị trừ tiền rồi mà không có đơn,thanh_toan,goc,1,{},thanh_toan_078,test
+u02331,bi tru tien roi ma k co don,thanh_toan,khong_dau_viet_tat,1,{},thanh_toan_078,test
+u02332,bị trừ tiền rồi mà ko có đơn,thanh_toan,viet_tat,1,{},thanh_toan_078,test
+u02333,Trừ tiền 2 lần,thanh_toan,goc,1,{},thanh_toan_079,test
+u02334,tru tien 2 lan,thanh_toan,khong_dau,1,{},thanh_toan_079,test
+u02344,Trả góp được không,thanh_toan,goc,0,{},thanh_toan_083,test
+u02345,tra gop dc hok,thanh_toan,khong_dau_viet_tat,0,{},thanh_toan_083,test
+u02346,tra gop duoc khong,thanh_toan,khong_dau,0,{},thanh_toan_083,test
+u02370,Hóa đơn đơn DH70044886 chưa có,thanh_toan,goc,0,"{""ma_don_hang"": ""DH70044886""}",thanh_toan_092,test
+u02371,hoa don don DH70044886 chua co,thanh_toan,khong_dau,0,"{""ma_don_hang"": ""DH70044886""}",thanh_toan_092,test
+u02381,Hàng nhận được bị vỡ rồi shop ơi,hang_loi_sai_thieu,goc,1,{},hang_loi_sai_thieu_001,test
+u02382,hang nhan duoc bi vo r sh oi,hang_loi_sai_thieu,khong_dau_viet_tat,1,{},hang_loi_sai_thieu_001,test
+u02383,hang nhan duoc bi vo roi shop oi,hang_loi_sai_thieu,khong_dau,1,{},hang_loi_sai_thieu_001,test
+u02384,Shop giao sai màu cho mình,hang_loi_sai_thieu,goc,0,{},hang_loi_sai_thieu_002,test
+u02385,shop giao sai mau cho minh,hang_loi_sai_thieu,khong_dau,0,{},hang_loi_sai_thieu_002,test
+u02386,sh giao sai mau cho minh,hang_loi_sai_thieu,khong_dau_viet_tat,0,{},hang_loi_sai_thieu_002,test
+u02397,Sản phẩm bị trầy xước ngay khi mở hộp,hang_loi_sai_thieu,goc,0,{},hang_loi_sai_thieu_007,test
+u02398,san pham bi tray xuoc ngay khi mo hop,hang_loi_sai_thieu,khong_dau,0,{},hang_loi_sai_thieu_007,test
+u02399,sp bi tray xuoc ngay khi mo hop,hang_loi_sai_thieu,khong_dau_viet_tat,0,{},hang_loi_sai_thieu_007,test
+u02413,Mở hộp ra thấy màn hình bị nứt,hang_loi_sai_thieu,goc,0,{},hang_loi_sai_thieu_013,test
+u02414,mo hop ra thay man hinh bi nut,hang_loi_sai_thieu,khong_dau,0,{},hang_loi_sai_thieu_013,test
+u02420,Sản phẩm không giống mô tả trên web,hang_loi_sai_thieu,goc,0,{},hang_loi_sai_thieu_016,test
+u02421,sản phẩm ko giống mô tả trên web,hang_loi_sai_thieu,viet_tat,0,{},hang_loi_sai_thieu_016,test
+u02422,sp ko giong mo ta tren web,hang_loi_sai_thieu,khong_dau_viet_tat,0,{},hang_loi_sai_thieu_016,test
+u02429,"Shop giao sai mẫu ốp lưng, mình đặt cho đời máy khác",hang_loi_sai_thieu,goc,0,{},hang_loi_sai_thieu_019,test
+u02430,"shop giao sai mẫu ốp lưng, mik đặt cho đời máy khác",hang_loi_sai_thieu,viet_tat,0,{},hang_loi_sai_thieu_019,test
+u02431,"shop giao sai mau op lung, minh dat cho doi may khac",hang_loi_sai_thieu,khong_dau,0,{},hang_loi_sai_thieu_019,test
+u02432,Loa bị rè ngay lần đầu bật,hang_loi_sai_thieu,goc,0,{},hang_loi_sai_thieu_020,test
+u02433,loa bi re ngay lan dau bat,hang_loi_sai_thieu,khong_dau,0,{},hang_loi_sai_thieu_020,test
+u02437,Pin sạc dự phòng mới mua đã phồng,hang_loi_sai_thieu,goc,0,{},hang_loi_sai_thieu_022,test
+u02438,pin sac du phong moi mua da phong,hang_loi_sai_thieu,khong_dau,0,{},hang_loi_sai_thieu_022,test
+u02442,Hàng nhận về khác hoàn toàn hình trên web,hang_loi_sai_thieu,goc,1,{},hang_loi_sai_thieu_024,test
+u02443,hang nhan ve khac hoan toan hinh tren web,hang_loi_sai_thieu,khong_dau,1,{},hang_loi_sai_thieu_024,test
+u02465,Mình nhận thiếu sách hướng dẫn và củ sạc,hang_loi_sai_thieu,goc,0,{},hang_loi_sai_thieu_033,test
+u02466,minh nhan thieu sach huong dan va cu sac,hang_loi_sai_thieu,khong_dau,0,{},hang_loi_sai_thieu_033,test
+u02469,Màn hình có điểm chết,hang_loi_sai_thieu,goc,0,{},hang_loi_sai_thieu_035,test
+u02470,man hinh co diem chet,hang_loi_sai_thieu,khong_dau,0,{},hang_loi_sai_thieu_035,test
+u02479,"Sạc không vào điện, cắm cả tiếng vẫn 0%",hang_loi_sai_thieu,goc,0,{},hang_loi_sai_thieu_039,test
+u02480,sạc không vào điện cắm cả tiếng vẫn 0%,hang_loi_sai_thieu,chu_thuong,0,{},hang_loi_sai_thieu_039,test
+u02481,"sac khong vao dien, cam ca tieng van 0%",hang_loi_sai_thieu,khong_dau,0,{},hang_loi_sai_thieu_039,test
+u02498,Sản phẩm có mùi khét khi cắm điện,hang_loi_sai_thieu,goc,0,{},hang_loi_sai_thieu_046,test
+u02499,sp co mui khet khi cam dien,hang_loi_sai_thieu,khong_dau_viet_tat,0,{},hang_loi_sai_thieu_046,test
+u02500,san pham co mui khet khi cam dien,hang_loi_sai_thieu,khong_dau,0,{},hang_loi_sai_thieu_046,test
+u02507,"Ốp lưng bị ố vàng, nhìn như hàng tồn",hang_loi_sai_thieu,goc,0,{},hang_loi_sai_thieu_049,test
+u02508,"op lung bi o vang, nhin nhu hang ton",hang_loi_sai_thieu,khong_dau,0,{},hang_loi_sai_thieu_049,test
+u02509,ốp lưng bị ố vàng nhìn như hàng tồn,hang_loi_sai_thieu,chu_thuong,0,{},hang_loi_sai_thieu_049,test
+u02527,Hàng bị lỗi rồi,hang_loi_sai_thieu,goc,1,{},hang_loi_sai_thieu_056,test
+u02528,hang bi loi roi,hang_loi_sai_thieu,khong_dau,1,{},hang_loi_sai_thieu_056,test
+u02544,Sai màu rồi shop,hang_loi_sai_thieu,goc,0,{},hang_loi_sai_thieu_063,test
+u02545,sai mau roi shop,hang_loi_sai_thieu,khong_dau,0,{},hang_loi_sai_thieu_063,test
+u02546,sai mau roi sh,hang_loi_sai_thieu,khong_dau_viet_tat,0,{},hang_loi_sai_thieu_063,test
+u02555,Giao thiếu rồi shop ơi,hang_loi_sai_thieu,goc,0,{},hang_loi_sai_thieu_067,test
+u02556,giao thieu roi shop oi,hang_loi_sai_thieu,khong_dau,0,{},hang_loi_sai_thieu_067,test
+u02557,giao thiếu r shop ơi,hang_loi_sai_thieu,viet_tat,0,{},hang_loi_sai_thieu_067,test
+u02587,Không bật được,hang_loi_sai_thieu,goc,0,{},hang_loi_sai_thieu_080,test
+u02588,khong bat duoc,hang_loi_sai_thieu,khong_dau,0,{},hang_loi_sai_thieu_080,test
+u02589,ko bat duoc,hang_loi_sai_thieu,khong_dau_viet_tat,0,{},hang_loi_sai_thieu_080,test
+u02590,Không sạc được,hang_loi_sai_thieu,goc,0,{},hang_loi_sai_thieu_081,test
+u02591,khong sac duoc,hang_loi_sai_thieu,khong_dau,0,{},hang_loi_sai_thieu_081,test
+u02592,kh sạc được,hang_loi_sai_thieu,viet_tat,0,{},hang_loi_sai_thieu_081,test
+u02626,Shop gửi hàng đã qua sử dụng,hang_loi_sai_thieu,goc,1,{},hang_loi_sai_thieu_095,test
+u02627,sh gửi hàng đã qua sử dụng,hang_loi_sai_thieu,viet_tat,1,{},hang_loi_sai_thieu_095,test
+u02628,shop gui hang da qua su dung,hang_loi_sai_thieu,khong_dau,1,{},hang_loi_sai_thieu_095,test
+u02632,Hàng không đúng mô tả,hang_loi_sai_thieu,goc,0,{},hang_loi_sai_thieu_097,test
+u02633,hang hok dung mo ta,hang_loi_sai_thieu,khong_dau_viet_tat,0,{},hang_loi_sai_thieu_097,test
+u02634,hang khong dung mo ta,hang_loi_sai_thieu,khong_dau,0,{},hang_loi_sai_thieu_097,test
+u02665,Em muốn đổi số điện thoại đăng ký thành 0842257067,tai_khoan,goc,0,"{""so_dien_thoai"": ""0842257067""}",tai_khoan_006,test
+u02666,e muốn đổi sđt đăng ký thành 0842257067,tai_khoan,viet_tat,0,"{""so_dien_thoai"": ""0842257067""}",tai_khoan_006,test
+u02667,em muon doi so dien thoai dang ky thanh 0842257067,tai_khoan,khong_dau,0,"{""so_dien_thoai"": ""0842257067""}",tai_khoan_006,test
+u02697,Mình muốn đổi tên hiển thị trên tài khoản,tai_khoan,goc,0,{},tai_khoan_017,test
+u02698,mk muon doi ten hien thi tren tk,tai_khoan,khong_dau_viet_tat,0,{},tai_khoan_017,test
+u02699,minh muon doi ten hien thi tren tai khoan,tai_khoan,khong_dau,0,{},tai_khoan_017,test
+u02709,Mình không nhận được email xác minh,tai_khoan,goc,0,{},tai_khoan_021,test
+u02710,minh ko nhan dc email xac minh,tai_khoan,khong_dau_viet_tat,0,{},tai_khoan_021,test
+u02711,mk không nhận được email xác minh,tai_khoan,viet_tat,0,{},tai_khoan_021,test
+u02760,Làm thế nào để đăng xuất khỏi tất cả thiết bị,tai_khoan,goc,0,{},tai_khoan_039,test
+u02761,lam the nao de dang xuat khoi tat ca thiet bi,tai_khoan,khong_dau,0,{},tai_khoan_039,test
+u02765,Tạo tài khoản mới có cần email không shop,tai_khoan,goc,0,{},tai_khoan_041,test
+u02766,tạo tk mới có cần email k sh,tai_khoan,viet_tat,0,{},tai_khoan_041,test
+u02767,tao tai khoan moi co can email kh shop,tai_khoan,khong_dau_viet_tat,0,{},tai_khoan_041,test
+u02771,"Mã OTP gửi chậm quá, hết hạn mới tới",tai_khoan,goc,0,{},tai_khoan_043,test
+u02772,"ma otp gui cham qua, het han moi toi",tai_khoan,khong_dau,0,{},tai_khoan_043,test
+u02773,"ma otp gui cham wa, het han moi toi",tai_khoan,khong_dau_viet_tat,0,{},tai_khoan_043,test
+u02774,Shop xóa giúp mình thông tin thẻ đã lưu trong tài khoản,tai_khoan,goc,0,{},tai_khoan_044,test
+u02775,sh xóa giúp mk thông tin thẻ đã lưu trong tk,tai_khoan,viet_tat,0,{},tai_khoan_044,test
+u02776,shop xoa giup minh thong tin the da luu trong tai khoan,tai_khoan,khong_dau,0,{},tai_khoan_044,test
+u02777,Mình muốn ngừng nhận email quảng cáo,tai_khoan,goc,0,{},tai_khoan_045,test
+u02778,minh muon ngung nhan email quang cao,tai_khoan,khong_dau,0,{},tai_khoan_045,test
+u02779,mik mun ngung nhan email quang cao,tai_khoan,khong_dau_viet_tat,0,{},tai_khoan_045,test
+u02821,Đăng nhập không được,tai_khoan,goc,0,{},tai_khoan_060,test
+u02822,dang nhap k duoc,tai_khoan,khong_dau_viet_tat,0,{},tai_khoan_060,test
+u02823,dang nhap khong duoc,tai_khoan,khong_dau,0,{},tai_khoan_060,test
+u02835,Sao khóa tài khoản của mình,tai_khoan,goc,1,{},tai_khoan_065,test
+u02836,sao khoa tai khoan cua mik,tai_khoan,khong_dau_viet_tat,1,{},tai_khoan_065,test
+u02837,sao khóa tài khoản của mk,tai_khoan,viet_tat,1,{},tai_khoan_065,test
+u02838,Mở khóa tài khoản giúp mình,tai_khoan,goc,0,{},tai_khoan_066,test
+u02839,mo khoa tai khoan giup minh,tai_khoan,khong_dau,0,{},tai_khoan_066,test
+u02840,mo khoa tai khoan giup mk,tai_khoan,khong_dau_viet_tat,0,{},tai_khoan_066,test
+u02850,Không có mã xác nhận,tai_khoan,goc,0,{},tai_khoan_070,test
+u02851,k có mã xác nhận,tai_khoan,viet_tat,0,{},tai_khoan_070,test
+u02852,khong co ma xac nhan,tai_khoan,khong_dau,0,{},tai_khoan_070,test
+u02855,Mã xác thực không gửi về số 0903551842,tai_khoan,goc,0,"{""so_dien_thoai"": ""0903551842""}",tai_khoan_072,test
+u02856,ma xac thuc hok gui ve so 0903551842,tai_khoan,khong_dau_viet_tat,0,"{""so_dien_thoai"": ""0903551842""}",tai_khoan_072,test
+u02857,ma xac thuc khong gui ve so 0903551842,tai_khoan,khong_dau,0,"{""so_dien_thoai"": ""0903551842""}",tai_khoan_072,test
+u02870,Đổi số điện thoại tài khoản,tai_khoan,goc,0,{},tai_khoan_077,test
+u02871,doi so dien thoai tai khoan,tai_khoan,khong_dau,0,{},tai_khoan_077,test
+u02872,doi so dt tk,tai_khoan,khong_dau_viet_tat,0,{},tai_khoan_077,test
+u02876,Cập nhật thông tin cá nhân ở đâu,tai_khoan,goc,0,{},tai_khoan_079,test
+u02877,cap nhat thong tin ca nhan o dau,tai_khoan,khong_dau,0,{},tai_khoan_079,test
+u02878,Sửa thông tin tài khoản,tai_khoan,goc,0,{},tai_khoan_080,test
+u02879,sửa thông tin tk,tai_khoan,viet_tat,0,{},tai_khoan_080,test
+u02880,sua thong tin tai khoan,tai_khoan,khong_dau,0,{},tai_khoan_080,test
+u02890,Ai đó vào tài khoản của mình,tai_khoan,goc,1,{},tai_khoan_084,test
+u02891,ai đó vào tài khoản của mk,tai_khoan,viet_tat,1,{},tai_khoan_084,test
+u02892,ai do vao tai khoan cua minh,tai_khoan,khong_dau,1,{},tai_khoan_084,test
+u02899,Mình dùng email user81@example.com mà không đăng nhập được,tai_khoan,goc,0,"{""email"": ""user81@example.com""}",tai_khoan_087,test
+u02900,mình dùng email user81@example.com mà k đăng nhập dc,tai_khoan,viet_tat,0,"{""email"": ""user81@example.com""}",tai_khoan_087,test
+u02901,minh dung email user81@example.com ma khong dang nhap dc,tai_khoan,khong_dau_viet_tat,0,"{""email"": ""user81@example.com""}",tai_khoan_087,test
+u02918,Tài khoản mình bị lỗi,tai_khoan,goc,0,{},tai_khoan_094,test
+u02919,tk mk bị lỗi,tai_khoan,viet_tat,0,{},tai_khoan_094,test
+u02920,tai khoan minh bi loi,tai_khoan,khong_dau,0,{},tai_khoan_094,test
+u02961,Mã NEWSHOP10 áp dụng cho sản phẩm nào,khuyen_mai,goc,0,"{""ma_giam_gia"": ""NEWSHOP10""}",khuyen_mai_015,test
+u02962,ma NEWSHOP10 ap dung cho san pham nao,khuyen_mai,khong_dau,0,"{""ma_giam_gia"": ""NEWSHOP10""}",khuyen_mai_015,test
+u02966,Một đơn dùng được mấy mã giảm giá,khuyen_mai,goc,0,{},khuyen_mai_017,test
+u02967,mot don dung dc may ma giam gia,khuyen_mai,khong_dau_viet_tat,0,{},khuyen_mai_017,test
+u02968,một đơn dùng dc mấy mã giảm giá,khuyen_mai,viet_tat,0,{},khuyen_mai_017,test
+u02975,Sao mã FREESHIP0D chỉ giảm được 20 nghìn,khuyen_mai,goc,0,"{""ma_giam_gia"": ""FREESHIP0D""}",khuyen_mai_020,test
+u02976,sao ma FREESHIP0D chi giam duoc 20 nghin,khuyen_mai,khong_dau,0,"{""ma_giam_gia"": ""FREESHIP0D""}",khuyen_mai_020,test
+u03015,Thứ sáu này có sale lớn không shop,khuyen_mai,goc,0,{},khuyen_mai_035,test
+u03016,thu sau nay co sale lon k shop,khuyen_mai,khong_dau_viet_tat,0,{},khuyen_mai_035,test
+u03017,thứ sáu này có sale lớn không sh,khuyen_mai,viet_tat,0,{},khuyen_mai_035,test
+u03018,Shop có thẻ thành viên không,khuyen_mai,goc,0,{},khuyen_mai_036,test
+u03019,shop co the thanh vien khong,khuyen_mai,khong_dau,0,{},khuyen_mai_036,test
+u03020,sh co the thanh vien k,khuyen_mai,khong_dau_viet_tat,0,{},khuyen_mai_036,test
+u03027,Nhập mã rồi mà tổng tiền không giảm,khuyen_mai,goc,0,{},khuyen_mai_039,test
+u03028,nhap ma roi ma tong tien ko giam,khuyen_mai,khong_dau_viet_tat,0,{},khuyen_mai_039,test
+u03029,nhap ma roi ma tong tien khong giam,khuyen_mai,khong_dau,0,{},khuyen_mai_039,test
+u03039,Mình thu thập mã BLACK11 rồi mà lúc thanh toán không hiện,khuyen_mai,goc,0,"{""ma_giam_gia"": ""BLACK11""}",khuyen_mai_043,test
+u03040,mk thu thập mã BLACK11 r mà lúc thanh toán k hiện,khuyen_mai,viet_tat,0,"{""ma_giam_gia"": ""BLACK11""}",khuyen_mai_043,test
+u03041,mik thu thap ma BLACK11 roi ma luc tt khong hien,khuyen_mai,khong_dau_viet_tat,0,"{""ma_giam_gia"": ""BLACK11""}",khuyen_mai_043,test
+u03071,Đang giảm giá gì vậy,khuyen_mai,goc,0,{},khuyen_mai_055,test
+u03072,đang giảm giá j z,khuyen_mai,viet_tat,0,{},khuyen_mai_055,test
+u03073,dang giam gia gi vay,khuyen_mai,khong_dau,0,{},khuyen_mai_055,test
+u03074,Có giảm giá không,khuyen_mai,goc,0,{},khuyen_mai_056,test
+u03075,co giam gia kh,khuyen_mai,khong_dau_viet_tat,0,{},khuyen_mai_056,test
+u03076,co giam gia khong,khuyen_mai,khong_dau,0,{},khuyen_mai_056,test
+u03077,Giảm giá cho mình đi shop,khuyen_mai,goc,0,{},khuyen_mai_057,test
+u03078,giam gia cho mik di sh,khuyen_mai,khong_dau_viet_tat,0,{},khuyen_mai_057,test
+u03079,giảm giá cho mk đi sh,khuyen_mai,viet_tat,0,{},khuyen_mai_057,test
+u03089,Có mã giảm giá không,khuyen_mai,goc,0,{},khuyen_mai_061,test
+u03090,co ma giam gia khong,khuyen_mai,khong_dau,0,{},khuyen_mai_061,test
+u03091,co ma giam gia kh,khuyen_mai,khong_dau_viet_tat,0,{},khuyen_mai_061,test
+u03092,Xin mã giảm giá,khuyen_mai,goc,0,{},khuyen_mai_062,test
+u03093,xin ma giam gia,khuyen_mai,khong_dau,0,{},khuyen_mai_062,test
+u03108,Mã MUA2TANG1 hết hạn chưa,khuyen_mai,goc,0,"{""ma_giam_gia"": ""MUA2TANG1""}",khuyen_mai_069,test
+u03109,ma MUA2TANG1 het han chua,khuyen_mai,khong_dau,0,"{""ma_giam_gia"": ""MUA2TANG1""}",khuyen_mai_069,test
+u03112,Mã MUA2TANG1 dùng thế nào,khuyen_mai,goc,0,"{""ma_giam_gia"": ""MUA2TANG1""}",khuyen_mai_071,test
+u03113,ma MUA2TANG1 dung the nao,khuyen_mai,khong_dau,0,"{""ma_giam_gia"": ""MUA2TANG1""}",khuyen_mai_071,test
+u03135,Điểm thưởng xem ở đâu,khuyen_mai,goc,0,{},khuyen_mai_080,test
+u03136,diem thuong xem o dau,khuyen_mai,khong_dau,0,{},khuyen_mai_080,test
+u03137,Mình có bao nhiêu điểm,khuyen_mai,goc,0,{},khuyen_mai_081,test
+u03138,minh co bao nhieu diem,khuyen_mai,khong_dau,0,{},khuyen_mai_081,test
+u03139,mik có bao nhiêu điểm,khuyen_mai,viet_tat,0,{},khuyen_mai_081,test
+u03140,Điểm của mình đổi được gì,khuyen_mai,goc,0,{},khuyen_mai_082,test
+u03141,diem cua minh doi duoc gi,khuyen_mai,khong_dau,0,{},khuyen_mai_082,test
+u03142,diem cua mk doi dc j,khuyen_mai,khong_dau_viet_tat,0,{},khuyen_mai_082,test
+u03161,Mua có tặng gì không,khuyen_mai,goc,0,{},khuyen_mai_090,test
+u03162,mua có tặng j k,khuyen_mai,viet_tat,0,{},khuyen_mai_090,test
+u03163,mua co tang gi khong,khuyen_mai,khong_dau,0,{},khuyen_mai_090,test
+u03169,Có chương trình gì cho khách cũ không,khuyen_mai,goc,0,{},khuyen_mai_093,test
+u03170,co chuong trinh j cho khach cu hok,khuyen_mai,khong_dau_viet_tat,0,{},khuyen_mai_093,test
+u03171,có chương trình j cho khách cũ hok,khuyen_mai,viet_tat,0,{},khuyen_mai_093,test
+u03175,Cáp lightning giá bao nhiêu vậy shop,thong_tin_san_pham,goc,0,"{""ten_san_pham"": ""cáp sạc Lightning""}",thong_tin_san_pham_001,test
+u03176,cap lightning gia bao nhieu vay sh,thong_tin_san_pham,khong_dau_viet_tat,0,"{""ten_san_pham"": ""cáp sạc Lightning""}",thong_tin_san_pham_001,test
+u03177,cap lightning gia bao nhieu vay shop,thong_tin_san_pham,khong_dau,0,"{""ten_san_pham"": ""cáp sạc Lightning""}",thong_tin_san_pham_001,test
+u03184,Cho mình xin thông số của tai nghe trùm đầu,thong_tin_san_pham,goc,0,"{""ten_san_pham"": ""tai nghe chụp tai""}",thong_tin_san_pham_004,test
+u03185,cho mik xin thong so cua tai nghe trum dau,thong_tin_san_pham,khong_dau_viet_tat,0,"{""ten_san_pham"": ""tai nghe chụp tai""}",thong_tin_san_pham_004,test
+u03186,cho mk xin thông số của tai nghe trùm đầu,thong_tin_san_pham,viet_tat,0,"{""ten_san_pham"": ""tai nghe chụp tai""}",thong_tin_san_pham_004,test
+u03187,Loa không dây có mấy màu,thong_tin_san_pham,goc,0,"{""ten_san_pham"": ""loa bluetooth""}",thong_tin_san_pham_005,test
+u03188,loa khong day co may mau,thong_tin_san_pham,khong_dau,0,"{""ten_san_pham"": ""loa bluetooth""}",thong_tin_san_pham_005,test
+u03194,Ốp này dùng cho iPhone 13 được không,thong_tin_san_pham,goc,0,{},thong_tin_san_pham_008,test
+u03195,op nay dung cho iphone 13 duoc khong,thong_tin_san_pham,khong_dau,0,{},thong_tin_san_pham_008,test
+u03196,op nay dung cho iphone 13 duoc ko,thong_tin_san_pham,khong_dau_viet_tat,0,{},thong_tin_san_pham_008,test
+u03200,Sản phẩm này xuất xứ ở đâu,thong_tin_san_pham,goc,0,{},thong_tin_san_pham_010,test
+u03201,sp này xuất xứ ở đâu,thong_tin_san_pham,viet_tat,0,{},thong_tin_san_pham_010,test
+u03202,san pham nay xuat xu o dau,thong_tin_san_pham,khong_dau,0,{},thong_tin_san_pham_010,test
+u03203,Sạc này có hỗ trợ sạc nhanh không shop,thong_tin_san_pham,goc,0,{},thong_tin_san_pham_011,test
+u03204,sạc này có hỗ trợ sạc nhanh không sh,thong_tin_san_pham,viet_tat,0,{},thong_tin_san_pham_011,test
+u03205,sac nay co ho tro sac nhanh khong shop,thong_tin_san_pham,khong_dau,0,{},thong_tin_san_pham_011,test
+u03230,"Mình cần sạc dự phòng mang lên máy bay được, shop có loại nào",thong_tin_san_pham,goc,0,{},thong_tin_san_pham_022,test
+u03231,mình cần sạc dự phòng mang lên máy bay được shop có loại nào,thong_tin_san_pham,chu_thuong,0,{},thong_tin_san_pham_022,test
+u03232,"minh can sac du phong mang len may bay duoc, sh co loai nao",thong_tin_san_pham,khong_dau_viet_tat,0,{},thong_tin_san_pham_022,test
+u03238,Chuột này có pin sạc hay dùng pin tiểu,thong_tin_san_pham,goc,0,{},thong_tin_san_pham_025,test
+u03239,chuot nay co pin sac hay dung pin tieu,thong_tin_san_pham,khong_dau,0,{},thong_tin_san_pham_025,test
+u03265,Thẻ nhớ này tốc độ đọc ghi thế nào,thong_tin_san_pham,goc,0,{},thong_tin_san_pham_035,test
+u03266,the nho nay toc do doc ghi the nao,thong_tin_san_pham,khong_dau,0,{},thong_tin_san_pham_035,test
+u03270,Router wifi dùng chip gì,thong_tin_san_pham,goc,0,"{""ten_san_pham"": ""bộ phát wifi""}",thong_tin_san_pham_037,test
+u03271,router wifi dùng chip j,thong_tin_san_pham,viet_tat,0,"{""ten_san_pham"": ""bộ phát wifi""}",thong_tin_san_pham_037,test
+u03272,router wifi dung chip gi,thong_tin_san_pham,khong_dau,0,"{""ten_san_pham"": ""bộ phát wifi""}",thong_tin_san_pham_037,test
+u03278,Đồng hồ smart dung lượng pin bao nhiêu mAh,thong_tin_san_pham,goc,0,"{""ten_san_pham"": ""đồng hồ thông minh""}",thong_tin_san_pham_040,test
+u03279,dong ho smart dung luong pin bao nhieu mah,thong_tin_san_pham,khong_dau,0,"{""ten_san_pham"": ""đồng hồ thông minh""}",thong_tin_san_pham_040,test
+u03283,Sạc laptop 65w và bản Pro khác nhau chỗ nào,thong_tin_san_pham,goc,0,"{""ten_san_pham"": ""củ sạc nhanh 65W""}",thong_tin_san_pham_042,test
+u03284,sac laptop 65w va ban pro khac nhau cho nao,thong_tin_san_pham,khong_dau,0,"{""ten_san_pham"": ""củ sạc nhanh 65W""}",thong_tin_san_pham_042,test
+u03345,Có size khác không,thong_tin_san_pham,goc,0,{},thong_tin_san_pham_065,test
+u03346,có size khác ko,thong_tin_san_pham,viet_tat,0,{},thong_tin_san_pham_065,test
+u03347,co size khac kh,thong_tin_san_pham,khong_dau_viet_tat,0,{},thong_tin_san_pham_065,test
+u03350,Hàng thật không shop,thong_tin_san_pham,goc,0,{},thong_tin_san_pham_067,test
+u03351,hang that khong shop,thong_tin_san_pham,khong_dau,0,{},thong_tin_san_pham_067,test
+u03352,hang that hok sh,thong_tin_san_pham,khong_dau_viet_tat,0,{},thong_tin_san_pham_067,test
+u03356,Xuất xứ đâu vậy,thong_tin_san_pham,goc,0,{},thong_tin_san_pham_069,test
+u03357,xuat xu dau vay,thong_tin_san_pham,khong_dau,0,{},thong_tin_san_pham_069,test
+u03358,xuất xứ đâu z,thong_tin_san_pham,viet_tat,0,{},thong_tin_san_pham_069,test
+u03364,Dùng bền không,thong_tin_san_pham,goc,0,{},thong_tin_san_pham_072,test
+u03365,dung ben khong,thong_tin_san_pham,khong_dau,0,{},thong_tin_san_pham_072,test
+u03374,Nên mua loại nào,thong_tin_san_pham,goc,0,{},thong_tin_san_pham_076,test
+u03375,nen mua loai nao,thong_tin_san_pham,khong_dau,0,{},thong_tin_san_pham_076,test
+u03407,Chuột có dây gaming loại nào tốt,thong_tin_san_pham,goc,0,"{""ten_san_pham"": ""chuột gaming""}",thong_tin_san_pham_089,test
+u03408,chuot co day gaming loai nao tot,thong_tin_san_pham,khong_dau,0,"{""ten_san_pham"": ""chuột gaming""}",thong_tin_san_pham_089,test
+u03432,Xin thông tin dây đeo đồng hồ,thong_tin_san_pham,goc,0,"{""ten_san_pham"": ""dây đồng hồ""}",thong_tin_san_pham_098,test
+u03433,xin thong tin day deo dong ho,thong_tin_san_pham,khong_dau,0,"{""ten_san_pham"": ""dây đồng hồ""}",thong_tin_san_pham_098,test
+u03434,Hình thật bút cảm ứng có không shop,thong_tin_san_pham,goc,0,"{""ten_san_pham"": ""bút cảm ứng""}",thong_tin_san_pham_099,test
+u03435,hình thật bút cảm ứng có không sh,thong_tin_san_pham,viet_tat,0,"{""ten_san_pham"": ""bút cảm ứng""}",thong_tin_san_pham_099,test
+u03436,hinh that but cam ung co khong shop,thong_tin_san_pham,khong_dau,0,"{""ten_san_pham"": ""bút cảm ứng""}",thong_tin_san_pham_099,test
+u03454,Bảo hành có mất phí không,bao_hanh,goc,0,{},bao_hanh_006,test
+u03455,bao hanh co mat phi ko,bao_hanh,khong_dau_viet_tat,0,{},bao_hanh_006,test
+u03456,bh có mất phí không,bao_hanh,viet_tat,0,{},bao_hanh_006,test
+u03457,Mình mất hóa đơn có bảo hành được không,bao_hanh,goc,0,{},bao_hanh_007,test
+u03458,mk mat hoa don co bao hanh dc khong,bao_hanh,khong_dau_viet_tat,0,{},bao_hanh_007,test
+u03459,minh mat hoa don co bao hanh duoc khong,bao_hanh,khong_dau,0,{},bao_hanh_007,test
+u03466,Kiểm tra giúp mình thời hạn bảo hành đơn DH70957616,bao_hanh,goc,0,"{""ma_don_hang"": ""DH70957616""}",bao_hanh_010,test
+u03467,check giup mk thoi han bh don DH70957616,bao_hanh,khong_dau_viet_tat,0,"{""ma_don_hang"": ""DH70957616""}",bao_hanh_010,test
+u03468,kiem tra giup minh thoi han bao hanh don DH70957616,bao_hanh,khong_dau,0,"{""ma_don_hang"": ""DH70957616""}",bao_hanh_010,test
+u03478,Máy mình gửi bảo hành 2 tuần rồi chưa có tin,bao_hanh,goc,0,{},bao_hanh_014,test
+u03479,may minh gui bh 2 tuan roi chua co tin,bao_hanh,khong_dau_viet_tat,0,{},bao_hanh_014,test
+u03480,máy mình gửi bh 2 tuần rồi chưa có tin,bao_hanh,viet_tat,0,{},bao_hanh_014,test
+u03490,Tem bảo hành bị rách thì còn được bảo hành không,bao_hanh,goc,0,{},bao_hanh_018,test
+u03491,tem bảo hành bị rách thì còn được bh kh,bao_hanh,viet_tat,0,{},bao_hanh_018,test
+u03492,tem bao hanh bi rach thi con duoc bao hanh khong,bao_hanh,khong_dau,0,{},bao_hanh_018,test
+u03496,Bảo hành gì mà cả tháng chưa trả máy,bao_hanh,goc,1,{},bao_hanh_020,test
+u03497,bao hanh gi ma ca thang chua tra may,bao_hanh,khong_dau,1,{},bao_hanh_020,test
+u03498,bh j ma ca thang chua tra may,bao_hanh,khong_dau_viet_tat,1,{},bao_hanh_020,test
+u03523,Bảo hành chính hãng hay bảo hành tại shop,bao_hanh,goc,0,{},bao_hanh_029,test
+u03524,bao hanh chinh hang hay bao hanh tai shop,bao_hanh,khong_dau,0,{},bao_hanh_029,test
+u03525,bh chính hãng hay bh tại shop,bao_hanh,viet_tat,0,{},bao_hanh_029,test
+u03529,Phiếu bảo hành của mình bị mất,bao_hanh,goc,0,{},bao_hanh_031,test
+u03530,phieu bh cua minh bi mat,bao_hanh,khong_dau_viet_tat,0,{},bao_hanh_031,test
+u03531,phiếu bảo hành của mik bị mất,bao_hanh,viet_tat,0,{},bao_hanh_031,test
+u03559,Bảo hành có cần mang theo hộp không,bao_hanh,goc,0,{},bao_hanh_041,test
+u03560,bh có cần mang theo hộp kh,bao_hanh,viet_tat,0,{},bao_hanh_041,test
+u03561,bao hanh co can mang theo hop khong,bao_hanh,khong_dau,0,{},bao_hanh_041,test
+u03568,"Sạc bị nóng bất thường sau 2 tháng, bảo hành giúp mình",bao_hanh,goc,0,{},bao_hanh_044,test
+u03569,"sac bi nong bat thuong sau 2 thang, bao hanh giup minh",bao_hanh,khong_dau,0,{},bao_hanh_044,test
+u03570,sạc bị nóng bất thường sau 2 tháng bảo hành giúp mình,bao_hanh,chu_thuong,0,{},bao_hanh_044,test
+u03595,Bảo hành,bao_hanh,goc,0,{},bao_hanh_053,test
+u03596,bao hanh,bao_hanh,khong_dau,0,{},bao_hanh_053,test
+u03597,bh,bao_hanh,viet_tat,0,{},bao_hanh_053,test
+u03609,Được bảo hành không shop,bao_hanh,goc,0,{},bao_hanh_058,test
+u03610,duoc bao hanh khong shop,bao_hanh,khong_dau,0,{},bao_hanh_058,test
+u03611,dc bao hanh khong sh,bao_hanh,khong_dau_viet_tat,0,{},bao_hanh_058,test
+u03612,Bảo hành kiểu gì,bao_hanh,goc,0,{},bao_hanh_059,test
+u03613,bh kieu j,bao_hanh,khong_dau_viet_tat,0,{},bao_hanh_059,test
+u03614,bao hanh kieu gi,bao_hanh,khong_dau,0,{},bao_hanh_059,test
+u03630,Còn bảo hành không,bao_hanh,goc,0,{},bao_hanh_065,test
+u03631,con bao hanh khong,bao_hanh,khong_dau,0,{},bao_hanh_065,test
+u03632,con bao hanh kh,bao_hanh,khong_dau_viet_tat,0,{},bao_hanh_065,test
+u03639,Tra bảo hành đơn DH32714182,bao_hanh,goc,0,"{""ma_don_hang"": ""DH32714182""}",bao_hanh_068,test
+u03640,tra bao hanh don DH32714182,bao_hanh,khong_dau,0,"{""ma_don_hang"": ""DH32714182""}",bao_hanh_068,test
+u03641,Đơn DH00387094 còn bảo hành không,bao_hanh,goc,0,"{""ma_don_hang"": ""DH00387094""}",bao_hanh_069,test
+u03642,đơn DH00387094 còn bảo hành ko,bao_hanh,viet_tat,0,"{""ma_don_hang"": ""DH00387094""}",bao_hanh_069,test
+u03643,don DH00387094 con bh hok,bao_hanh,khong_dau_viet_tat,0,"{""ma_don_hang"": ""DH00387094""}",bao_hanh_069,test
+u03656,Bảo hành mấy ngày xong,bao_hanh,goc,0,{},bao_hanh_074,test
+u03657,bh may ngay xong,bao_hanh,khong_dau_viet_tat,0,{},bao_hanh_074,test
+u03658,bao hanh may ngay xong,bao_hanh,khong_dau,0,{},bao_hanh_074,test
+u03686,Đổi mới hay sửa khi bảo hành,bao_hanh,goc,0,{},bao_hanh_084,test
+u03687,doi moi hay sua khi bao hanh,bao_hanh,khong_dau,0,{},bao_hanh_084,test
+u03688,doi moi hay sua khi bh,bao_hanh,khong_dau_viet_tat,0,{},bao_hanh_084,test
+u03707,"Smart band hư rồi, bảo hành giúp",bao_hanh,goc,0,"{""ten_san_pham"": ""vòng đeo tay thông minh""}",bao_hanh_091,test
+u03708,smart band hư rồi bảo hành giúp,bao_hanh,chu_thuong,0,"{""ten_san_pham"": ""vòng đeo tay thông minh""}",bao_hanh_091,test
+u03709,"smart band hu r, bh giup",bao_hanh,khong_dau_viet_tat,0,"{""ten_san_pham"": ""vòng đeo tay thông minh""}",bao_hanh_091,test
+u03760,Shop có giao về huyện đảo không,phi_va_thoi_gian_giao,goc,0,{},phi_va_thoi_gian_giao_017,test
+u03761,sh có giao về huyện đảo không,phi_va_thoi_gian_giao,viet_tat,0,{},phi_va_thoi_gian_giao_017,test
+u03762,sh co giao ve huyen dao khong,phi_va_thoi_gian_giao,khong_dau_viet_tat,0,{},phi_va_thoi_gian_giao_017,test
+u03763,Mua nhiều món thì phí ship tính gộp hay riêng,phi_va_thoi_gian_giao,goc,0,{},phi_va_thoi_gian_giao_018,test
+u03764,mua nhieu mon thi phi ship tinh gop hay rieng,phi_va_thoi_gian_giao,khong_dau,0,{},phi_va_thoi_gian_giao_018,test
+u03786,Shop ship COD toàn quốc không,phi_va_thoi_gian_giao,goc,0,{},phi_va_thoi_gian_giao_026,test
+u03787,sh ship cod toan quoc kh,phi_va_thoi_gian_giao,khong_dau_viet_tat,0,{},phi_va_thoi_gian_giao_026,test
+u03788,shop ship cod toàn quốc hok,phi_va_thoi_gian_giao,viet_tat,0,{},phi_va_thoi_gian_giao_026,test
+u03792,Mình muốn hỏi cước vận chuyển cho cáp sạc Lightning,phi_va_thoi_gian_giao,goc,0,"{""ten_san_pham"": ""cáp sạc Lightning""}",phi_va_thoi_gian_giao_028,test
+u03793,mk mún hỏi cước vận chuyển cho cáp sạc lightning,phi_va_thoi_gian_giao,viet_tat,0,"{""ten_san_pham"": ""cáp sạc Lightning""}",phi_va_thoi_gian_giao_028,test
+u03794,minh muon hoi cuoc van chuyen cho cap sac lightning,phi_va_thoi_gian_giao,khong_dau,0,"{""ten_san_pham"": ""cáp sạc Lightning""}",phi_va_thoi_gian_giao_028,test
+u03806,Có giao tới tận phòng chung cư không hay chỉ tới sảnh,phi_va_thoi_gian_giao,goc,0,{},phi_va_thoi_gian_giao_033,test
+u03807,co giao toi tan phong chung cu khong hay chi toi sanh,phi_va_thoi_gian_giao,khong_dau,0,{},phi_va_thoi_gian_giao_033,test
+u03814,Shop có điểm nhận hàng tự lấy không,phi_va_thoi_gian_giao,goc,0,{},phi_va_thoi_gian_giao_036,test
+u03815,shop co diem nhan hang tu lay khong,phi_va_thoi_gian_giao,khong_dau,0,{},phi_va_thoi_gian_giao_036,test
+u03816,shop co diem nhan hang tu lay hok,phi_va_thoi_gian_giao,khong_dau_viet_tat,0,{},phi_va_thoi_gian_giao_036,test
+u03824,Shop đóng gói hàng dễ vỡ thế nào,phi_va_thoi_gian_giao,goc,0,{},phi_va_thoi_gian_giao_040,test
+u03825,sh dong goi hang de vo the nao,phi_va_thoi_gian_giao,khong_dau_viet_tat,0,{},phi_va_thoi_gian_giao_040,test
+u03826,shop dong goi hang de vo the nao,phi_va_thoi_gian_giao,khong_dau,0,{},phi_va_thoi_gian_giao_040,test
+u03830,Giao hàng có bảo hiểm hàng hóa không,phi_va_thoi_gian_giao,goc,0,{},phi_va_thoi_gian_giao_042,test
+u03831,ship co bao hiem hang hoa khong,phi_va_thoi_gian_giao,khong_dau_viet_tat,0,{},phi_va_thoi_gian_giao_042,test
+u03832,giao hang co bao hiem hang hoa khong,phi_va_thoi_gian_giao,khong_dau,0,{},phi_va_thoi_gian_giao_042,test
+u03842,Đặt bộ phát wifi giao về Phú Quốc hết bao nhiêu tiền ship,phi_va_thoi_gian_giao,goc,0,"{""ten_san_pham"": ""bộ phát wifi"", ""khu_vuc"": ""Phú Quốc""}",phi_va_thoi_gian_giao_046,test
+u03843,dat bo phat wifi giao ve phu quoc het bao nhieu tien ship,phi_va_thoi_gian_giao,khong_dau,0,"{""ten_san_pham"": ""bộ phát wifi"", ""khu_vuc"": ""Phú Quốc""}",phi_va_thoi_gian_giao_046,test
+u03847,Có thể hẹn giờ giao hàng lúc đặt đơn không,phi_va_thoi_gian_giao,goc,0,{},phi_va_thoi_gian_giao_048,test
+u03848,có thể hẹn h ship lúc đặt đơn không,phi_va_thoi_gian_giao,viet_tat,0,{},phi_va_thoi_gian_giao_048,test
+u03849,co the hen gio ship luc dat don ko,phi_va_thoi_gian_giao,khong_dau_viet_tat,0,{},phi_va_thoi_gian_giao_048,test
+u03862,Phí ship bao nhiêu,phi_va_thoi_gian_giao,goc,0,{},phi_va_thoi_gian_giao_053,test
+u03863,phi ship bao nhieu,phi_va_thoi_gian_giao,khong_dau,0,{},phi_va_thoi_gian_giao_053,test
+u03864,Ship bao nhiêu tiền,phi_va_thoi_gian_giao,goc,0,{},phi_va_thoi_gian_giao_054,test
+u03865,ship bao nhieu tien,phi_va_thoi_gian_giao,khong_dau,0,{},phi_va_thoi_gian_giao_054,test
+u03866,Tiền ship sao shop,phi_va_thoi_gian_giao,goc,0,{},phi_va_thoi_gian_giao_055,test
+u03867,tien ship sao shop,phi_va_thoi_gian_giao,khong_dau,0,{},phi_va_thoi_gian_giao_055,test
+u03868,tiền ship sao sh,phi_va_thoi_gian_giao,viet_tat,0,{},phi_va_thoi_gian_giao_055,test
+u03906,Có giao nhanh không,phi_va_thoi_gian_giao,goc,0,{},phi_va_thoi_gian_giao_071,test
+u03907,co giao nhanh khong,phi_va_thoi_gian_giao,khong_dau,0,{},phi_va_thoi_gian_giao_071,test
+u03908,có giao nhanh ko,phi_va_thoi_gian_giao,viet_tat,0,{},phi_va_thoi_gian_giao_071,test
+u03929,Thứ bảy có ship không,phi_va_thoi_gian_giao,goc,0,{},phi_va_thoi_gian_giao_079,test
+u03930,thu bay co ship khong,phi_va_thoi_gian_giao,khong_dau,0,{},phi_va_thoi_gian_giao_079,test
+u03931,thứ bảy có ship ko,phi_va_thoi_gian_giao,viet_tat,0,{},phi_va_thoi_gian_giao_079,test
+u03935,Tết có ship không shop,phi_va_thoi_gian_giao,goc,0,{},phi_va_thoi_gian_giao_081,test
+u03936,tet co ship khong shop,phi_va_thoi_gian_giao,khong_dau,0,{},phi_va_thoi_gian_giao_081,test
+u03937,tet co ship kh shop,phi_va_thoi_gian_giao,khong_dau_viet_tat,0,{},phi_va_thoi_gian_giao_081,test
+u03941,Giao bằng bên nào vậy,phi_va_thoi_gian_giao,goc,0,{},phi_va_thoi_gian_giao_083,test
+u03942,giao bang ben nao v,phi_va_thoi_gian_giao,khong_dau_viet_tat,0,{},phi_va_thoi_gian_giao_083,test
+u03943,giao bang ben nao vay,phi_va_thoi_gian_giao,khong_dau,0,{},phi_va_thoi_gian_giao_083,test
+u03953,Giao tận nhà không,phi_va_thoi_gian_giao,goc,0,{},phi_va_thoi_gian_giao_087,test
+u03954,giao tan nha hok,phi_va_thoi_gian_giao,khong_dau_viet_tat,0,{},phi_va_thoi_gian_giao_087,test
+u03955,giao tan nha khong,phi_va_thoi_gian_giao,khong_dau,0,{},phi_va_thoi_gian_giao_087,test
+u03956,Có giao tới nơi không hay ra bưu cục lấy,phi_va_thoi_gian_giao,goc,0,{},phi_va_thoi_gian_giao_088,test
+u03957,co giao toi noi hok hay ra buu cuc lay,phi_va_thoi_gian_giao,khong_dau_viet_tat,0,{},phi_va_thoi_gian_giao_088,test
+u03958,co giao toi noi khong hay ra buu cuc lay,phi_va_thoi_gian_giao,khong_dau,0,{},phi_va_thoi_gian_giao_088,test
+u03988,Gọi tổng đài cả chục lần không ai nghe máy,khieu_nai,goc,1,{},khieu_nai_006,test
+u03989,gọi tổng đài cả chục lần kh ai nghe máy,khieu_nai,viet_tat,1,{},khieu_nai_006,test
+u03990,goi tong dai ca chuc lan khong ai nghe may,khieu_nai,khong_dau,1,{},khieu_nai_006,test
+u04000,Mình phản ánh ba lần rồi mà không ai giải quyết,khieu_nai,goc,1,{},khieu_nai_010,test
+u04001,mik phan anh ba lan r ma khong ai giai quyet,khieu_nai,khong_dau_viet_tat,1,{},khieu_nai_010,test
+u04002,minh phan anh ba lan roi ma khong ai giai quyet,khieu_nai,khong_dau,1,{},khieu_nai_010,test
+u04012,"Shop làm việc tắc trách, đổ lỗi cho khách",khieu_nai,goc,1,{},khieu_nai_014,test
+u04013,shop làm việc tắc trách đổ lỗi cho khách,khieu_nai,chu_thuong,1,{},khieu_nai_014,test
+u04014,"sh lam viec tac trach, do loi cho khach",khieu_nai,khong_dau_viet_tat,1,{},khieu_nai_014,test
+u04073,"Tôi phản đối cách xử lý đơn DH40860040, quá vô trách nhiệm",khieu_nai,goc,1,"{""ma_don_hang"": ""DH40860040""}",khieu_nai_035,test
+u04074,"toi phan doi cach xu ly don DH40860040, qua vo trach nhiem",khieu_nai,khong_dau,1,"{""ma_don_hang"": ""DH40860040""}",khieu_nai_035,test
+u04075,tôi phản đối cách xử lý đơn DH40860040 quá vô trách nhiệm,khieu_nai,chu_thuong,1,"{""ma_don_hang"": ""DH40860040""}",khieu_nai_035,test
+u04086,Khiếu nại từ tuần trước đến giờ không ai phản hồi,khieu_nai,goc,1,{},khieu_nai_040,test
+u04087,khieu nai tu tuan truoc den gio khong ai phan hoi,khieu_nai,khong_dau,1,{},khieu_nai_040,test
+u04094,Bị tính tiền sai mà nhân viên còn cãi lại khách,khieu_nai,goc,1,{},khieu_nai_043,test
+u04095,bị tính tiền sai mà nv còn cãi lại khách,khieu_nai,viet_tat,1,{},khieu_nai_043,test
+u04096,bi tinh tien sai ma nhan vien con cai lai khach,khieu_nai,khong_dau,1,{},khieu_nai_043,test
+u04097,Ticket của tôi bị đóng trong khi chưa giải quyết gì,khieu_nai,goc,1,{},khieu_nai_044,test
+u04098,ticket cua toi bi dong trong khi chua giai quyet gi,khieu_nai,khong_dau,1,{},khieu_nai_044,test
+u04099,ticket của tôi bị đóng trong khi chưa giải quyết j,khieu_nai,viet_tat,1,{},khieu_nai_044,test
+u04100,"Cửa hàng làm ăn bố láo, tôi yêu cầu được trả lời thỏa đáng",khieu_nai,goc,1,{},khieu_nai_045,test
+u04101,"cua hang lam an bo lao, toi yeu cau duoc tra loi thoa dang",khieu_nai,khong_dau,1,{},khieu_nai_045,test
+u04102,"cửa hàng làm ăn bố láo, t yêu cầu được trả lời thỏa đáng",khieu_nai,viet_tat,1,{},khieu_nai_045,test
+u04112,Hứa đền bù rồi nuốt lời,khieu_nai,goc,1,{},khieu_nai_049,test
+u04113,hứa đền bù r nuốt lời,khieu_nai,viet_tat,1,{},khieu_nai_049,test
+u04114,hua den bu roi nuot loi,khieu_nai,khong_dau,1,{},khieu_nai_049,test
+u04115,Tôi muốn tố cáo nhân viên nhận tiền riêng của khách,khieu_nai,goc,1,{},khieu_nai_050,test
+u04116,toi muon to cao nv nhan tien rieng cua khach,khieu_nai,khong_dau_viet_tat,1,{},khieu_nai_050,test
+u04117,t muốn tố cáo nv nhận tiền riêng của khách,khieu_nai,viet_tat,1,{},khieu_nai_050,test
+u04127,Mình cần khiếu nại,khieu_nai,goc,1,{},khieu_nai_054,test
+u04128,mk can khieu nai,khieu_nai,khong_dau_viet_tat,1,{},khieu_nai_054,test
+u04129,minh can khieu nai,khieu_nai,khong_dau,1,{},khieu_nai_054,test
+u04141,Nhân viên thái độ,khieu_nai,goc,1,{},khieu_nai_059,test
+u04142,nhan vien thai do,khieu_nai,khong_dau,1,{},khieu_nai_059,test
+u04143,nv thái độ,khieu_nai,viet_tat,1,{},khieu_nai_059,test
+u04166,Tệ hết chỗ nói,khieu_nai,goc,1,{},khieu_nai_069,test
+u04167,te het cho noi,khieu_nai,khong_dau,1,{},khieu_nai_069,test
+u04168,Thất vọng quá,khieu_nai,goc,1,{},khieu_nai_070,test
+u04169,that vong wa,khieu_nai,khong_dau_viet_tat,1,{},khieu_nai_070,test
+u04170,that vong qua,khieu_nai,khong_dau,1,{},khieu_nai_070,test
+u04184,Bán hàng gian dối,khieu_nai,goc,1,{},khieu_nai_076,test
+u04185,ban hang gian doi,khieu_nai,khong_dau,1,{},khieu_nai_076,test
+u04193,Sẽ đánh giá 1 sao,khieu_nai,goc,1,{},khieu_nai_080,test
+u04194,se danh gia 1 sao,khieu_nai,khong_dau,1,{},khieu_nai_080,test
+u04195,Tôi sẽ báo công an,khieu_nai,goc,1,{},khieu_nai_081,test
+u04196,t se bao cong an,khieu_nai,khong_dau_viet_tat,1,{},khieu_nai_081,test
+u04197,t sẽ báo công an,khieu_nai,viet_tat,1,{},khieu_nai_081,test
+u04198,Mình sẽ kiện,khieu_nai,goc,1,{},khieu_nai_082,test
+u04199,mk se kien,khieu_nai,khong_dau_viet_tat,1,{},khieu_nai_082,test
+u04200,minh se kien,khieu_nai,khong_dau,1,{},khieu_nai_082,test
+u04212,Gọi không ai nghe,khieu_nai,goc,1,{},khieu_nai_087,test
+u04213,goi ko ai nghe,khieu_nai,khong_dau_viet_tat,1,{},khieu_nai_087,test
+u04214,goi khong ai nghe,khieu_nai,khong_dau,1,{},khieu_nai_087,test
+u04221,Mình không chấp nhận cách giải quyết này,khieu_nai,goc,1,{},khieu_nai_090,test
+u04222,mik kh chap nhan cach giai quyet nay,khieu_nai,khong_dau_viet_tat,1,{},khieu_nai_090,test
+u04223,mk k chấp nhận cách giải quyết này,khieu_nai,viet_tat,1,{},khieu_nai_090,test
+u04246,Cho mình gặp nhân viên,gap_nhan_vien,goc,0,{},gap_nhan_vien_001,test
+u04247,cho minh gap nhan vien,gap_nhan_vien,khong_dau,0,{},gap_nhan_vien_001,test
+u04248,cho mình gặp nv,gap_nhan_vien,viet_tat,0,{},gap_nhan_vien_001,test
+u04249,Mình muốn nói chuyện với người thật,gap_nhan_vien,goc,0,{},gap_nhan_vien_002,test
+u04250,mình mún nói chuyện với ng thật,gap_nhan_vien,viet_tat,0,{},gap_nhan_vien_002,test
+u04251,minh mun noi chuyen vs ng that,gap_nhan_vien,khong_dau_viet_tat,0,{},gap_nhan_vien_002,test
+u04257,Tôi không muốn nói chuyện với bot,gap_nhan_vien,goc,0,{},gap_nhan_vien_005,test
+u04258,toi khong muon noi chuyen voi bot,gap_nhan_vien,khong_dau,0,{},gap_nhan_vien_005,test
+u04259,t hok mún nói chuyện vs bot,gap_nhan_vien,viet_tat,0,{},gap_nhan_vien_005,test
+u04313,Yêu cầu chuyển cuộc trò chuyện cho nhân viên,gap_nhan_vien,goc,0,{},gap_nhan_vien_024,test
+u04314,yeu cau chuyen cuoc tro chuyen cho nhan vien,gap_nhan_vien,khong_dau,0,{},gap_nhan_vien_024,test
+u04315,yêu cầu chuyển cuộc trò chuyện cho nv,gap_nhan_vien,viet_tat,0,{},gap_nhan_vien_024,test
+u04319,Vui lòng cho tôi gặp nhân viên phụ trách,gap_nhan_vien,goc,0,{},gap_nhan_vien_026,test
+u04320,vui lòng cho t gặp nhân viên phụ trách,gap_nhan_vien,viet_tat,0,{},gap_nhan_vien_026,test
+u04321,vui long cho toi gap nhan vien phu trach,gap_nhan_vien,khong_dau,0,{},gap_nhan_vien_026,test
+u04322,Có thể nối máy với tổng đài viên không,gap_nhan_vien,goc,0,{},gap_nhan_vien_027,test
+u04323,co the noi may voi tong dai vien khong,gap_nhan_vien,khong_dau,0,{},gap_nhan_vien_027,test
+u04324,co the noi may vs tong dai vien hok,gap_nhan_vien,khong_dau_viet_tat,0,{},gap_nhan_vien_027,test
+u04328,"Bạn là bot hay người vậy, mình cần gặp người",gap_nhan_vien,goc,0,{},gap_nhan_vien_029,test
+u04329,"b la bot hay ng z, minh can gap ng",gap_nhan_vien,khong_dau_viet_tat,0,{},gap_nhan_vien_029,test
+u04330,bạn là bot hay người vậy mình cần gặp người,gap_nhan_vien,chu_thuong,0,{},gap_nhan_vien_029,test
+u04331,"Shop gọi lại cho mình được không, số 0590124241",gap_nhan_vien,goc,0,"{""so_dien_thoai"": ""0590124241""}",gap_nhan_vien_030,test
+u04332,shop gọi lại cho mình được không số 0590124241,gap_nhan_vien,chu_thuong,0,"{""so_dien_thoai"": ""0590124241""}",gap_nhan_vien_030,test
+u04333,"shop goi lai cho minh duoc khong, so 0590124241",gap_nhan_vien,khong_dau,0,"{""so_dien_thoai"": ""0590124241""}",gap_nhan_vien_030,test
+u04337,Cho xin email bộ phận hỗ trợ,gap_nhan_vien,goc,0,{},gap_nhan_vien_032,test
+u04338,cho xin email bo phan ho tro,gap_nhan_vien,khong_dau,0,{},gap_nhan_vien_032,test
+u04348,Liên hệ nhân viên bằng cách nào nhanh nhất,gap_nhan_vien,goc,0,{},gap_nhan_vien_036,test
+u04349,lien he nhan vien bang cach nao nhanh nhat,gap_nhan_vien,khong_dau,0,{},gap_nhan_vien_036,test
+u04350,liên hệ nv bằng cách nào nhanh nhất,gap_nhan_vien,viet_tat,0,{},gap_nhan_vien_036,test
+u04357,Kênh nào để chat với nhân viên thật,gap_nhan_vien,goc,0,{},gap_nhan_vien_039,test
+u04358,kênh nào để chat vs nv thật,gap_nhan_vien,viet_tat,0,{},gap_nhan_vien_039,test
+u04359,kenh nao de chat voi nhan vien that,gap_nhan_vien,khong_dau,0,{},gap_nhan_vien_039,test
+u04406,Người thật đâu,gap_nhan_vien,goc,0,{},gap_nhan_vien_056,test
+u04407,nguoi that dau,gap_nhan_vien,khong_dau,0,{},gap_nhan_vien_056,test
+u04427,Chuyển cho nhân viên đi,gap_nhan_vien,goc,0,{},gap_nhan_vien_064,test
+u04428,chuyen cho nv di,gap_nhan_vien,khong_dau_viet_tat,0,{},gap_nhan_vien_064,test
+u04429,chuyen cho nhan vien di,gap_nhan_vien,khong_dau,0,{},gap_nhan_vien_064,test
+u04433,Kết nối nhân viên,gap_nhan_vien,goc,0,{},gap_nhan_vien_066,test
+u04434,ket noi nhan vien,gap_nhan_vien,khong_dau,0,{},gap_nhan_vien_066,test
+u04447,Gọi cho shop số nào,gap_nhan_vien,goc,0,{},gap_nhan_vien_072,test
+u04448,goi cho shop so nao,gap_nhan_vien,khong_dau,0,{},gap_nhan_vien_072,test
+u04463,Gọi lại cho mình nhé,gap_nhan_vien,goc,0,{},gap_nhan_vien_078,test
+u04464,gọi lại cho mik nhé,gap_nhan_vien,viet_tat,0,{},gap_nhan_vien_078,test
+u04465,goi lai cho minh nhe,gap_nhan_vien,khong_dau,0,{},gap_nhan_vien_078,test
+u04466,Gọi mình số 0540859795,gap_nhan_vien,goc,0,"{""so_dien_thoai"": ""0540859795""}",gap_nhan_vien_079,test
+u04467,gọi mk số 0540859795,gap_nhan_vien,viet_tat,0,"{""so_dien_thoai"": ""0540859795""}",gap_nhan_vien_079,test
+u04468,goi minh so 0540859795,gap_nhan_vien,khong_dau,0,"{""so_dien_thoai"": ""0540859795""}",gap_nhan_vien_079,test
+u04478,Mình cần trao đổi trực tiếp,gap_nhan_vien,goc,0,{},gap_nhan_vien_083,test
+u04479,mik can trao doi truc tiep,gap_nhan_vien,khong_dau_viet_tat,0,{},gap_nhan_vien_083,test
+u04480,minh can trao doi truc tiep,gap_nhan_vien,khong_dau,0,{},gap_nhan_vien_083,test
+u04519,Cho mình xin địa chỉ chi nhánh gần nhất,thong_tin_cua_hang,goc,0,{},thong_tin_cua_hang_009,test
+u04520,cho minh xin dia chi chi nhanh gan nhat,thong_tin_cua_hang,khong_dau,0,{},thong_tin_cua_hang_009,test
+u04541,Fanpage của shop tên gì,thong_tin_cua_hang,goc,0,{},thong_tin_cua_hang_017,test
+u04542,fanpage của shop tên j,thong_tin_cua_hang,viet_tat,0,{},thong_tin_cua_hang_017,test
+u04543,fanpage cua shop ten gi,thong_tin_cua_hang,khong_dau,0,{},thong_tin_cua_hang_017,test
+u04550,Cửa hàng mở tới mấy giờ tối,thong_tin_cua_hang,goc,0,{},thong_tin_cua_hang_020,test
+u04551,cua hang mo toi may gio toi,thong_tin_cua_hang,khong_dau,0,{},thong_tin_cua_hang_020,test
+u04552,cua hang mo toi may h toi,thong_tin_cua_hang,khong_dau_viet_tat,0,{},thong_tin_cua_hang_020,test
+u04562,Cho mình xin link bản đồ tới cửa hàng,thong_tin_cua_hang,goc,0,{},thong_tin_cua_hang_024,test
+u04563,cho mk xin link bản đồ tới cửa hàng,thong_tin_cua_hang,viet_tat,0,{},thong_tin_cua_hang_024,test
+u04564,cho mk xin link ban do toi cua hang,thong_tin_cua_hang,khong_dau_viet_tat,0,{},thong_tin_cua_hang_024,test
+u04565,Shop là đại lý chính thức của hãng nào,thong_tin_cua_hang,goc,0,{},thong_tin_cua_hang_025,test
+u04566,shop la dai ly chinh thuc cua hang nao,thong_tin_cua_hang,khong_dau,0,{},thong_tin_cua_hang_025,test
+u04567,sh la dai ly chinh thuc cua hang nao,thong_tin_cua_hang,khong_dau_viet_tat,0,{},thong_tin_cua_hang_025,test
+u04568,Cửa hàng ở Quảng Ngãi nằm trên đường nào,thong_tin_cua_hang,goc,0,"{""khu_vuc"": ""Quảng Ngãi""}",thong_tin_cua_hang_026,test
+u04569,cua hang o quang ngai nam tren duong nao,thong_tin_cua_hang,khong_dau,0,"{""khu_vuc"": ""Quảng Ngãi""}",thong_tin_cua_hang_026,test
+u04570,Mình tới cửa hàng thì có được trải nghiệm thử sản phẩm không,thong_tin_cua_hang,goc,0,{},thong_tin_cua_hang_027,test
+u04571,minh toi cua hang thi co duoc trai nghiem thu san pham khong,thong_tin_cua_hang,khong_dau,0,{},thong_tin_cua_hang_027,test
+u04572,mk toi cua hang thi co dc trai nghiem thu san pham hok,thong_tin_cua_hang,khong_dau_viet_tat,0,{},thong_tin_cua_hang_027,test
+u04579,Shop có xuất hiện trên sàn thương mại điện tử nào không,thong_tin_cua_hang,goc,0,{},thong_tin_cua_hang_030,test
+u04580,shop co xuat hien tren san thuong mai dien tu nao khong,thong_tin_cua_hang,khong_dau,0,{},thong_tin_cua_hang_030,test
+u04581,shop có xuất hiện trên sàn thương mại điện tử nào hok,thong_tin_cua_hang,viet_tat,0,{},thong_tin_cua_hang_030,test
+u04587,Công ty chủ quản của shop tên gì,thong_tin_cua_hang,goc,0,{},thong_tin_cua_hang_033,test
+u04588,công ty chủ quản của sh tên j,thong_tin_cua_hang,viet_tat,0,{},thong_tin_cua_hang_033,test
+u04589,cong ty chu quan cua shop ten gi,thong_tin_cua_hang,khong_dau,0,{},thong_tin_cua_hang_033,test
+u04596,Shop có showroom không,thong_tin_cua_hang,goc,0,{},thong_tin_cua_hang_036,test
+u04597,shop co showroom khong,thong_tin_cua_hang,khong_dau,0,{},thong_tin_cua_hang_036,test
+u04598,sh co showroom ko,thong_tin_cua_hang,khong_dau_viet_tat,0,{},thong_tin_cua_hang_036,test
+u04601,Mình tìm trên bản đồ không thấy cửa hàng,thong_tin_cua_hang,goc,0,{},thong_tin_cua_hang_038,test
+u04602,mk tìm trên bản đồ k thấy cửa hàng,thong_tin_cua_hang,viet_tat,0,{},thong_tin_cua_hang_038,test
+u04603,mk tim tren ban do k thay cua hang,thong_tin_cua_hang,khong_dau_viet_tat,0,{},thong_tin_cua_hang_038,test
+u04607,Cửa hàng có nhân viên tư vấn tại chỗ không,thong_tin_cua_hang,goc,0,{},thong_tin_cua_hang_040,test
+u04608,cua hang co nv tu van tai cho k,thong_tin_cua_hang,khong_dau_viet_tat,0,{},thong_tin_cua_hang_040,test
+u04609,cửa hàng có nv tư vấn tại chỗ kh,thong_tin_cua_hang,viet_tat,0,{},thong_tin_cua_hang_040,test
+u04619,Cửa hàng chính của shop nằm ở thành phố nào,thong_tin_cua_hang,goc,0,{},thong_tin_cua_hang_044,test
+u04620,cua hang chinh cua shop nam o thanh pho nao,thong_tin_cua_hang,khong_dau,0,{},thong_tin_cua_hang_044,test
+u04621,cua hang chinh cua sh nam o thanh pho nao,thong_tin_cua_hang,khong_dau_viet_tat,0,{},thong_tin_cua_hang_044,test
+u04644,Ở Đà Lạt có cửa hàng không,thong_tin_cua_hang,goc,0,"{""khu_vuc"": ""Đà Lạt""}",thong_tin_cua_hang_053,test
+u04645,ở đà lạt có cửa hàng k,thong_tin_cua_hang,viet_tat,0,"{""khu_vuc"": ""Đà Lạt""}",thong_tin_cua_hang_053,test
+u04646,o da lat co cua hang khong,thong_tin_cua_hang,khong_dau,0,"{""khu_vuc"": ""Đà Lạt""}",thong_tin_cua_hang_053,test
+u04666,Shop làm việc tới mấy giờ,thong_tin_cua_hang,goc,0,{},thong_tin_cua_hang_061,test
+u04667,shop lam viec toi may gio,thong_tin_cua_hang,khong_dau,0,{},thong_tin_cua_hang_061,test
+u04668,sh lam viec toi may h,thong_tin_cua_hang,khong_dau_viet_tat,0,{},thong_tin_cua_hang_061,test
+u04669,Mở cửa tới mấy giờ,thong_tin_cua_hang,goc,0,{},thong_tin_cua_hang_062,test
+u04670,mo cua toi may gio,thong_tin_cua_hang,khong_dau,0,{},thong_tin_cua_hang_062,test
+u04671,mở cửa tới mấy h,thong_tin_cua_hang,viet_tat,0,{},thong_tin_cua_hang_062,test
+u04672,Hôm nay shop có mở cửa không,thong_tin_cua_hang,goc,0,{},thong_tin_cua_hang_063,test
+u04673,hom nay shop co mo cua khong,thong_tin_cua_hang,khong_dau,0,{},thong_tin_cua_hang_063,test
+u04674,hnay shop co mo cua kh,thong_tin_cua_hang,khong_dau_viet_tat,0,{},thong_tin_cua_hang_063,test
+u04713,Shop có trên Shopee không,thong_tin_cua_hang,goc,0,{},thong_tin_cua_hang_077,test
+u04714,sh có trên shopee không,thong_tin_cua_hang,viet_tat,0,{},thong_tin_cua_hang_077,test
+u04715,shop co tren shopee khong,thong_tin_cua_hang,khong_dau,0,{},thong_tin_cua_hang_077,test
+u04769,Mình muốn gửi CV ứng tuyển,ngoai_pham_vi,goc,0,{},ngoai_pham_vi_009,test
+u04770,minh muon gui cv ung tuyen,ngoai_pham_vi,khong_dau,0,{},ngoai_pham_vi_009,test
+u04771,minh mun gui cv ung tuyen,ngoai_pham_vi,khong_dau_viet_tat,0,{},ngoai_pham_vi_009,test
+u04783,Shop có bán quần áo không,ngoai_pham_vi,goc,0,{},ngoai_pham_vi_014,test
+u04784,sh co ban quan ao khong,ngoai_pham_vi,khong_dau_viet_tat,0,{},ngoai_pham_vi_014,test
+u04785,shop co ban quan ao khong,ngoai_pham_vi,khong_dau,0,{},ngoai_pham_vi_014,test
+u04799,Viết giúp mình bài văn tả con mèo,ngoai_pham_vi,goc,0,{},ngoai_pham_vi_020,test
+u04800,viết giúp mik bài văn tả con mèo,ngoai_pham_vi,viet_tat,0,{},ngoai_pham_vi_020,test
+u04801,viet giup mik bai van ta con meo,ngoai_pham_vi,khong_dau_viet_tat,0,{},ngoai_pham_vi_020,test
+u04814,Có nhận sửa xe máy không,ngoai_pham_vi,goc,0,{},ngoai_pham_vi_025,test
+u04815,có nhận sửa xe máy hok,ngoai_pham_vi,viet_tat,0,{},ngoai_pham_vi_025,test
+u04816,co nhan sua xe may hok,ngoai_pham_vi,khong_dau_viet_tat,0,{},ngoai_pham_vi_025,test
+u04829,Tư vấn giúp mình cách giảm cân,ngoai_pham_vi,goc,0,{},ngoai_pham_vi_030,test
+u04830,tu van giup minh cach giam can,ngoai_pham_vi,khong_dau,0,{},ngoai_pham_vi_030,test
+u04831,tư vấn giúp mk cách giảm cân,ngoai_pham_vi,viet_tat,0,{},ngoai_pham_vi_030,test
+u04832,Bạn thông minh ghê,ngoai_pham_vi,goc,0,{},ngoai_pham_vi_031,test
+u04833,ban thong minh ghe,ngoai_pham_vi,khong_dau,0,{},ngoai_pham_vi_031,test
+u04834,Asdfgh,ngoai_pham_vi,goc,0,{},ngoai_pham_vi_032,test
+u04838,Xổ số hôm nay về bao nhiêu,ngoai_pham_vi,goc,0,{},ngoai_pham_vi_034,test
+u04839,xo so hnay ve bao nhieu,ngoai_pham_vi,khong_dau_viet_tat,0,{},ngoai_pham_vi_034,test
+u04840,xo so hom nay ve bao nhieu,ngoai_pham_vi,khong_dau,0,{},ngoai_pham_vi_034,test
+u04855,Bạn có biết nấu phở không,ngoai_pham_vi,goc,0,{},ngoai_pham_vi_040,test
+u04856,b co bit nau pho ko,ngoai_pham_vi,khong_dau_viet_tat,0,{},ngoai_pham_vi_040,test
+u04857,bạn có bít nấu phở hok,ngoai_pham_vi,viet_tat,0,{},ngoai_pham_vi_040,test
+u04864,Giải giúp mình bài toán lớp 5,ngoai_pham_vi,goc,0,{},ngoai_pham_vi_043,test
+u04865,giai giup minh bai toan lop 5,ngoai_pham_vi,khong_dau,0,{},ngoai_pham_vi_043,test
+u04873,Shop có bán sim số đẹp không,ngoai_pham_vi,goc,0,{},ngoai_pham_vi_047,test
+u04874,sh có bán sim số đẹp kh,ngoai_pham_vi,viet_tat,0,{},ngoai_pham_vi_047,test
+u04875,shop co ban sim so dep khong,ngoai_pham_vi,khong_dau,0,{},ngoai_pham_vi_047,test
+u04888,Mình muốn mua bảo hiểm xe,ngoai_pham_vi,goc,0,{},ngoai_pham_vi_053,test
+u04889,minh muon mua bao hiem xe,ngoai_pham_vi,khong_dau,0,{},ngoai_pham_vi_053,test
+u04890,Kkk,ngoai_pham_vi,goc,0,{},ngoai_pham_vi_054,test
+u04902,Bạn là nam hay nữ,ngoai_pham_vi,goc,0,{},ngoai_pham_vi_059,test
+u04903,b la nam hay nu,ngoai_pham_vi,khong_dau_viet_tat,0,{},ngoai_pham_vi_059,test
+u04904,ban la nam hay nu,ngoai_pham_vi,khong_dau,0,{},ngoai_pham_vi_059,test
+u04924,Bạn biết hát không,ngoai_pham_vi,goc,0,{},ngoai_pham_vi_067,test
+u04925,ban biet hat khong,ngoai_pham_vi,khong_dau,0,{},ngoai_pham_vi_067,test
+u04926,bạn biết hát ko,ngoai_pham_vi,viet_tat,0,{},ngoai_pham_vi_067,test
+u04930,Hôm nay nóng ghê,ngoai_pham_vi,goc,0,{},ngoai_pham_vi_069,test
+u04931,hnay nong ghe,ngoai_pham_vi,khong_dau_viet_tat,0,{},ngoai_pham_vi_069,test
+u04932,hom nay nong ghe,ngoai_pham_vi,khong_dau,0,{},ngoai_pham_vi_069,test
+u04936,Giá xăng hôm nay,ngoai_pham_vi,goc,0,{},ngoai_pham_vi_071,test
+u04937,giá xăng hnay,ngoai_pham_vi,viet_tat,0,{},ngoai_pham_vi_071,test
+u04938,gia xang hom nay,ngoai_pham_vi,khong_dau,0,{},ngoai_pham_vi_071,test
+u04941,Kết quả bóng đá,ngoai_pham_vi,goc,0,{},ngoai_pham_vi_073,test
+u04942,ket qua bong da,ngoai_pham_vi,khong_dau,0,{},ngoai_pham_vi_073,test
+u04949,2 nhân 5 bằng mấy,ngoai_pham_vi,goc,0,{},ngoai_pham_vi_076,test
+u04950,2 nhan 5 bang may,ngoai_pham_vi,khong_dau,0,{},ngoai_pham_vi_076,test
+u04987,Shop có bán mỹ phẩm không,ngoai_pham_vi,goc,0,{},ngoai_pham_vi_089,test
+u04988,shop co ban my pham khong,ngoai_pham_vi,khong_dau,0,{},ngoai_pham_vi_089,test
+u04989,sh có bán mỹ phẩm không,ngoai_pham_vi,viet_tat,0,{},ngoai_pham_vi_089,test
+u05012,Hả,ngoai_pham_vi,goc,0,{},ngoai_pham_vi_099,test
+u05013,ha,ngoai_pham_vi,khong_dau,0,{},ngoai_pham_vi_099,test
