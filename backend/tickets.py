@@ -75,6 +75,7 @@ def add_turn(
     needs_staff: bool = False,
     attachment: tuple[str, str, bytes] | None = None,
     escalation_reason: str | None = None,
+    notify_staff: bool = True,
 ) -> dict:
     """
     Ghi một lượt của khách (và câu trả lời của bot, nếu có) vào cuộc trò chuyện.
@@ -82,6 +83,8 @@ def add_turn(
     needs_staff: lượt này cần nhân viên (khách yêu cầu, câu hỏi nhạy cảm, hoặc có ảnh).
     attachment: (tên file, content type, dữ liệu) của ảnh gửi kèm tin của khách.
     escalation_reason: lý do chuyển nhân viên, hiện cho nhân viên ở đầu cuộc trò chuyện.
+    notify_staff: False khi bot đã tự trả lời xong (tra đơn lúc nhân viên đang xử lý): lượt này không làm
+    cuộc trò chuyện hiện "chưa đọc", vì nhân viên không cần làm gì.
     Trả về trạng thái mới và các tin vừa ghi, để giao diện hiển thị ngay.
     """
     with connect() as conn:
@@ -114,7 +117,7 @@ def add_turn(
             # Mở lại sau khi đóng: bot trả lời lại từ đầu
             " bot_paused = CASE WHEN status = 'closed' THEN false ELSE bot_paused END "
             "WHERE id = %s",
-            (status, status == "open", escalation_reason if needs_staff else None, ticket_id),
+            (status, status == "open" and notify_staff, escalation_reason if needs_staff else None, ticket_id),
         )
         return {
             "ticket_id": ticket_id,

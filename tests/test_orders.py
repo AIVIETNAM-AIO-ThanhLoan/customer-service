@@ -269,3 +269,92 @@ def test_the_answer_is_part_of_the_conversation_history(customer):
 def test_order_answers_do_not_leak_private_details(customer):
     text = chat(customer, "đơn DH10000004 đâu rồi")["messages"][1]["text"]
     assert "0901000004" not in text and "090xxxxxxx" not in text and "99.000" not in text
+
+
+# ---------- Tra đơn khi nhân viên đang xử lý ----------
+
+@pytest.fixture
+def handled_by_staff(customer, staff):
+    """Khách đã được chuyển cho nhân viên và nhân viên đã trả lời: bot đang tạm dừng; nhân viên đã đọc."""
+    chat(customer, "tôi muốn gặp nhân viên")
+    ticket = ticket_of(customer, staff)
+    staff.post(f"/api/staff/tickets/{ticket['id']}/reply", json={"text": "Mình hỗ trợ bạn đây"})
+    staff.post(f"/api/staff/tickets/{ticket['id']}/read")
+    assert ticket_of(customer, staff)["bot_paused"] is True
+    return ticket["id"]
+
+
+def state(customer, staff):
+    t = ticket_of(customer, staff)
+    return t["status"], t["bot_paused"], t["staff_unread"], [m["sender"] for m in t["messages"]]
+
+
+def test_bot_answers_an_order_lookup_while_staff_is_handling(customer, staff, handled_by_staff, fake_orders):
+    res = chat(customer, "à còn đơn DH10000001 đang ở đâu vậy")
+    assert res["source"] == "ORDER_LOOKUP" and res["status"] == "open"
+    assert [m["sender"] for m in res["messages"]] == ["customer", "bot"]
+    assert "đang trên đường giao đến Hà Nội" in res["messages"][1]["text"]
+    assert fake_orders.calls == ["DH10000001"]
+
+    status, paused, unread, senders = state(customer, staff)
+    assert (status, paused) == ("open", True)  # nhân viên vẫn đang xử lý, bot không tiếp quản
+    assert unread is False  # bot đã trả lời xong nên không gọi nhân viên
+    assert senders[-2:] == ["customer", "bot"]  # nhân viên vẫn thấy cả hai tin trong hội thoại
+
+
+def test_tracking_code_is_answered_during_handoff_too(customer, handled_by_staff):
+    res = chat(customer, "mã vận đơn ROBOT3044 thì sao")
+    assert res["source"] == "ORDER_LOOKUP" and "DH10000001" in res["messages"][1]["text"]
+
+
+def test_other_messages_still_go_only_to_staff(customer, staff, handled_by_staff, monkeypatch):
+    from src.llm import LLMClient
+
+    # Không có mã đơn thì không tốn lần gọi LLM nào
+    monkeypatch.setattr(LLMClient, "complete", lambda *a, **k: (_ for _ in ()).throw(AssertionError("không được gọi LLM")))
+    for text in ("dạ cảm ơn bạn", "phí ship bao nhiêu", "ok bạn"):
+        res = chat(customer, text)
+        assert res["source"] == "STAFF_HANDOFF" and [m["sender"] for m in res["messages"]] == ["customer"]
+    assert state(customer, staff)[2] is True  # tin gửi cho nhân viên thì báo chưa đọc
+
+
+@pytest.mark.parametrize(
+    "message",
+    ["tôi muốn gặp nhân viên về đơn DH10000001", "tôi muốn khiếu nại đơn DH10000002"],
+)
+def test_asking_for_a_person_or_complaining_is_left_to_staff(customer, staff, handled_by_staff, fake_orders, message):
+    res = chat(customer, message)
+    assert res["source"] == "STAFF_HANDOFF" and [m["sender"] for m in res["messages"]] == ["customer"]
+    assert fake_orders.calls == [] and state(customer, staff)[2] is True
+
+
+def test_unknown_order_is_left_to_staff(customer, staff, handled_by_staff, fake_orders):
+    res = chat(customer, "đơn DH99999999 đâu")
+    assert res["source"] == "STAFF_HANDOFF" and [m["sender"] for m in res["messages"]] == ["customer"]
+    assert fake_orders.calls == ["DH99999999"] and state(customer, staff)[2] is True
+
+
+def test_order_system_failure_is_left_to_staff_without_a_new_escalation(customer, staff, handled_by_staff):
+    res = chat(customer, f"đơn {FakeOrders.FAIL_ORDER} đâu")
+    assert res["source"] == "STAFF_HANDOFF" and [m["sender"] for m in res["messages"]] == ["customer"]
+    assert state(customer, staff)[:2] == ("open", True) and state(customer, staff)[2] is True
+
+
+def test_personal_data_next_to_a_code_is_left_to_staff(customer, staff, handled_by_staff, fake_orders):
+    res = chat(customer, "đơn DH10000001, gọi tôi số 090 123 4567")
+    assert res["source"] == "STAFF_HANDOFF" and fake_orders.calls == []
+
+
+def test_handoff_lookups_are_logged_separately_from_normal_ones(customer, handled_by_staff):
+    from tests.test_engine import log_rows
+
+    chat(customer, "đơn DH10000001 đang ở đâu")
+    routes = [r["route"] for r in log_rows()]
+    assert routes[-1] == "order_lookup_handoff"
+    assert "order_lookup" not in routes
+
+
+def test_bot_takes_over_again_after_the_conversation_is_closed(customer, staff, handled_by_staff):
+    staff.post(f"/api/staff/tickets/{handled_by_staff}/close")
+    res = chat(customer, "phí ship bao nhiêu")
+    assert res["source"] == "INTERNAL_DB"  # đóng rồi thì bot trả lời mọi thứ như thường
