@@ -216,6 +216,7 @@ export default function Customer() {
               m.id ? (
                 <div key={m.id} className={`cs-bubble ${BUBBLE_CLASS[m.sender]}`}>
                   {m.sender === "staff" && <span className="cs-label">Nhân viên</span>}
+                  {m.sender === "bot" && <span className="cs-label">Trợ lý tự động</span>}
                   {m.attachments.map((a) => (
                     <img key={a.id} className="cs-img" src={customerAttachmentUrl(a.id)} alt={a.filename} />
                   ))}

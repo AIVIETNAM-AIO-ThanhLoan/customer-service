@@ -107,10 +107,30 @@ class ChatbotEngine:
         # LLM lỗi: không có kết quả để dựa vào nên nhận ra bằng từ khóa
         return route.kind == ERROR and bool(HUMAN_REQUEST.search(fold_vi(query)))
 
-    def _answer_order(self, turn: _Turn, route: Route) -> dict | None:
+    def answer_order_during_handoff(
+        self, query: str, history: list[dict] | None = None, customer_id: int | None = None
+    ) -> dict | None:
+        """
+        Lúc nhân viên đang xử lý, bot vẫn tự trả lời việc nó làm chắc chắn đúng: tra đơn bằng mã đơn hoặc mã
+        vận đơn. Mọi việc khác trả None, tin chỉ đi tới nhân viên.
+
+        Thận trọng hơn luồng thường: chỉ trả lời khi tìm thấy đơn. Không có đơn, hệ thống đơn hàng lỗi,
+        khách đòi gặp người hoặc khiếu nại, hay tin có dữ liệu cá nhân thì để nhân viên xử lý.
+        """
+        if not (ORDER_CODE.search(query) or TRACKING_CODE.search(query)):
+            return None  # không có mã thì không tốn một lần gọi LLM
+        if check_risk(query):
+            return None
+        turn = _Turn(query, time.time(), customer_id)
+        route = self.faq_router.route(query, history)  # để biết khách có đang đòi gặp người hay khiếu nại không
+        return self._answer_order(turn, route, handoff=True)
+
+    def _answer_order(self, turn: _Turn, route: Route, handoff: bool = False) -> dict | None:
         """
         Tra đơn khi tin có mã đơn (DH + 8 chữ số) hoặc mã vận đơn (tên hàng + 4 chữ số). Trả về None khi
         không phải việc của tra đơn, để luồng thường xử lý tiếp.
+
+        handoff=True (nhân viên đang xử lý): chỉ trả lời khi tìm thấy đơn; mọi trường hợp khác trả None.
 
         - Khách đòi gặp người hoặc khiếu nại: None, router sẽ chuyển nhân viên.
         - Hệ thống đơn hàng lỗi: với mã đơn thì chuyển nhân viên tra giúp (không báo lỗi kỹ thuật cho khách).
@@ -129,7 +149,7 @@ class ChatbotEngine:
         try:
             order = self.orders.get_by_code(code) if by_code else self.orders.get_by_tracking(code)
         except OrderLookupError as err:
-            if not by_code:
+            if not by_code or handoff:
                 return None
             return self._escalate(
                 turn,
@@ -142,7 +162,7 @@ class ChatbotEngine:
             )
 
         if order is None:
-            if not by_code:
+            if not by_code or handoff:
                 return None
             return self._finish(
                 turn,
@@ -152,7 +172,11 @@ class ChatbotEngine:
                 router_error=router_error,
             )
         return self._finish(
-            turn, "ORDER_LOOKUP", describe_order(order), route="order_lookup", router_error=router_error
+            turn,
+            "ORDER_LOOKUP",
+            describe_order(order),
+            route="order_lookup_handoff" if handoff else "order_lookup",
+            router_error=router_error,
         )
 
     def _fallback(self, turn: _Turn, router_error: str) -> dict:

@@ -103,7 +103,19 @@ def _log(query: str, source: str, response: str, start: float, customer_id: int)
 def chat(body: ChatIn, customer: dict = Depends(require_customer)):
     start = time.time()
     if tickets.is_bot_paused(customer["id"]):
-        # Nhân viên đang xử lý: tin chỉ đi tới nhân viên, bot không trả lời
+        # Nhân viên đang xử lý. Bot chỉ chen vào để tra đơn (việc nó làm chắc chắn đúng, giảm việc cho nhân viên);
+        # lượt đó không báo "chưa đọc" vì nhân viên không cần làm gì. Mọi tin khác chỉ đi tới nhân viên.
+        answer = app.state.engine.answer_order_during_handoff(
+            body.message,
+            history=tickets.recent_history(customer["id"]),
+            customer_id=customer["id"],
+        )
+        if answer is not None:
+            turn = tickets.add_turn(
+                customer["id"], body.message, bot_text=answer["response"], notify_staff=False
+            )
+            return ChatOut(source=answer["source"], status=turn["status"], messages=turn["messages"])
+
         turn = tickets.add_turn(customer["id"], body.message)
         _log(body.message, HANDOFF, "", start, customer["id"])
         return ChatOut(source=HANDOFF, status=turn["status"], messages=turn["messages"])
