@@ -15,6 +15,9 @@ from src.db import connect
 
 _MESSAGE_COLUMNS = "id, sender, text, created_at"
 
+# Hai tin cùng nội dung của nhân viên trong khoảng này là gửi trùng chứ không phải hai lần trả lời
+DUPLICATE_WINDOW_SECONDS = 3
+
 
 def _with_attachments(conn, messages: list[dict]) -> list[dict]:
     """Gắn danh sách ảnh (chỉ thông tin, không kèm dữ liệu) vào từng tin nhắn."""
@@ -280,7 +283,16 @@ def add_staff_reply(ticket_id: int, text: str) -> bool:
         )
         if cur.rowcount == 0:
             return False
-        _insert_message(conn, ticket_id, "staff", text)
+        # Gửi trùng (bấm đúp, hai tab, mạng chập chờn gửi lại): cùng nội dung của nhân viên trong vài giây trước
+        # thì bỏ qua. UPDATE ở trên đã khóa dòng ticket nên hai yêu cầu đồng thời được xử lý lần lượt, yêu cầu
+        # sau thấy tin của yêu cầu trước.
+        duplicate = conn.execute(
+            "SELECT 1 FROM ticket_messages WHERE ticket_id = %s AND sender = 'staff' AND text = %s "
+            "AND created_at > now() - make_interval(secs => %s) LIMIT 1",
+            (ticket_id, text, DUPLICATE_WINDOW_SECONDS),
+        ).fetchone()
+        if duplicate is None:
+            _insert_message(conn, ticket_id, "staff", text)
         return True
 
 

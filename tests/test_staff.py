@@ -177,3 +177,58 @@ def test_customer_starts_fresh_after_conversation_is_deleted(customer, staff):
     res = customer.post("/api/chat", json={"message": "phí ship bao nhiêu"}).json()
     assert [m["sender"] for m in res["messages"]] == ["customer", "bot"]
     assert ticket_of(customer, staff)["id"] != ticket["id"]
+
+
+# ---------- Gửi trùng ----------
+
+def reply_texts(client, staff):
+    return [m["text"] for m in ticket_of(client, staff)["messages"] if m["sender"] == "staff"]
+
+
+def test_identical_reply_within_seconds_is_stored_once(customer, staff):
+    customer.post("/api/chat", json={"message": "tôi muốn gặp nhân viên"})
+    tid = ticket_of(customer, staff)["id"]
+
+    for _ in range(3):
+        assert staff.post(f"/api/staff/tickets/{tid}/reply", json={"text": "bạn cần gửi lại"}).status_code == 200
+    assert reply_texts(customer, staff) == ["bạn cần gửi lại"]
+
+    # Nội dung khác thì vẫn là tin mới
+    staff.post(f"/api/staff/tickets/{tid}/reply", json={"text": "cảm ơn bạn"})
+    assert reply_texts(customer, staff) == ["bạn cần gửi lại", "cảm ơn bạn"]
+
+
+def test_concurrent_identical_replies_are_stored_once(customer, staff, app):
+    from concurrent.futures import ThreadPoolExecutor
+
+    from fastapi.testclient import TestClient
+
+    from tests.conftest import STAFF_HEADERS
+
+    customer.post("/api/chat", json={"message": "tôi muốn gặp nhân viên"})
+    tid = ticket_of(customer, staff)["id"]
+
+    def reply(_):
+        return TestClient(app, headers=STAFF_HEADERS).post(
+            f"/api/staff/tickets/{tid}/reply", json={"text": "mã đơn hàng của bạn đang sai"}
+        ).status_code
+
+    # Đúng tình huống đã xảy ra: hai yêu cầu cách nhau chưa tới 1 mili giây
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        assert list(pool.map(reply, range(6))) == [200] * 6
+    assert reply_texts(customer, staff) == ["mã đơn hàng của bạn đang sai"]
+
+
+def test_same_text_after_the_window_is_a_new_reply(customer, staff):
+    import psycopg
+
+    from src.config import settings
+
+    customer.post("/api/chat", json={"message": "tôi muốn gặp nhân viên"})
+    tid = ticket_of(customer, staff)["id"]
+    staff.post(f"/api/staff/tickets/{tid}/reply", json={"text": "vâng ạ"})
+    with psycopg.connect(settings.database_url) as conn:
+        conn.execute("UPDATE ticket_messages SET created_at = created_at - interval '10 seconds' WHERE sender = 'staff'")
+
+    staff.post(f"/api/staff/tickets/{tid}/reply", json={"text": "vâng ạ"})
+    assert reply_texts(customer, staff) == ["vâng ạ", "vâng ạ"]
