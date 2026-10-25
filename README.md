@@ -70,6 +70,8 @@ Tạo file `.env` ở thư mục gốc (không commit file này):
 ```env
 DEEPSEEK_API_KEY=sk-...
 STAFF_TOKEN=mat-khau-nhan-vien-cua-ban
+DATA_ENCRYPTION_KEY=...        # make key
+STAFF_REVEAL_TOKEN=...         # mật khẩu riêng để xem bản gốc tin nhắn, chỉ giao cho quản lý
 ```
 
 | Biến | Bắt buộc | Mô tả |
@@ -84,6 +86,17 @@ STAFF_TOKEN=mat-khau-nhan-vien-cua-ban
 | `LLM_STRICT_TOOLS` | Không | Mặc định `false`. Bật strict mode của DeepSeek (đường dẫn `/beta`); khi thử cho kết quả kém hơn nên để tắt. |
 | `CONFIDENCE_THRESHOLD` | Không | Ngưỡng TF-IDF dự phòng, mặc định `0.5`. |
 | `POSTGRES_*`, `DATABASE_URL` | Không | Kết nối Postgres. Mặc định khớp với `docker-compose.yml` (cổng `5434`). Xem `.env.example`. |
+| `DATA_ENCRYPTION_KEY` | Nên có | Khóa AES-256 (base64 của 32 byte, tạo bằng `make key`) để mã hóa bản gốc tin nhắn có dữ liệu cá nhân. Thiếu thì chỉ lưu bản đã che. **Mất khóa là mất bản gốc; đổi khóa thì bản gốc cũ không đọc được.** Cất khóa ở nơi khác với bản sao lưu database. |
+| `STAFF_REVEAL_TOKEN` | Không | Mật khẩu riêng để xem bản gốc tin nhắn ở trang nhân viên. Trống thì không ai xem được. |
+| `COOKIE_SECURE` | Không | Mặc định `true`: cookie đăng nhập chỉ gửi qua HTTPS. Đặt `false` khi chạy giao diện dev bằng Vite (`http://localhost:5173`). |
+| `APP_BASE_URL` | Không | Địa chỉ trang web dùng trong link email. Mặc định `https://localhost:8443`. |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM` | Khi chạy thật | Gửi email xác minh và đặt lại mật khẩu. Không cấu hình thì link được ghi vào log backend (`make logs s=backend`). |
+| `SMS_API_URL`, `SMS_API_TOKEN` | Khi chạy thật | Gửi mã OTP xác minh số điện thoại (POST JSON `{to, text}`; sửa `backend/notify.py` cho khớp nhà cung cấp). Không cấu hình thì mã được ghi vào log backend. |
+| `ORDER_LOOKUP_REQUIRE_VERIFIED` | Không | Mặc định `false`: chỉ cần số điện thoại của tài khoản trùng số đặt hàng. Đặt `true` để bắt buộc xác minh email và số điện thoại trước khi tra đơn. |
+| `PASSWORD_BREACH_CHECK` | Không | Mặc định `true`: kiểm tra mật khẩu với Have I Been Pwned (chỉ gửi 5 ký tự đầu của mã băm SHA-1). Không gọi được thì bỏ qua, không chặn đăng ký. |
+| `PRIVACY_NOTICE_VERSION` | Không | Phiên bản thông báo xử lý dữ liệu. Đổi giá trị thì mọi khách phải đồng ý lại trước khi chat. |
+| `LLM_BASE_URL` | Không | Mặc định `https://api.deepseek.com`. Đổi sang máy chủ LLM tự triển khai (API tương thích OpenAI) để dữ liệu không ra khỏi hạ tầng của shop. |
+| `CHAT_MAX_PER_MINUTE`, `LOGIN_MAX_FAILURES`, `LOGIN_IP_MAX_FAILURES`, `LOGIN_LOCK_MINUTES` | Không | Giới hạn tần suất: 20 tin mỗi phút mỗi khách; sai mật khẩu 5 lần theo email hoặc 20 lần theo IP thì khóa 15 phút. |
 
 ### 4. Postgres bằng Docker
 
@@ -103,7 +116,7 @@ Dữ liệu Postgres nằm trong volume Docker `pgdata`; `make reset-db` sẽ x�
 Stack gồm ba service: `db` (Postgres), `backend` (FastAPI) và `frontend` (giao diện qua nginx, nginx chuyển `/api` sang backend). Thêm hai service tùy chọn thuộc profile `mock`: `mock-db` (Postgres 16 chứa đơn mẫu) và `mock-api` (API giả lập đơn hàng và ticket), để bot tra đơn khi test.
 
 ```bash
-make up        # build và chạy nền
+make up        # tạo chứng chỉ HTTPS tự ký (lần đầu), build và chạy nền
 make up-mock   # như trên, kèm mock API đơn hàng (dữ liệu giả lập) để bot tra đơn
 make ps        # trạng thái các container
 make logs s=backend
@@ -113,12 +126,13 @@ make help      # danh sách lệnh
 
 | Địa chỉ | Dịch vụ |
 |---|---|
-| http://127.0.0.1:8080 | Trang khách hàng |
-| http://127.0.0.1:8080/staff | Trang nhân viên |
+| https://localhost:8443 | Trang khách hàng (chứng chỉ tự ký: trình duyệt cảnh báo lần đầu, chọn tiếp tục) |
+| https://localhost:8443/staff | Trang nhân viên |
+| http://127.0.0.1:8080 | Chỉ chuyển hướng sang HTTPS |
 | http://127.0.0.1:5434 | Postgres (kết nối từ máy local) |
 | http://127.0.0.1:8765/docs | Mock API đơn hàng (chỉ khi chạy `make up-mock`; đơn mẫu `DH10000001` đến `DH10000015`) |
 
-Cổng frontend đổi được bằng `FRONTEND_PORT` trong `.env`. Backend không mở cổng ra ngoài; mọi request đi qua nginx.
+Cổng đổi được bằng `HTTPS_PORT` và `FRONTEND_PORT` trong `.env`. Backend không mở cổng ra ngoài; mọi request đi qua nginx. Chạy thật thì thay `certs/tls.crt` và `certs/tls.key` bằng chứng chỉ thật (ví dụ Let's Encrypt) và đặt `APP_BASE_URL` đúng tên miền.
 
 ## Chạy hệ thống
 
@@ -137,6 +151,8 @@ Cần chạy API trước, sau đó mới chạy giao diện. Mở hai terminal 
 ```bash
 cd frontend && npm run dev
 ```
+
+Vite chạy bằng http, nên khi chạy kiểu này đặt `COOKIE_SECURE=false` trong `.env` (không thì Safari không gửi cookie đăng nhập). Link xác minh email và mã OTP được in ra terminal 1.
 
 Sau đó mở:
 
@@ -225,10 +241,16 @@ Thư mục `data/customers_service/` còn các file nguồn và file phục vụ
 
 | Method | Đường dẫn | Mô tả |
 |---|---|---|
-| POST | `/api/auth/register` | Tạo tài khoản. Body: `{email, full_name, phone?, password}`. |
-| POST | `/api/auth/login` | Đăng nhập. Body: `{email, password}`. |
+| POST | `/api/auth/register` | Tạo tài khoản. Body: `{email, full_name, phone, password, accept_privacy}`. Gửi link xác minh email và mã OTP tới số điện thoại. |
+| POST | `/api/auth/login` | Đăng nhập. Body: `{email, password}`. Sai nhiều lần trả 429. |
 | POST | `/api/auth/logout` | Đăng xuất. |
-| GET | `/api/auth/me` | Tài khoản đang đăng nhập (`null` nếu chưa). |
+| GET | `/api/auth/me` | Tài khoản đang đăng nhập (`null` nếu chưa), kèm `email_verified`, `phone_verified`, `consent_required`. |
+| POST | `/api/auth/consent` | Đồng ý thông báo xử lý dữ liệu. Body: `{version}`. |
+| POST | `/api/auth/verify-email` | Xác minh email. Body: `{token}` (từ link trong email). `/verify-email/resend` gửi lại. |
+| POST | `/api/auth/forgot-password` | Gửi link đặt lại mật khẩu (luôn trả cùng một câu). Body: `{email}`. |
+| POST | `/api/auth/reset-password` | Đặt mật khẩu mới và đăng xuất mọi thiết bị. Body: `{token, password}`. |
+| POST | `/api/auth/phone` | Đổi số điện thoại. Body: `{phone, password}`; gửi mã tới số mới. `/phone/resend` gửi lại mã cho số khai khi đăng ký. |
+| POST | `/api/auth/phone/verify` | Nhập mã OTP. Body: `{code}`. |
 | POST | `/api/chat` | Khách gửi câu hỏi. Body: `{message}`. Trả về các tin vừa ghi. |
 | POST | `/api/chat/image` | Khách gửi ảnh (multipart: `file`, `message` tùy chọn). |
 | GET | `/api/chat/messages?after_id=0` | Lịch sử trò chuyện; `after_id` để chỉ lấy tin mới. |
@@ -237,24 +259,53 @@ Thư mục `data/customers_service/` còn các file nguồn và file phục vụ
 | GET | `/api/staff/tickets` | Danh sách, tham số tùy chọn: `status` (`bot`, `open`, `closed`), `unread=true`, `q` (tìm kiếm), `limit`, `offset`. Trả kèm `total` và `counts` cho các tab. |
 | GET | `/api/staff/tickets/{id}` | Chi tiết và toàn bộ tin nhắn. |
 | GET | `/api/staff/attachments/{id}` | Ảnh khách gửi. |
+| POST | `/api/staff/messages/{id}/reveal` | Bản gốc của tin đã che dữ liệu cá nhân. Cần thêm header `X-Reveal-Token`. Có ghi nhật ký kiểm toán. |
 | POST | `/api/staff/tickets/{id}/read` | Đánh dấu đã đọc. |
 | POST | `/api/staff/tickets/{id}/reply` | Nhân viên trả lời. Body: `{text}`. |
 | POST | `/api/staff/tickets/{id}/close` | Đóng (không xóa, chuyển sang tab "Đã đóng"). |
 | POST | `/api/staff/tickets/{id}/reopen` | Mở lại cuộc trò chuyện đã đóng. |
 | DELETE | `/api/staff/tickets/{id}` | Xóa vĩnh viễn cuộc trò chuyện đã đóng, kèm tin nhắn, ảnh và nhật ký câu hỏi của khách (`query_logs`). Ticket chưa đóng trả 409. |
 
-Các endpoint `/api/chat/...` cần đăng nhập (cookie `cs_session`, do `/api/auth/login` đặt). Các endpoint `/api/staff/...` cần header `X-Staff-Token`. Tài liệu tự động của FastAPI có tại http://localhost:8000/docs.
+Các endpoint `/api/chat/...` cần đăng nhập (cookie `cs_session`, do `/api/auth/login` đặt) và đã đồng ý thông báo xử lý dữ liệu (403 nếu chưa). Các endpoint `/api/staff/...` cần header `X-Staff-Token`. Tài liệu tự động của FastAPI có tại http://localhost:8000/docs.
 
 ## Bảo mật
 
-- Mật khẩu khách lưu dạng băm `scrypt`; token phiên lưu dạng băm SHA-256, gửi qua cookie `HttpOnly`. Khi chạy sau HTTPS, đặt `COOKIE_SECURE=true`.
-- Cuộc trò chuyện được xác định theo tài khoản đang đăng nhập ở phía server; khách không đọc hay ghi được vào cuộc trò chuyện của khách khác (có test kiểm tra).
-- Mật khẩu nhân viên là một mật khẩu dùng chung, không có tài khoản riêng. Chỉ phù hợp chạy nội bộ.
-- Tra đơn hiện chỉ bằng mã đơn hoặc mã vận đơn, **chưa xác minh người hỏi có phải chủ đơn không**: ai đăng nhập và biết mã đều xem được trạng thái. Vì vậy câu trả lời không có số điện thoại, tổng tiền hay địa chỉ. Trước khi dùng hệ thống đơn hàng thật cần thêm bước xác minh (ví dụ khớp số điện thoại của tài khoản với đơn).
-- Không có HTTPS và không giới hạn số request (kể cả đăng nhập). Cần thêm trước khi đưa ra internet.
-- Ticket và nhật ký lưu nguyên văn câu hỏi. Bot che dữ liệu cá nhân (số điện thoại, email, thẻ...) trong lịch sử trước khi gửi cho LLM, và tin có dữ liệu cá nhân được chuyển thẳng cho nhân viên mà không gọi LLM.
-- Xóa vĩnh viễn cuộc trò chuyện xóa cả dòng `query_logs` của khách đó. Giới hạn: dòng log từ trước migration 0005 chỉ gắn được với khách nếu ghép được đúng một tin nhắn cùng nội dung (cách nhau dưới 5 giây); dòng không ghép được không bị xóa. Bản sao lưu trong `backups/` vẫn chứa dữ liệu đã xóa cho đến khi bạn xóa chúng.
-- Không commit `.env`. File này đã có trong `.gitignore`.
+**Dữ liệu cá nhân**
+- Tin của khách và nhật ký câu hỏi (`query_logs`) được che bằng `mask_personal_data` trước khi lưu: số điện thoại, email, số thẻ, số tài khoản, số giấy tờ thành nhãn như `[số điện thoại]`. Nhân viên, ô tìm kiếm và LLM chỉ thấy bản đã che.
+- Bản gốc được mã hóa AES-256-GCM vào `ticket_messages.text_encrypted` (khóa `DATA_ENCRYPTION_KEY`, không nằm trong database). Số thẻ trong bản gốc chỉ còn 4 số cuối: **không bao giờ lưu số thẻ đầy đủ.** Nhật ký câu hỏi không giữ bản gốc.
+- Xem bản gốc: nút "Xem bản gốc" ở trang nhân viên, cần thêm mật khẩu `STAFF_REVEAL_TOKEN`. Mỗi lần xem, kể cả bị từ chối, được ghi vào nhật ký kiểm toán.
+- Dữ liệu lưu từ trước bản vá: `make backup` rồi `make mask-data` (an toàn khi chạy lại). Các bản sao lưu cũ trong `backups/` vẫn chứa nguyên văn; hãy xóa hoặc cất riêng có mã hóa.
+
+**Tra đơn**
+- Số điện thoại của tài khoản được gửi tới hệ thống đơn hàng qua header `X-Customer-Phone`; hệ thống chỉ trả đơn đặt bằng số đó, đơn của người khác trả 404 như không có đơn.
+- `ORDER_LOOKUP_REQUIRE_VERIFIED=false` (mặc định tạm thời, khi chưa có nhà cung cấp email/SMS): chỉ cần số của tài khoản trùng số đặt hàng; xác minh email và số là tùy chọn; mỗi số chỉ dùng cho một tài khoản. **Rủi ro:** ai đăng ký trước bằng số của người khác sẽ xem được đơn của họ. Đặt `true` khi gửi được email và SMS thật: khi đó bot chỉ tra đơn cho tài khoản đã xác minh email và số (mã OTP), số chỉ đổi khi nhập đúng mã gửi tới số mới.
+- Mock API kiểm tra header này khi có. Hệ thống đơn hàng thật phải **bắt buộc** đối chiếu chủ đơn.
+
+**Đăng nhập và mật khẩu**
+- Mật khẩu băm bằng Argon2id (OWASP: 19 MiB, 2 vòng). Mật khẩu `scrypt` cũ vẫn đăng nhập được và được băm lại ngay.
+- Mật khẩu ít nhất 10 ký tự, không nằm trong danh sách phổ biến, không chứa phần trước @ của email (chứa tên thì được), không có trong kho rò rỉ Have I Been Pwned.
+- Xác minh email bằng link dùng một lần (24 giờ). Quên mật khẩu: link dùng một lần (30 phút), không tiết lộ email nào có tài khoản; đặt lại xong thì mọi phiên bị thu hồi. Token và mã OTP chỉ lưu mã băm.
+- Khóa tạm 15 phút khi sai mật khẩu 5 lần theo email hoặc 20 lần theo IP, sai mật khẩu nhân viên 10 lần theo IP, sai mã OTP 5 lần. Gửi email/SMS tối đa 3 lần mỗi 15 phút. Chat tối đa 20 tin mỗi phút. nginx giới hạn thêm theo IP (`limit_req`), trả 429.
+- Khóa theo email nghĩa là người khác có thể cố tình gõ sai để khóa tài khoản của bạn 15 phút; đây là đánh đổi thông thường để chống dò mật khẩu.
+
+**HTTPS và header**
+- nginx phục vụ HTTPS (TLS 1.2/1.3), cổng http chỉ chuyển hướng. Cookie phiên có `Secure`, `HttpOnly`, `SameSite=Lax`.
+- Header: `Strict-Transport-Security`, `Content-Security-Policy` (chỉ tài nguyên của chính trang), `X-Frame-Options: DENY`, `X-Content-Type-Options`, `Referrer-Policy: no-referrer`, `Permissions-Policy`; API trả `Cache-Control: no-store`; `server_tokens off`.
+
+**Đồng ý và chuyển dữ liệu ra nước ngoài**
+- Khách phải đọc và đồng ý thông báo xử lý dữ liệu khi đăng ký và mỗi khi `PRIVACY_NOTICE_VERSION` đổi; thời điểm và phiên bản được lưu và ghi nhật ký. Nội dung thông báo ở `frontend/src/Privacy.jsx` là bản nháp kỹ thuật.
+- Việc của tổ chức, không làm được bằng mã: ký thỏa thuận xử lý dữ liệu với nhà cung cấp LLM; rà soát với pháp lý theo Luật Bảo vệ dữ liệu cá nhân và Nghị định 13/2023/NĐ-CP (đánh giá tác động xử lý dữ liệu, hồ sơ chuyển dữ liệu ra nước ngoài, cơ chế rút lại đồng ý và xóa dữ liệu). Nếu không đáp ứng được, dùng LLM tự triển khai qua `LLM_BASE_URL`.
+
+**Nhật ký kiểm toán**
+- Bảng `audit_log` ghi ai (khách, nhân viên, IP, trình duyệt), làm gì (xem, tìm, trả lời, đóng, mở lại, xóa, xem bản gốc, đăng nhập, đổi mật khẩu, đổi số điện thoại, đồng ý), với đối tượng nào, lúc nào. Không chứa nội dung tin nhắn.
+- Không sửa được: trigger chặn `UPDATE`, `DELETE`, `TRUNCATE`; mỗi dòng giữ mã băm của dòng trước. `make audit-verify` chỉ ra dòng đầu tiên bị sửa hoặc xóa.
+- Chủ bảng (role chạy migration) vẫn tắt được trigger. Chạy thật nên cho backend dùng một role riêng chỉ có `INSERT`, `SELECT` trên `audit_log`, và định kỳ chép nhật ký sang nơi khác.
+- Nhân viên dùng chung một mật khẩu, nên nhật ký chỉ biết "nhân viên" và IP, không biết là ai. Cần tài khoản riêng cho từng nhân viên để biết chính xác người làm.
+
+**Khác**
+- Cuộc trò chuyện được xác định theo tài khoản đang đăng nhập ở phía server; khách không đọc hay ghi được vào cuộc trò chuyện của khách khác.
+- Xóa vĩnh viễn cuộc trò chuyện xóa cả dòng `query_logs` của khách đó; nhật ký kiểm toán vẫn giữ dấu vết việc xóa. Dòng log từ trước migration 0005 không ghép được với khách thì không bị xóa.
+- Không commit `.env` và `certs/`; cả hai đã có trong `.gitignore`.
 
 ## Theo dõi lỗi router
 

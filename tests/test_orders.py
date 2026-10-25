@@ -2,6 +2,7 @@
 
 from datetime import date
 
+import psycopg
 import pytest
 import requests
 
@@ -9,7 +10,7 @@ import src.orders as orders_module
 from src.config import settings
 from src.order_answers import describe_order
 from src.orders import OrderClient, OrderLookupError
-from tests.conftest import FakeOrders, ticket_of
+from tests.conftest import CUSTOMER_PHONE, PASSWORD, FakeOrders, register, ticket_of
 
 TODAY = date(2026, 10, 18)
 
@@ -101,19 +102,28 @@ def patch_get(monkeypatch, outcome):
 
 def test_client_calls_the_right_paths_with_uppercase_codes_and_a_short_timeout(client, monkeypatch):
     calls = patch_get(monkeypatch, FakeResponse(200, {"ma_don_hang": "DH10000001"}))
-    assert client.get_by_code("dh10000001")["ma_don_hang"] == "DH10000001"
-    client.get_by_tracking("robot3044")
+    assert client.get_by_code("dh10000001", CUSTOMER_PHONE)["ma_don_hang"] == "DH10000001"
+    client.get_by_tracking("robot3044", CUSTOMER_PHONE)
     assert [c[0] for c in calls] == [
         "http://don-hang.test/v1/orders/DH10000001",
         "http://don-hang.test/v1/orders/tracking/ROBOT3044",
     ]
     assert all(c[1]["timeout"] == 2.5 for c in calls)
+    # Luôn gửi số điện thoại của tài khoản để hệ thống đơn hàng chỉ trả đơn của chính khách
+    assert all(c[1]["headers"] == {"X-Customer-Phone": CUSTOMER_PHONE} for c in calls)
+
+
+def test_client_never_looks_up_without_an_owner_phone(client, monkeypatch):
+    calls = patch_get(monkeypatch, FakeResponse(200, {}))
+    with pytest.raises(OrderLookupError, match="chủ đơn"):
+        client.get_by_code("DH10000001", "")
+    assert calls == []
 
 
 @pytest.mark.parametrize("status", [404, 400])
 def test_no_such_order_is_none_not_an_error(client, monkeypatch, status):
     patch_get(monkeypatch, FakeResponse(status, {"loi": "không tìm thấy"}))
-    assert client.get_by_code("DH99999999") is None
+    assert client.get_by_code("DH99999999", CUSTOMER_PHONE) is None
 
 
 @pytest.mark.parametrize(
@@ -123,14 +133,14 @@ def test_no_such_order_is_none_not_an_error(client, monkeypatch, status):
 def test_system_failures_raise_order_lookup_error(client, monkeypatch, outcome):
     patch_get(monkeypatch, outcome)
     with pytest.raises(OrderLookupError):
-        client.get_by_code("DH10000001")
+        client.get_by_code("DH10000001", CUSTOMER_PHONE)
 
 
 def test_client_is_off_without_a_configured_url(monkeypatch):
     monkeypatch.setattr(settings, "ORDER_API_URL", "")
     calls = patch_get(monkeypatch, FakeResponse(200, {}))
     with pytest.raises(OrderLookupError, match="ORDER_API_URL"):
-        OrderClient().get_by_code("DH10000001")
+        OrderClient().get_by_code("DH10000001", CUSTOMER_PHONE)
     assert calls == []
 
 
@@ -148,18 +158,23 @@ def mock_api_client(client, monkeypatch):
     importlib.reload(mock_app)
     api = TestClient(mock_app.app)
     monkeypatch.setattr(
-        orders_module.requests, "get", lambda url, **kw: api.get(url.removeprefix("http://don-hang.test"))
+        orders_module.requests, "get",
+        lambda url, headers=None, **kw: api.get(url.removeprefix("http://don-hang.test"), headers=headers),
     )
     return client
 
 
 def test_client_works_against_the_real_mock_api(mock_api_client):
-    found = mock_api_client.get_by_code("DH10000001")
+    owner = "0901000001"  # số của đơn DH10000001 trong dữ liệu mẫu của mock API
+    found = mock_api_client.get_by_code("DH10000001", owner)
     assert found["trang_thai"] == "dang_van_chuyen" and found["so_dien_thoai"] == "090xxxxxxx"
-    assert mock_api_client.get_by_tracking("ROBOT3044")["ma_don_hang"] == "DH10000001"
-    assert mock_api_client.get_by_code("DH99999999") is None
-    assert mock_api_client.get_by_tracking("NOPE0000") is None
+    assert mock_api_client.get_by_tracking("ROBOT3044", owner)["ma_don_hang"] == "DH10000001"
+    assert mock_api_client.get_by_code("DH99999999", owner) is None
+    assert mock_api_client.get_by_tracking("NOPE0000", owner) is None
     assert "đang trên đường giao" in describe_order(found, today=TODAY)
+    # Đơn của người khác: như không có đơn
+    assert mock_api_client.get_by_code("DH10000002", owner) is None
+    assert mock_api_client.get_by_tracking("BUPBE2038", owner) is None
 
 
 # ---------- Luồng trong bot ----------
@@ -172,8 +187,61 @@ def test_bot_looks_up_the_order_and_answers_without_involving_staff(customer, st
     res = chat(customer, "đơn DH10000001 đâu rồi")
     assert res["source"] == "ORDER_LOOKUP" and res["status"] == "bot"
     assert "đang trên đường giao đến Hà Nội" in res["messages"][1]["text"]
-    assert fake_orders.calls == ["DH10000001"]
+    assert fake_orders.calls == ["DH10000001"] and fake_orders.phones == [CUSTOMER_PHONE]
     assert staff.get("/api/staff/tickets?status=open").json()["tickets"] == []
+
+
+# ---------- Chỉ trả lời đơn thuộc tài khoản ----------
+
+def test_someone_elses_order_looks_like_no_order(customer, fake_orders):
+    res = chat(customer, f"đơn {FakeOrders.OTHER_ORDER} đâu")
+    assert res["source"] == "ORDER_LOOKUP" and f"không tìm thấy đơn {FakeOrders.OTHER_ORDER}" in res["messages"][1]["text"]
+    # Mã vận đơn của người khác: như mã không tồn tại, bot không tiết lộ gì về đơn
+    res = chat(customer, f"bán cho mình {FakeOrders.OTHER_TRACKING}")
+    assert res["source"] != "ORDER_LOOKUP" and FakeOrders.OTHER_ORDER not in res["messages"][1]["text"]
+
+
+def test_another_customer_cannot_look_up_my_order(new_client, fake_orders, outbox):
+    other = new_client()
+    register(other, "khac@shop.vn", "Trần Bình", "0912345678", outbox)  # đã xác minh, nhưng không phải chủ đơn
+    res = chat(other, "đơn DH10000001 đâu rồi")
+    assert "không tìm thấy đơn DH10000001" in res["messages"][1]["text"]
+    assert "ROBOT3044" not in res["messages"][1]["text"]
+    assert fake_orders.phones == ["0912345678"]
+
+
+@pytest.mark.parametrize("verify", ["none", "email_only"])
+def test_when_verification_is_required_unverified_accounts_get_nothing(new_client, fake_orders, outbox, verify, monkeypatch):
+    monkeypatch.setattr(settings, "ORDER_LOOKUP_REQUIRE_VERIFIED", True)
+    client = new_client()
+    register(client, "moi@shop.vn", "Lê Chi", CUSTOMER_PHONE)  # chưa xác minh gì
+    if verify == "email_only":
+        from tests.conftest import last_message, link_token
+
+        client.post("/api/auth/verify-email", json={"token": link_token(last_message(outbox, "email", "moi@shop.vn"))})
+    res = chat(client, "đơn DH10000001 đâu rồi")
+    text = res["messages"][1]["text"]
+    assert "số điện thoại của tài khoản" in text and "ROBOT3044" not in text
+    assert fake_orders.calls == []  # không gửi yêu cầu nào tới hệ thống đơn hàng
+
+
+def test_by_default_the_account_phone_is_enough_without_verification(new_client, fake_orders):
+    client = new_client()
+    register(client, "moi@shop.vn", "Lê Chi", CUSTOMER_PHONE)  # chưa xác minh email hay số
+    res = chat(client, "đơn DH10000001 đâu rồi")
+    assert res["source"] == "ORDER_LOOKUP" and "ROBOT3044" in res["messages"][1]["text"]
+    assert fake_orders.phones == [CUSTOMER_PHONE]
+    # Đơn không đặt bằng số của tài khoản thì vẫn như không có đơn
+    assert "không tìm thấy" in chat(client, f"đơn {FakeOrders.OTHER_ORDER} đâu")["messages"][1]["text"]
+
+
+def test_account_without_a_phone_is_asked_to_add_one(new_client, fake_orders):
+    client = new_client()
+    register(client, "moi@shop.vn")
+    with psycopg.connect(settings.database_url) as conn:  # tài khoản cũ, đăng ký khi số chưa bắt buộc
+        conn.execute("UPDATE customers SET phone = NULL")
+    text = chat(client, "đơn DH10000001 đâu rồi")["messages"][1]["text"]
+    assert "thêm số điện thoại" in text and fake_orders.calls == []
 
 
 def test_lowercase_code_and_surrounding_words(customer):

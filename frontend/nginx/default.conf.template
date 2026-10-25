@@ -1,0 +1,110 @@
+# Mẫu cấu hình: lúc khởi động, image nginx thay ${PUBLIC_HTTPS_PORT} bằng biến môi trường (envsubst)
+# rồi ghi ra /etc/nginx/conf.d/default.conf. Các biến của nginx như $host không bị thay.
+
+server_tokens off;  # không lộ phiên bản nginx
+
+# Giới hạn theo IP (thêm vào giới hạn theo tài khoản ở backend):
+# - auth: đăng nhập, đăng ký, quên mật khẩu: 10 yêu cầu mỗi phút, cho dồn 5
+# - chat: gửi tin: 30 yêu cầu mỗi phút, cho dồn 10
+# - api: mọi API khác (kể cả trang nhân viên tự tải lại): 10 yêu cầu mỗi giây, cho dồn 40
+limit_req_zone $binary_remote_addr zone=auth:10m rate=10r/m;
+limit_req_zone $binary_remote_addr zone=chat:10m rate=30r/m;
+limit_req_zone $binary_remote_addr zone=api:10m rate=10r/s;
+limit_req_status 429;
+limit_req_log_level warn;
+
+# HTTP chỉ dùng để chuyển sang HTTPS
+server {
+    listen 80;
+    server_name _;
+    return 301 https://$host:${PUBLIC_HTTPS_PORT}$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    http2 on;
+    server_name _;
+    root /usr/share/nginx/html;
+    index index.html;
+
+    # Chứng chỉ: `make certs` tạo chứng chỉ tự ký cho máy local. Chạy thật thì thay bằng chứng chỉ thật
+    # (ví dụ Let's Encrypt) cùng tên file trong thư mục certs/.
+    ssl_certificate     /etc/nginx/certs/tls.crt;
+    ssl_certificate_key /etc/nginx/certs/tls.key;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_prefer_server_ciphers off;
+    ssl_session_cache shared:SSL:10m;
+    ssl_session_timeout 1d;
+
+    # add_header trong một location thay thế toàn bộ header của server, nên mỗi location có add_header
+    # đều include lại file này
+    include /etc/nginx/snippets/security-headers.conf;
+
+    # Header gửi sang backend: IP thật của khách (để giới hạn theo IP, ghi nhật ký) và giao thức gốc.
+    # Ghi đè X-Forwarded-For bằng $remote_addr, không nối thêm, để khách không giả được IP.
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $remote_addr;
+    proxy_set_header X-Forwarded-Proto https;
+    # Backend cũng đặt header này (khi chạy không có nginx); bỏ bản của backend để không bị lặp
+    proxy_hide_header X-Content-Type-Options;
+
+    # Bị limit_req chặn: trả JSON cùng dạng lỗi của backend để giao diện hiện được câu thông báo
+    error_page 429 = @too_many;
+    location @too_many {
+        include /etc/nginx/snippets/security-headers.conf;
+        add_header Retry-After 60 always;
+        default_type application/json;
+        return 429 '{"detail":"Bạn thao tác quá nhanh. Vui lòng thử lại sau ít phút."}';
+    }
+
+    # Trang tải lại thì hỏi lại thông tin tài khoản: không tính vào giới hạn đăng nhập
+    location = /api/auth/me {
+        limit_req zone=api burst=40 nodelay;
+        proxy_pass http://backend:8000;
+    }
+
+    location /api/auth/ {
+        limit_req zone=auth burst=5 nodelay;
+        proxy_pass http://backend:8000;
+    }
+
+    location = /api/chat {
+        limit_req zone=chat burst=10 nodelay;
+        proxy_pass http://backend:8000;
+        # Câu trả lời LLM có thể chậm, không cắt sớm
+        proxy_read_timeout 120s;
+    }
+
+    location = /api/chat/image {
+        limit_req zone=chat burst=10 nodelay;
+        # Cho phép ảnh tối đa 5 MB cộng phần dư của form
+        client_max_body_size 6m;
+        proxy_pass http://backend:8000;
+        proxy_read_timeout 120s;
+    }
+
+    # API backend: cùng origin với giao diện, nên không cần CORS
+    location /api/ {
+        limit_req zone=api burst=40 nodelay;
+        proxy_pass http://backend:8000;
+        proxy_read_timeout 120s;
+    }
+
+    # Giao diện một trang: "/" là khách hàng, "/staff" là nhân viên
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    # Trang chính luôn được trình duyệt kiểm tra lại, để sau mỗi lần deploy không bị kẹt giao diện cũ
+    location = /index.html {
+        include /etc/nginx/snippets/security-headers.conf;
+        add_header Cache-Control "no-cache";
+    }
+
+    # Tài nguyên có hash tên file có thể cache lâu
+    location /assets/ {
+        include /etc/nginx/snippets/security-headers.conf;
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+    }
+}

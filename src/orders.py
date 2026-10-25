@@ -2,6 +2,8 @@
 Client tra đơn hàng qua hệ thống đơn hàng (mock API khi test, hệ thống thật khi chạy thật).
 
 Hợp đồng: GET {ORDER_API_URL}/v1/orders/{ma_don_hang}  và  /v1/orders/tracking/{ma_van_don}
+  kèm header X-Customer-Phone: số điện thoại đã xác minh của tài khoản (dạng 0xxxxxxxxx).
+  Hệ thống đơn hàng chỉ trả đơn đặt bằng số đó; đơn của người khác trả 404 như không có đơn.
   200 -> JSON của đơn; 404 hoặc 400 -> không có đơn này; lỗi khác hoặc không kết nối được -> OrderLookupError.
 Mã tra đã được kiểm tra đúng định dạng bằng regex trước khi gọi, nên không thể chèn ký tự lạ vào đường dẫn.
 """
@@ -23,19 +25,23 @@ class OrderLookupError(Exception):
 
 class OrderClient:
 
-    def get_by_code(self, ma_don_hang: str) -> dict | None:
-        return self._get(f"/v1/orders/{ma_don_hang.upper()}")
+    def get_by_code(self, ma_don_hang: str, phone: str) -> dict | None:
+        return self._get(f"/v1/orders/{ma_don_hang.upper()}", phone)
 
-    def get_by_tracking(self, ma_van_don: str) -> dict | None:
-        return self._get(f"/v1/orders/tracking/{ma_van_don.upper()}")
+    def get_by_tracking(self, ma_van_don: str, phone: str) -> dict | None:
+        return self._get(f"/v1/orders/tracking/{ma_van_don.upper()}", phone)
 
-    def _get(self, path: str) -> dict | None:
+    def _get(self, path: str, phone: str) -> dict | None:
         """Trả về đơn, hoặc None nếu không có. Mọi lỗi khác ném OrderLookupError."""
         base = settings.ORDER_API_URL.rstrip("/")
         if not base:
             raise OrderLookupError("chưa cấu hình ORDER_API_URL")
+        if not phone:
+            raise OrderLookupError("thiếu số điện thoại chủ đơn")  # không bao giờ tra đơn mà không đối chiếu chủ đơn
         try:
-            response = requests.get(base + path, timeout=settings.ORDER_API_TIMEOUT_SECONDS)
+            response = requests.get(
+                base + path, headers={"X-Customer-Phone": phone}, timeout=settings.ORDER_API_TIMEOUT_SECONDS
+            )
         except requests.RequestException as err:
             raise OrderLookupError(f"không kết nối được hệ thống đơn hàng: {err}") from None
         if response.status_code in (400, 404):

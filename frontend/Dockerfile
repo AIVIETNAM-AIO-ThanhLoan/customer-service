@@ -11,7 +11,9 @@ RUN npm run build
 # Giai đoạn 2: chỉ giữ file tĩnh, nginx phục vụ giao diện và chuyển /api sang backend
 FROM nginx:1.27-alpine
 
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+# Mẫu cấu hình được điền biến môi trường khi container khởi động (xem nginx/default.conf.template)
+COPY nginx/default.conf.template /etc/nginx/templates/default.conf.template
+COPY nginx/security-headers.conf /etc/nginx/snippets/security-headers.conf
 COPY --from=build /app/dist /usr/share/nginx/html
 
-EXPOSE 80
+EXPOSE 80 443

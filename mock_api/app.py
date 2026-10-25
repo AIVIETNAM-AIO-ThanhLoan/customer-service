@@ -15,6 +15,10 @@ Endpoint:
   POST /v1/test/reset                    xoá ticket và đưa đơn về trạng thái ban đầu
 
 Lỗi giả lập: gửi header X-Mock-Fault với giá trị "timeout" (trả 504) hoặc "500" (trả 500).
+
+Chủ đơn: gửi header X-Customer-Phone (số điện thoại của tài khoản) thì chỉ trả đơn đặt bằng số đó, đơn của
+người khác trả 404 như không có đơn. Chatbot luôn gửi header này. Không gửi thì trả mọi đơn, để thử bằng /docs;
+hệ thống đơn hàng thật phải bắt buộc có header (hoặc cách xác thực chủ đơn tương đương).
 """
 import json
 import re
@@ -47,6 +51,16 @@ async def inject_faults(request: Request, call_next):
     return await call_next(request)
 
 
+def _normalize_phone(phone: str) -> str:
+    digits = re.sub(r"\D", "", phone)
+    return "0" + digits[2:] if digits.startswith("84") and len(digits) == 11 else digits
+
+
+def _not_owner(order: dict, request: Request) -> bool:
+    phone = request.headers.get("X-Customer-Phone")
+    return phone is not None and _normalize_phone(phone) != _normalize_phone(order["so_dien_thoai"])
+
+
 def _public_order(order: dict) -> dict:
     """Trả về các trường bot được phép dùng. Không trả số điện thoại đầy đủ."""
     phone = order["so_dien_thoai"]
@@ -54,22 +68,22 @@ def _public_order(order: dict) -> dict:
 
 
 @app.get("/v1/orders/tracking/{ma_van_don}")
-def get_order_by_tracking(ma_van_don: str):
+def get_order_by_tracking(ma_van_don: str, request: Request):
     ma_van_don = ma_van_don.upper()
     if not TRACKING_CODE.match(ma_van_don):
         return JSONResponse({"loi": "mã vận đơn không đúng định dạng tên hàng + 4 chữ số"}, status_code=400)
     order = STORE.get_order_by_tracking(ma_van_don)
-    if order is None:
+    if order is None or _not_owner(order, request):
         return JSONResponse({"loi": "không tìm thấy vận đơn"}, status_code=404)
     return _public_order(order)
 
 
 @app.get("/v1/orders/{ma_don_hang}")
-def get_order(ma_don_hang: str):
+def get_order(ma_don_hang: str, request: Request):
     if not ORDER_CODE.match(ma_don_hang):
         return JSONResponse({"loi": "mã đơn không đúng định dạng DH + 8 chữ số"}, status_code=400)
     order = STORE.get_order(ma_don_hang)
-    if order is None:
+    if order is None or _not_owner(order, request):
         return JSONResponse({"loi": "không tìm thấy đơn hàng"}, status_code=404)
     return _public_order(order)
 

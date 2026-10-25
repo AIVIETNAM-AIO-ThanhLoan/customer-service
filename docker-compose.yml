@@ -36,6 +36,8 @@ services:
       # Hệ thống đơn hàng để bot tra đơn. Mặc định là mock API (chạy bằng `make up-mock`);
       # đổi sang hệ thống thật bằng ORDER_API_URL trong .env. Để trống thì bot không tra đơn, chỉ chuyển nhân viên.
       ORDER_API_URL: ${ORDER_API_URL-http://mock-api:8000}
+      # Link trong email xác minh và đặt lại mật khẩu
+      APP_BASE_URL: ${APP_BASE_URL:-https://localhost:8443}
     depends_on:
       db:
         condition: service_healthy
@@ -51,7 +53,14 @@ services:
       context: ./frontend
     restart: unless-stopped
     ports:
+      # 8080 chỉ chuyển hướng sang HTTPS; trang web chạy ở https://localhost:8443
       - "127.0.0.1:${FRONTEND_PORT:-8080}:80"
+      - "127.0.0.1:${HTTPS_PORT:-8443}:443"
+    environment:
+      PUBLIC_HTTPS_PORT: ${HTTPS_PORT:-8443}
+    volumes:
+      # Chứng chỉ TLS: `make certs` tạo chứng chỉ tự ký; chạy thật thì đặt chứng chỉ thật vào đây
+      - ./certs:/etc/nginx/certs:ro
     depends_on:
       backend:
         condition: service_healthy

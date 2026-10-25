@@ -1,15 +1,19 @@
 import { useState } from "react";
-import { login, register } from "./api.js";
+import { forgotPassword, login, register } from "./api.js";
+import PrivacyNotice from "./Privacy.jsx";
 import "./customer.css";
 
-// Trang "/login": đăng nhập hoặc tạo tài khoản khách hàng
+// Trang "/login": đăng nhập, tạo tài khoản khách hàng, hoặc quên mật khẩu
 export default function Auth() {
   const [mode, setMode] = useState("login");
   const [form, setForm] = useState({ email: "", password: "", full_name: "", phone: "" });
+  const [accepted, setAccepted] = useState(false);
   const [error, setError] = useState("");
+  const [info, setInfo] = useState("");
   const [busy, setBusy] = useState(false);
 
   const isRegister = mode === "register";
+  const isForgot = mode === "forgot";
 
   function update(field) {
     return (e) => setForm((f) => ({ ...f, [field]: e.target.value }));
@@ -18,19 +22,27 @@ export default function Auth() {
   function switchMode(next) {
     setMode(next);
     setError("");
+    setInfo("");
   }
 
   async function onSubmit(e) {
     e.preventDefault();
     setError("");
+    setInfo("");
     setBusy(true);
     try {
+      if (isForgot) {
+        setInfo((await forgotPassword(form.email)).message);
+        setBusy(false);
+        return;
+      }
       if (isRegister) {
         await register({
           email: form.email,
           password: form.password,
           full_name: form.full_name,
-          phone: form.phone || null,
+          phone: form.phone,
+          accept_privacy: accepted,
         });
       } else {
         await login({ email: form.email, password: form.password });
@@ -51,11 +63,11 @@ export default function Auth() {
               <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </a>
-          <h1>{isRegister ? "Tạo tài khoản" : "Đăng nhập"}</h1>
+          <h1>{isForgot ? "Quên mật khẩu" : isRegister ? "Tạo tài khoản" : "Đăng nhập"}</h1>
           <span className="cs-header-spacer" />
         </header>
 
-        <div className="cs-tabs" role="tablist">
+        {!isForgot && <div className="cs-tabs" role="tablist">
           <button
             type="button"
             role="tab"
@@ -74,7 +86,7 @@ export default function Auth() {
           >
             Tạo tài khoản
           </button>
-        </div>
+        </div>}
 
         <form className="cs-auth-form" onSubmit={onSubmit}>
           {isRegister && (
@@ -103,7 +115,7 @@ export default function Auth() {
           </label>
           {isRegister && (
             <label>
-              <span>Số điện thoại (không bắt buộc)</span>
+              <span>Số điện thoại di động (số dùng khi đặt hàng, sẽ nhận mã xác minh)</span>
               <input
                 type="tel"
                 value={form.phone}
@@ -111,34 +123,65 @@ export default function Auth() {
                 autoComplete="tel"
                 maxLength={20}
                 placeholder="0901234567"
+                required
               />
             </label>
           )}
-          <label>
-            <span>Mật khẩu{isRegister ? " (tối thiểu 8 ký tự)" : ""}</span>
-            <input
-              type="password"
-              value={form.password}
-              onChange={update("password")}
-              autoComplete={isRegister ? "new-password" : "current-password"}
-              minLength={isRegister ? 8 : 1}
-              maxLength={128}
-              required
-            />
-          </label>
+          {!isForgot && (
+            <label>
+              <span>Mật khẩu{isRegister ? " (ít nhất 10 ký tự, không dùng mật khẩu phổ biến)" : ""}</span>
+              <input
+                type="password"
+                value={form.password}
+                onChange={update("password")}
+                autoComplete={isRegister ? "new-password" : "current-password"}
+                minLength={isRegister ? 10 : 1}
+                maxLength={128}
+                required
+              />
+            </label>
+          )}
+
+          {isRegister && (
+            <>
+              <details className="cs-privacy-box">
+                <summary>Đọc thông báo xử lý dữ liệu cá nhân</summary>
+                <PrivacyNotice />
+              </details>
+              <label className="cs-check">
+                <input type="checkbox" checked={accepted} onChange={(e) => setAccepted(e.target.checked)} required />
+                <span>Tôi đã đọc và đồng ý với thông báo xử lý dữ liệu cá nhân</span>
+              </label>
+            </>
+          )}
 
           {error && <p className="cs-form-error">{error}</p>}
+          {info && <p className="cs-form-info">{info}</p>}
 
-          <button type="submit" className="cs-submit" disabled={busy}>
-            {busy ? "Vui lòng chờ..." : isRegister ? "Tạo tài khoản" : "Đăng nhập"}
+          <button type="submit" className="cs-submit" disabled={busy || (isRegister && !accepted)}>
+            {busy ? "Vui lòng chờ..." : isForgot ? "Gửi link đặt lại" : isRegister ? "Tạo tài khoản" : "Đăng nhập"}
           </button>
         </form>
 
         <p className="cs-auth-foot">
-          {isRegister ? "Đã có tài khoản? " : "Chưa có tài khoản? "}
-          <button type="button" className="cs-link" onClick={() => switchMode(isRegister ? "login" : "register")}>
-            {isRegister ? "Đăng nhập" : "Tạo tài khoản"}
-          </button>
+          {isForgot ? (
+            <button type="button" className="cs-link" onClick={() => switchMode("login")}>Quay lại đăng nhập</button>
+          ) : (
+            <>
+              {isRegister ? "Đã có tài khoản? " : "Chưa có tài khoản? "}
+              <button type="button" className="cs-link" onClick={() => switchMode(isRegister ? "login" : "register")}>
+                {isRegister ? "Đăng nhập" : "Tạo tài khoản"}
+              </button>
+              {!isRegister && (
+                <>
+                  <br />
+                  <button type="button" className="cs-link cs-link-muted" onClick={() => switchMode("forgot")}>
+                    Quên mật khẩu?
+                  </button>
+                </>
+              )}
+            </>
+          )}
         </p>
       </div>
     </div>
