@@ -501,3 +501,63 @@
 
 /* Tin đang gửi, chờ server xác nhận */
 .cs-sending { opacity: 0.6; }
+
+/* Thông báo xử lý dữ liệu cá nhân và việc cần làm với tài khoản */
+.cs-privacy { font-size: 13px; line-height: 1.5; color: var(--cs-ink); }
+.cs-privacy h3 { margin: 0 0 6px; font-size: 15px; }
+.cs-privacy p { margin: 0 0 8px; }
+.cs-privacy-box {
+  padding: 10px 14px;
+  border: 1px solid var(--cs-line);
+  border-radius: 14px;
+  background: var(--cs-field);
+}
+.cs-privacy-box summary { cursor: pointer; font-size: 14px; font-weight: 600; }
+.cs-privacy-box[open] summary { margin-bottom: 8px; }
+.cs-auth-form label.cs-check,
+.cs-check {
+  flex-direction: row;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+}
+.cs-check input { width: 18px; height: 18px; margin: 1px 0 0; flex: none; }
+.cs-auth-form .cs-check span { color: var(--cs-ink); font-size: 14px; }
+.cs-form-info { margin: 0; font-size: 14px; color: var(--cs-muted); }
+.cs-link-muted { margin-top: 8px; color: var(--cs-muted); font-weight: 400; }
+.cs-flush { padding: 0; }
+.cs-consent {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 8px 4px 16px;
+}
+.cs-verify {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0 18px 8px;
+  padding: 10px 14px;
+  border: 1px dashed var(--cs-line);
+  border-radius: 14px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.cs-verify p { margin: 0; }
+.cs-otp { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.cs-otp span { flex-basis: 100%; }
+.cs-otp input,
+.cs-otp-form input {
+  height: 36px;
+  min-width: 0;
+  padding: 0 12px;
+  border: 1px solid var(--cs-line);
+  border-radius: 12px;
+  background: var(--cs-field);
+  color: var(--cs-ink);
+  outline: none;
+}
+.cs-otp input { width: 110px; letter-spacing: 3px; }
+.cs-row { display: flex; gap: 14px; align-items: center; }
+.cs-row .cs-link-muted { margin-top: 0; }

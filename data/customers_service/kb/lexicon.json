@@ -42,7 +42,11 @@
     {"ten": "bút cảm ứng", "ten_khac": ["bút stylus", "bút vẽ máy tính bảng"]},
     {"ten": "balo laptop", "ten_khac": ["ba lô laptop", "túi đựng laptop"]}
   ],
-  "ma_giam_gia_mau": ["SALE50K", "FREESHIP", "GIAM10", "HELLO15", "NEWUSER", "TET2026", "SHIP0D", "VIP20", "COMBO30", "SN100K"],
+  "ma_giam_gia_mau": ["SALE50K", "FREESHIP", "GIAM10", "HELLO15", "NEWUSER", "TETNAM26", "SHIP0D", "VIP20", "COMBO30", "SN100K",
+    "GIAM50K", "GIAM20", "SALE30", "SALE70", "FREESHIP0D", "MUA2TANG1", "XMAS25", "BLACK11",
+    "VIP50", "SIEUSALE", "DONGGIA99", "HOANTIEN5", "MAGIAM15", "FLASH10", "SINHNHAT20", "NEWSHOP10"],
+  "ten_hang_ma_van_don": ["ROBOT", "BUPBE", "TAINGHE", "LOABLUE", "SACDUPHONG", "CAPUSBC", "CHUOT", "BANPHIM",
+    "DONGHO", "CAMERA", "WEBCAM", "MICRO", "DENBAN", "QUATMINI", "OPLUNG", "KINHCL", "BALO", "HUBUSB", "OCCUNG", "LOTCHUOT"],
   "khu_vuc": ["Hà Nội", "TP.HCM", "Sài Gòn", "Đà Nẵng", "Hải Phòng", "Cần Thơ", "Huế", "Nghệ An", "Thanh Hóa", "Quảng Ninh", "Lâm Đồng", "Đà Lạt", "Đồng Nai", "Biên Hòa", "Bình Dương", "Khánh Hòa", "Nha Trang", "Vũng Tàu", "Gia Lai", "Đắk Lắk", "Buôn Ma Thuột", "An Giang", "Cà Mau", "Lào Cai", "Thái Nguyên", "Bắc Ninh", "Hưng Yên", "Ninh Bình", "Quảng Trị", "Quảng Ngãi", "Tây Ninh", "Đồng Tháp", "Vĩnh Long", "Hà Tĩnh", "Phú Thọ", "Sơn La", "Lạng Sơn", "Phú Quốc", "Quy Nhơn", "Thủ Đức"],
   "viet_tat": {
     "ko": "không", "k": "không", "kh": "không", "hok": "không", "khong": "không", "hông": "không",

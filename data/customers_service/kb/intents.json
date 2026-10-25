@@ -6,6 +6,11 @@
       "regex": "(?i)\\bDH\\d{8}\\b",
       "cau_hoi": "Bạn cho mình xin mã đơn hàng (dạng DH + 8 chữ số) nhé?"
     },
+    "ma_van_don": {
+      "mo_ta": "Mã vận đơn, dạng tên hàng + 4 chữ số ngẫu nhiên, ví dụ ROBOT3044, BUPBE2038",
+      "regex": "(?i)(?<![A-Za-z0-9])[A-Z]{3,12}\\d{4}(?!\\d)",
+      "cau_hoi": "Bạn cho mình xin mã vận đơn (tên hàng và 4 số, ví dụ ROBOT3044) nhé?"
+    },
     "so_dien_thoai": {
       "mo_ta": "Số điện thoại Việt Nam 10 số",
       "regex": "(?<!\\d)(?:\\+84|0)(?:3|5|7|8|9)\\d{8}(?!\\d)",
@@ -17,8 +22,8 @@
       "cau_hoi": "Bạn cho mình xin email đăng ký tài khoản nhé?"
     },
     "ma_giam_gia": {
-      "mo_ta": "Mã giảm giá: chữ in hoa và số, 5-12 ký tự, có ít nhất một chữ cái. Regex này dễ bắt nhầm chữ viết hoa bất kỳ (khách gõ CAPS), nên chỉ áp dụng khi nhóm vấn đề là khuyen_mai, và nên đối chiếu với danh sách mã đang phát hành trong database.",
-      "regex": "\\b(?=[A-Z0-9]*[A-Z])(?!DH\\d{8}\\b)(?!\\d+(?:GB|TB|MB|W|MAH)\\b)[A-Z0-9]{5,12}\\b",
+      "mo_ta": "Mã giảm giá: chữ in hoa và số, 5-12 ký tự, có ít nhất một chữ cái, và KHÔNG có dạng mã vận đơn (tên hàng + 4 chữ số, ví dụ ROBOT3044) để tránh nhầm với slot ma_van_don. Regex này dễ bắt nhầm chữ viết hoa bất kỳ (khách gõ CAPS), nên chỉ áp dụng khi nhóm vấn đề là khuyen_mai, và nên đối chiếu với danh sách mã đang phát hành trong database.",
+      "regex": "\\b(?![A-Z]{3,12}\\d{4}\\b)(?=[A-Z0-9]*[A-Z])(?!DH\\d{8}\\b)(?!\\d+(?:GB|TB|MB|W|MAH)\\b)[A-Z0-9]{5,12}\\b",
       "cau_hoi": "Bạn đang dùng mã giảm giá nào vậy?"
     },
     "ten_san_pham": {
@@ -77,8 +82,9 @@
       "mo_ta": "Khách hỏi trạng thái, vị trí, mã vận đơn của đơn hàng (giọng trung tính, chưa phàn nàn trễ).",
       "xu_ly": "bot_tra_loi",
       "uu_tien": "thap",
-      "slot_bat_buoc": [
-        "ma_don_hang"
+      "slot_bat_buoc": [],
+      "slot_mot_trong": [
+        ["ma_don_hang", "ma_van_don"]
       ],
       "slot_tuy_chon": [
         "so_dien_thoai"

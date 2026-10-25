@@ -31,19 +31,6 @@ def test_flagged_faq_answers_and_really_hands_over_to_staff(customer, staff):
     assert FAQ_BY_ID["faq_049"]["cau_hoi"] in ticket["escalation_reason"]
 
 
-def test_order_code_goes_to_staff_without_asking_the_llm(customer, staff, monkeypatch):
-    from src.llm import LLMClient
-
-    def forbidden(*args, **kwargs):
-        raise AssertionError("Mã đơn không được hỏi LLM")
-
-    monkeypatch.setattr(LLMClient, "complete", forbidden)
-    res = chat(customer, "đơn dh12345678 của mình giao tới đâu rồi")
-    assert res["source"] == "ESCALATE_TO_HUMAN"
-    assert "DH12345678" in res["messages"][1]["text"]
-    assert "DH12345678" in ticket_of(customer, staff)["escalation_reason"]
-
-
 def test_order_code_pattern_needs_exactly_eight_digits_and_a_word_boundary():
     from src.engine import ORDER_CODE
 
@@ -158,7 +145,7 @@ def test_log_records_route_faq_and_customer(customer):
 
     rows = log_rows()
     assert [r["route"] for r in rows] == [
-        "tra_loi_faq", "xem_gio", "ngoai_pham_vi", "chuyen_nhan_vien", "order_code", "safety",
+        "tra_loi_faq", "xem_gio", "ngoai_pham_vi", "chuyen_nhan_vien", "order_lookup", "safety",
     ]
     assert rows[0]["faq_id"] == "faq_003" and rows[1]["faq_id"] is None
     assert all(r["router_error"] is None for r in rows)

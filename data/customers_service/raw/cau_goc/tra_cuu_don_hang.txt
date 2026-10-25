@@ -96,3 +96,18 @@ Thông tin đơn hàng {DH}
 Shop ơi đơn của em tới bưu cục gần nhà chưa
 Cho mình biết ngày giao dự kiến
 Mình hỏi thăm đơn {DH} chút
+Mã vận đơn {MVD} đang ở đâu vậy shop
+Đơn {MVD} tới đâu rồi ạ
+Shop kiểm tra giúp mình vận đơn {MVD}
+Tra giúp mình mã {MVD} đi shop
+Mình có mã vận đơn {MVD}, check giúp với
+Vận đơn {MVD} đã giao chưa
+Kiểm tra vận đơn {MVD} giùm em
+{MVD} giao khi nào vậy shop
+Đơn có mã vận đơn {MVD} đang ở kho nào
+Mã {MVD} tình trạng sao rồi shop
+Tracking {MVD} đến đâu rồi
+Vận đơn {MVD} shipper đã nhận chưa
+Mã vận đơn của mình là {MVD}, shop xem giúp
+Đơn {MVD} giao chưa vậy ạ
+Cho mình hỏi vận đơn {MVD} hiện ở đâu

@@ -10,6 +10,8 @@ numpy==2.5.2
 openai==3.13.0
 psycopg[binary]==3.3.6
 python-multipart==0.0.20
+cryptography==50.0.2
+argon2-cffi==25.1.0
 
 # Chỉ cần khi chạy test/kiểm tra
 httpx==0.28.1
