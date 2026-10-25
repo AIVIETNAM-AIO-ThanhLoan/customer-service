@@ -8,6 +8,7 @@ import {
   markTicketRead,
   reopenTicket,
   replyTicket,
+  revealMessage,
   staffLogin,
 } from "./api.js";
 import "./staff.css";
@@ -109,6 +110,24 @@ export default function Staff() {
   const [reply, setReply] = useState("");
   const [error, setError] = useState("");
   const threadEnd = useRef(null);
+  // Bản gốc đã xem (id tin -> nội dung). Chỉ giữ trong bộ nhớ của trang, tải lại trang là mất
+  const [originals, setOriginals] = useState({});
+  const revealTokenRef = useRef("");
+
+  async function showOriginal(id) {
+    const revealToken = revealTokenRef.current || window.prompt("Mật khẩu xem bản gốc (mỗi lần xem đều được ghi lại):");
+    if (!revealToken) return;
+    try {
+      const res = await revealMessage(token, revealToken, id);
+      revealTokenRef.current = revealToken;
+      setOriginals((o) => ({ ...o, [id]: res.text }));
+    } catch (err) {
+      revealTokenRef.current = "";
+      window.alert(err.message);
+    }
+  }
+  const sendingRef = useRef(false);
+  const [sending, setSending] = useState(false);
 
   const refresh = () => setRefreshKey((k) => k + 1);
 
@@ -266,15 +285,27 @@ export default function Staff() {
     }
   }
 
-  const send = (e) => {
+  async function send(e) {
     e?.preventDefault();
     const text = reply.trim();
-    if (!text) return;
-    act(async () => {
+    // Khóa bằng ref chứ không bằng state: hai sự kiện gửi sát nhau (Enter hai lần, Enter rồi bấm nút) đều thấy
+    // cùng một `reply` và state chưa kịp cập nhật giữa hai lần, nên chỉ ref chặn được lần thứ hai.
+    if (!text || sendingRef.current) return;
+    sendingRef.current = true;
+    setSending(true);
+    setReply(""); // xóa ngay, không đợi máy chủ trả lời
+    try {
       await replyTicket(token, selectedId, text);
-      setReply("");
-    });
-  };
+      setDetail(await getTicket(token, selectedId));
+      refresh();
+    } catch (err) {
+      setReply(text); // lỗi: trả lại nội dung để nhân viên gửi lại, không mất tin đã gõ
+      handleError(err);
+    } finally {
+      sendingRef.current = false;
+      setSending(false);
+    }
+  }
 
   if (checking) return <div className="page" />;
 
@@ -486,7 +517,13 @@ export default function Staff() {
                       {m.attachments.map((att) => (
                         <AttachmentImage key={att.id} token={token} att={att} />
                       ))}
-                      {m.text && <p>{m.text}</p>}
+                      {m.text && <p>{originals[m.id] ?? m.text}</p>}
+                      {m.has_original && !(m.id in originals) && (
+                        <button type="button" className="st-reveal" onClick={() => showOriginal(m.id)}>
+                          Xem bản gốc
+                        </button>
+                      )}
+                      {m.id in originals && <span className="st-reveal-note">Bản gốc (số thẻ chỉ còn 4 số cuối)</span>}
                     </div>
                   </div>
                 ))}
@@ -498,7 +535,8 @@ export default function Staff() {
                   value={reply}
                   onChange={(e) => setReply(e.target.value)}
                   onKeyDown={(e) => {
-                    if (e.key === "Enter" && !e.shiftKey) send(e);
+                    // Enter dùng để chốt chữ khi đang gõ tiếng Việt (isComposing, keyCode 229) thì không phải lệnh gửi
+                    if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing && e.keyCode !== 229) send(e);
                   }}
                   placeholder={
                     detail.status === "closed"
@@ -508,7 +546,7 @@ export default function Staff() {
                   rows={2}
                   maxLength={2000}
                 />
-                <button type="submit" disabled={!reply.trim()}>Gửi</button>
+                <button type="submit" disabled={!reply.trim() || sending}>Gửi</button>
               </form>
             </>
           )}

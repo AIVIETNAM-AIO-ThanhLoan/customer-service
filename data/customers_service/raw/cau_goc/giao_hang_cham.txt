@@ -96,3 +96,7 @@ Hàng đi {TINH} gì mà lâu vậy
 ! Đơn về {TINH} hơn 10 ngày chưa tới
 Bị trễ đơn {DH}, shop xem giúp
 Chưa thấy giao, đơn {DH}
+Vận đơn {MVD} quá ngày rồi mà chưa thấy giao
+! Vận đơn {MVD} trễ mấy ngày rồi, shop giải quyết đi
+Mã {MVD} đứng im mấy ngày nay rồi
+Đơn có vận đơn {MVD} báo đã giao nhưng mình chưa nhận được

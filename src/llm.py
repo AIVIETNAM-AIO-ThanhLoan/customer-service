@@ -4,9 +4,6 @@ import requests
 
 from src.config import settings
 
-BASE_URL = "https://api.deepseek.com"
-BETA_URL = "https://api.deepseek.com/beta"  # strict mode của tool calling chỉ có ở đường dẫn /beta
-
 _RETRY_STATUS = {429, 500, 502, 503, 504}
 
 
@@ -18,7 +15,10 @@ class LLMClient:
 
     def __init__(self):
         self.api_key = settings.DEEPSEEK_API_KEY
-        base = BETA_URL if settings.LLM_STRICT_TOOLS else BASE_URL
+        # LLM_BASE_URL đổi được sang máy chủ tự triển khai; strict mode của DeepSeek chỉ có ở đường dẫn /beta
+        base = settings.LLM_BASE_URL.rstrip("/")
+        if settings.LLM_STRICT_TOOLS:
+            base += "/beta"
         self.url = f"{base}/chat/completions"
 
     def complete(self, system: str, user: str, tools: list[dict] | None = None) -> dict:

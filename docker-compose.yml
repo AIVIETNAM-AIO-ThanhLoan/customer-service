@@ -33,6 +33,11 @@ services:
       # Trong mạng compose, backend gọi Postgres bằng tên service "db"
       DATABASE_URL: postgresql://${POSTGRES_USER:-chatbot}:${POSTGRES_PASSWORD:-chatbot}@db:5432/${POSTGRES_DB:-customer_service}
       TZ: Asia/Ho_Chi_Minh
+      # Hệ thống đơn hàng để bot tra đơn. Mặc định là mock API (chạy bằng `make up-mock`);
+      # đổi sang hệ thống thật bằng ORDER_API_URL trong .env. Để trống thì bot không tra đơn, chỉ chuyển nhân viên.
+      ORDER_API_URL: ${ORDER_API_URL-http://mock-api:8000}
+      # Link trong email xác minh và đặt lại mật khẩu
+      APP_BASE_URL: ${APP_BASE_URL:-https://localhost:8443}
     depends_on:
       db:
         condition: service_healthy
@@ -48,10 +53,62 @@ services:
       context: ./frontend
     restart: unless-stopped
     ports:
+      # 8080 chỉ chuyển hướng sang HTTPS; trang web chạy ở https://localhost:8443
       - "127.0.0.1:${FRONTEND_PORT:-8080}:80"
+      - "127.0.0.1:${HTTPS_PORT:-8443}:443"
+    environment:
+      PUBLIC_HTTPS_PORT: ${HTTPS_PORT:-8443}
+    volumes:
+      # Chứng chỉ TLS: `make certs` tạo chứng chỉ tự ký; chạy thật thì đặt chứng chỉ thật vào đây
+      - ./certs:/etc/nginx/certs:ro
     depends_on:
       backend:
         condition: service_healthy
 
+  # Postgres riêng cho mock API đơn hàng/ticket (DỮ LIỆU GIẢ LẬP), chỉ chạy khi bật profile mock:
+  #   docker compose --profile mock up -d mock-db
+  mock-db:
+    image: postgres:16-alpine
+    profiles: ["mock"]
+    environment:
+      POSTGRES_USER: cskh
+      POSTGRES_PASSWORD: ${MOCK_POSTGRES_PASSWORD:-cskh_dev}
+      POSTGRES_DB: cskh
+    ports:
+      - "127.0.0.1:${MOCK_POSTGRES_PORT:-5435}:5432"
+    volumes:
+      - mock_pgdata:/var/lib/postgresql/data
+      # Schema chỉ chạy khi volume được tạo lần đầu
+      - ./mock_api/db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cskh -d cskh"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # API giả lập đơn hàng và ticket (DỮ LIỆU GIẢ LẬP), dùng PostgreSQL của mock-db. Chỉ chạy khi bật profile mock:
+  #   make up-mock
+  mock-api:
+    build:
+      context: .
+      dockerfile: mock_api/Dockerfile
+    profiles: ["mock"]
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://cskh:${MOCK_POSTGRES_PASSWORD:-cskh_dev}@mock-db:5432/cskh
+    depends_on:
+      mock-db:
+        condition: service_healthy
+    ports:
+      # Mở ra máy để xem http://127.0.0.1:8765/docs
+      - "127.0.0.1:${MOCK_API_PORT:-8765}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/docs', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 10s
+
 volumes:
   pgdata:
+  mock_pgdata:

@@ -22,4 +22,6 @@ USER app
 
 EXPOSE 8000
 
-CMD ["uvicorn", "backend.main:app", "--host", "0.0.0.0", "--port", "8000"]
+# Tin header X-Forwarded-For/Proto từ nginx để biết IP thật của khách (giới hạn theo IP, nhật ký kiểm toán).
+# An toàn vì cổng 8000 không mở ra ngoài: chỉ nginx trong mạng compose gọi được backend.
+CMD ["uvicorn", "backend.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers", "--forwarded-allow-ips=*"]

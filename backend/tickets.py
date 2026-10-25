@@ -9,11 +9,20 @@ Trạng thái (cột status):
 - open   : cần nhân viên, hoặc nhân viên đang xử lý. Khi nhân viên đã trả lời (bot_paused),
            bot im lặng và mọi tin của khách chỉ đi tới nhân viên.
 - closed : nhân viên đã đóng. Tin nhắn mới của khách mở lại chính cuộc trò chuyện này.
+
+Dữ liệu cá nhân trong tin của khách (số điện thoại, email, số thẻ...) được che trước khi lưu: cột text chỉ có
+bản đã che, là bản mà nhân viên, ô tìm kiếm và bot nhìn thấy. Bản gốc (đã cắt số thẻ còn 4 số cuối) được mã hóa
+vào cột text_encrypted; chỉ người có STAFF_REVEAL_TOKEN mới xem được, và mỗi lần xem được ghi vào nhật ký kiểm toán.
 """
 
+from src import crypto
 from src.db import connect
+from src.safety import mask_personal_data, redact_card_numbers
 
-_MESSAGE_COLUMNS = "id, sender, text, created_at"
+_MESSAGE_COLUMNS = "id, sender, text, created_at, (text_encrypted IS NOT NULL) AS has_original"
+
+# Hai tin cùng nội dung của nhân viên trong khoảng này là gửi trùng chứ không phải hai lần trả lời
+DUPLICATE_WINDOW_SECONDS = 3
 
 
 def _with_attachments(conn, messages: list[dict]) -> list[dict]:
@@ -47,12 +56,51 @@ def _lock_conversation(conn, customer_id: int) -> dict:
     return row
 
 
+def protect_text(ticket_id: int, text: str) -> tuple[str, bytes | None]:
+    """(bản đã che để lưu vào text, bản gốc đã mã hóa hoặc None nếu tin không có dữ liệu cá nhân hay chưa có khóa)."""
+    masked = mask_personal_data(text)
+    if masked == text or not crypto.enabled():
+        return masked, None
+    return masked, crypto.encrypt(redact_card_numbers(text), f"ticket:{ticket_id}")
+
+
 def _insert_message(conn, ticket_id: int, sender: str, text: str) -> dict:
+    # Tin của bot và nhân viên không che: bot trả lời bằng mẫu cố định, nhân viên có thể cần ghi số hotline
+    encrypted = None
+    if sender == "customer":
+        text, encrypted = protect_text(ticket_id, text)
     return conn.execute(
-        f"INSERT INTO ticket_messages (ticket_id, sender, text) VALUES (%s, %s, %s) "
+        f"INSERT INTO ticket_messages (ticket_id, sender, text, text_encrypted) VALUES (%s, %s, %s, %s) "
         f"RETURNING {_MESSAGE_COLUMNS}",
-        (ticket_id, sender, text),
+        (ticket_id, sender, text, encrypted),
     ).fetchone()
+
+
+def reveal_message(message_id: int) -> dict | None:
+    """Bản gốc của một tin (số thẻ vẫn chỉ còn 4 số cuối). None nếu không có tin hoặc tin không có bản gốc."""
+    with connect() as conn:
+        row = conn.execute(
+            "SELECT id, ticket_id, text_encrypted FROM ticket_messages WHERE id = %s AND text_encrypted IS NOT NULL",
+            (message_id,),
+        ).fetchone()
+    if row is None:
+        return None
+    return {
+        "id": row["id"],
+        "ticket_id": row["ticket_id"],
+        "text": crypto.decrypt(row["text_encrypted"], f"ticket:{row['ticket_id']}"),
+    }
+
+
+def recent_customer_messages(customer_id: int, seconds: int = 60) -> int:
+    """Số tin khách đã gửi trong khoảng vừa qua, để giới hạn tần suất chat."""
+    with connect() as conn:
+        return conn.execute(
+            "SELECT count(*) AS n FROM ticket_messages m JOIN tickets t ON t.id = m.ticket_id "
+            "WHERE t.customer_id = %s AND m.sender = 'customer' "
+            "AND m.created_at > now() - make_interval(secs => %s)",
+            (customer_id, seconds),
+        ).fetchone()["n"]
 
 
 def is_bot_paused(customer_id: int) -> bool:
@@ -72,6 +120,7 @@ def add_turn(
     needs_staff: bool = False,
     attachment: tuple[str, str, bytes] | None = None,
     escalation_reason: str | None = None,
+    notify_staff: bool = True,
 ) -> dict:
     """
     Ghi một lượt của khách (và câu trả lời của bot, nếu có) vào cuộc trò chuyện.
@@ -79,6 +128,8 @@ def add_turn(
     needs_staff: lượt này cần nhân viên (khách yêu cầu, câu hỏi nhạy cảm, hoặc có ảnh).
     attachment: (tên file, content type, dữ liệu) của ảnh gửi kèm tin của khách.
     escalation_reason: lý do chuyển nhân viên, hiện cho nhân viên ở đầu cuộc trò chuyện.
+    notify_staff: False khi bot đã tự trả lời xong (tra đơn lúc nhân viên đang xử lý): lượt này không làm
+    cuộc trò chuyện hiện "chưa đọc", vì nhân viên không cần làm gì.
     Trả về trạng thái mới và các tin vừa ghi, để giao diện hiển thị ngay.
     """
     with connect() as conn:
@@ -111,7 +162,7 @@ def add_turn(
             # Mở lại sau khi đóng: bot trả lời lại từ đầu
             " bot_paused = CASE WHEN status = 'closed' THEN false ELSE bot_paused END "
             "WHERE id = %s",
-            (status, status == "open", escalation_reason if needs_staff else None, ticket_id),
+            (status, status == "open" and notify_staff, escalation_reason if needs_staff else None, ticket_id),
         )
         return {
             "ticket_id": ticket_id,
@@ -280,7 +331,16 @@ def add_staff_reply(ticket_id: int, text: str) -> bool:
         )
         if cur.rowcount == 0:
             return False
-        _insert_message(conn, ticket_id, "staff", text)
+        # Gửi trùng (bấm đúp, hai tab, mạng chập chờn gửi lại): cùng nội dung của nhân viên trong vài giây trước
+        # thì bỏ qua. UPDATE ở trên đã khóa dòng ticket nên hai yêu cầu đồng thời được xử lý lần lượt, yêu cầu
+        # sau thấy tin của yêu cầu trước.
+        duplicate = conn.execute(
+            "SELECT 1 FROM ticket_messages WHERE ticket_id = %s AND sender = 'staff' AND text = %s "
+            "AND created_at > now() - make_interval(secs => %s) LIMIT 1",
+            (ticket_id, text, DUPLICATE_WINDOW_SECONDS),
+        ).fetchone()
+        if duplicate is None:
+            _insert_message(conn, ticket_id, "staff", text)
         return True
 
 

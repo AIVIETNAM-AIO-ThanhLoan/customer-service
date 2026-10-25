@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { ChangePhone, ConsentGate, VerifyBanner } from "./AccountTasks.jsx";
 import { chat, chatMessages, customerAttachmentUrl, logout, me, uploadImage } from "./api.js";
 import "./customer.css";
 
@@ -6,6 +7,9 @@ const GREETING = "Xin chào! Mình là trợ lý của shop. Bạn cần hỗ tr
 const HANDOFF_NOTE = "Nhân viên đang hỗ trợ bạn. Vui lòng chờ trong giây lát.";
 const IMAGE_TYPES = ["image/jpeg", "image/png", "image/gif", "image/webp"];
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024; // khớp với giới hạn ở backend
+// Thanh nhắc xác minh email và số điện thoại phía trên khung chat. Đang ẩn: mỗi website bán hàng tự quyết
+// có yêu cầu xác minh hay không. Bật lại (true) khi dùng ORDER_LOOKUP_REQUIRE_VERIFIED=true.
+const SHOW_VERIFY_BANNER = false;
 
 // Gợi ý nhanh: bấm vào sẽ gửi luôn câu hỏi tương ứng
 const IDEAS = [
@@ -27,10 +31,13 @@ export default function Customer() {
   const [menuOpen, setMenuOpen] = useState(false);
   // undefined: đang kiểm tra đăng nhập; null: chưa đăng nhập
   const [customer, setCustomer] = useState(undefined);
+  const [noticeVersion, setNoticeVersion] = useState("");
+  const [changingPhone, setChangingPhone] = useState(false);
   const [pending, setPending] = useState(null);
   const fileRef = useRef(null);
   const lastId = useRef(0);
   const bottomRef = useRef(null);
+  const sendingRef = useRef(false); // khóa đồng bộ: `busy` là state nên không chặn được hai lần gửi sát nhau
 
   const hasUserMessage = messages.some((m) => m.sender === "customer" || m.kind === "pending");
 
@@ -44,15 +51,25 @@ export default function Customer() {
     });
   }
 
-  useEffect(() => {
-    me()
-      .then((r) => setCustomer(r.customer))
+  function refreshAccount() {
+    return me()
+      .then((r) => {
+        setCustomer(r.customer);
+        setNoticeVersion(r.privacy_notice_version);
+      })
       .catch(() => setCustomer(null));
+  }
+
+  useEffect(() => {
+    refreshAccount();
   }, []);
 
-  // Đã đăng nhập: tải lịch sử, rồi hỏi định kỳ để nhận tin mới của nhân viên
+  // Chỉ tải lại hội thoại khi đổi tài khoản, không phải mỗi lần thông tin tài khoản thay đổi (ví dụ vừa xác minh)
+  const chatReady = customer && !customer.consent_required ? customer.id : null;
+
+  // Đã đăng nhập và đã đồng ý: tải lịch sử, rồi hỏi định kỳ để nhận tin mới của nhân viên
   useEffect(() => {
-    if (!customer) return;
+    if (!chatReady) return;
     let stopped = false;
     lastId.current = 0;
     setMessages([]);
@@ -72,7 +89,7 @@ export default function Customer() {
       stopped = true;
       clearInterval(timer);
     };
-  }, [customer]);
+  }, [chatReady]);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -110,7 +127,8 @@ export default function Customer() {
   async function send(text) {
     const content = text.trim();
     const image = pending;
-    if (busy || (!content && !image)) return;
+    if (busy || sendingRef.current || (!content && !image)) return;
+    sendingRef.current = true;
     setInput("");
     setPending(null);
 
@@ -128,8 +146,10 @@ export default function Customer() {
     } catch (err) {
       setMessages((m) => m.filter((x) => x.key !== draft.key));
       showError(`Không gửi được: ${err.message}`);
+      if (err.status === 403) refreshAccount(); // thông báo quyền riêng tư vừa đổi phiên bản: hiện lại để đồng ý
     } finally {
       if (image) URL.revokeObjectURL(image.url);
+      sendingRef.current = false;
       setBusy(false);
     }
   }
@@ -191,6 +211,16 @@ export default function Customer() {
             {menuOpen && (
               <div className="cs-menu" role="menu">
                 <p className="cs-menu-info">{customer.full_name}<br /><small>{customer.email}</small></p>
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    setChangingPhone(true);
+                  }}
+                >
+                  Đổi số điện thoại
+                </button>
                 <button type="button" role="menuitem" onClick={doLogout}>
                   Đăng xuất
                 </button>
@@ -199,6 +229,14 @@ export default function Customer() {
           </div>
         </header>
 
+        {customer.consent_required ? (
+          <main className="cs-body">
+            <ConsentGate version={noticeVersion} onDone={refreshAccount} />
+          </main>
+        ) : (
+        <>
+        {changingPhone && <ChangePhone onClose={() => setChangingPhone(false)} onChanged={refreshAccount} />}
+        {SHOW_VERIFY_BANNER && !changingPhone && <VerifyBanner customer={customer} onChanged={refreshAccount} onAddPhone={() => setChangingPhone(true)} />}
         <main className="cs-body">
           {!hasUserMessage && (
             <section className="cs-hero">
@@ -213,6 +251,7 @@ export default function Customer() {
               m.id ? (
                 <div key={m.id} className={`cs-bubble ${BUBBLE_CLASS[m.sender]}`}>
                   {m.sender === "staff" && <span className="cs-label">Nhân viên</span>}
+                  {m.sender === "bot" && <span className="cs-label">Trợ lý tự động</span>}
                   {m.attachments.map((a) => (
                     <img key={a.id} className="cs-img" src={customerAttachmentUrl(a.id)} alt={a.filename} />
                   ))}
@@ -293,6 +332,10 @@ export default function Customer() {
             onChange={(e) => setInput(e.target.value)}
             placeholder={pending ? "Thêm lời nhắn (không bắt buộc)..." : "Nhập câu hỏi của bạn..."}
             maxLength={1000}
+            // Enter dùng để chốt chữ khi đang gõ tiếng Việt thì không được gửi form
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && (e.nativeEvent.isComposing || e.keyCode === 229)) e.preventDefault();
+            }}
             aria-label="Nhập câu hỏi"
           />
           <button
@@ -306,6 +349,8 @@ export default function Customer() {
             </svg>
           </button>
         </form>
+        </>
+        )}
       </div>
     </div>
   );
