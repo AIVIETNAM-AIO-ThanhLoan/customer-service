@@ -95,19 +95,36 @@ def _classify(run: str, context: str, before: str = "") -> str | None:
     return None
 
 
-def mask_personal_data(text: str) -> str:
-    """Thay dữ liệu cá nhân bằng nhãn như [số điện thoại], để không gửi chúng cho LLM."""
+def _replace_numbers(text: str, label) -> str:
+    """Thay mỗi dãy số là dữ liệu cá nhân bằng label(loại, dãy số); label trả None thì giữ nguyên."""
     context = unicodedata.normalize("NFC", text.lower())
 
     def replace(match: re.Match) -> str:
         before = match.string[max(0, match.start() - _NOT_CARD_WINDOW):match.start()].lower()
         kind = _classify(match.group(0), context, before)
-        return f"[{kind}]" if kind else match.group(0)
+        new = label(kind, match.group(0)) if kind else None
+        return match.group(0) if new is None else new
 
-    text = EMAIL.sub("[email]", text)
     # Dạng liền trước (để hai số điện thoại cách nhau bằng dấu cách không bị gộp thành một dãy), rồi dạng có phân cách
     text = _PLAIN_RUN.sub(replace, text)
     return _SEPARATED_RUN.sub(replace, text)
+
+
+def mask_personal_data(text: str) -> str:
+    """
+    Thay dữ liệu cá nhân bằng nhãn như [số điện thoại]. Dùng trước khi gửi cho LLM và trước khi lưu
+    tin nhắn, nhật ký vào database.
+    """
+    return _replace_numbers(EMAIL.sub("[email]", text), lambda kind, run: f"[{kind}]")
+
+
+def redact_card_numbers(text: str) -> str:
+    """Chỉ giữ 4 số cuối của số thẻ, như "[số thẻ ****1111]". Dùng cho bản gốc được mã hóa: không bao giờ lưu số thẻ đầy đủ."""
+
+    def label(kind: str, run: str) -> str | None:
+        return f"[số thẻ ****{re.sub(r'\D', '', run)[-4:]}]" if kind == "số thẻ" else None
+
+    return _replace_numbers(text, label)
 
 
 def check_risk(query: str) -> str | None:

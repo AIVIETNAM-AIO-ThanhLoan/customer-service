@@ -5,13 +5,15 @@ const BASE = "/api";
 async function parse(res) {
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    throw new Error(typeof data.detail === "string" ? data.detail : `Lỗi ${res.status}`);
+    const err = new Error(typeof data.detail === "string" ? data.detail : `Lỗi ${res.status}`);
+    err.status = res.status; // 403 ở /chat: khách cần đồng ý lại thông báo quyền riêng tư
+    throw err;
   }
   return data;
 }
 
-async function request(path, { method = "GET", body, token } = {}) {
-  const headers = { "Content-Type": "application/json" };
+async function request(path, { method = "GET", body, token, headers: extra = {} } = {}) {
+  const headers = { "Content-Type": "application/json", ...extra };
   if (token) headers["X-Staff-Token"] = token;
   const res = await fetch(BASE + path, {
     method,
@@ -26,6 +28,17 @@ export const register = (body) => request("/auth/register", { method: "POST", bo
 export const login = (body) => request("/auth/login", { method: "POST", body });
 export const logout = () => request("/auth/logout", { method: "POST" });
 export const me = () => request("/auth/me");
+export const giveConsent = (version) => request("/auth/consent", { method: "POST", body: { version } });
+
+// Xác minh email, quên mật khẩu, xác minh và đổi số điện thoại
+export const verifyEmail = (token) => request("/auth/verify-email", { method: "POST", body: { token } });
+export const resendVerifyEmail = () => request("/auth/verify-email/resend", { method: "POST" });
+export const forgotPassword = (email) => request("/auth/forgot-password", { method: "POST", body: { email } });
+export const resetPassword = (token, password) =>
+  request("/auth/reset-password", { method: "POST", body: { token, password } });
+export const changePhone = (phone, password) => request("/auth/phone", { method: "POST", body: { phone, password } });
+export const resendOtp = () => request("/auth/phone/resend", { method: "POST" });
+export const verifyPhone = (code) => request("/auth/phone/verify", { method: "POST", body: { code } });
 
 // Cuộc trò chuyện của khách: server xác định theo tài khoản đang đăng nhập
 export const chat = (message) => request("/chat", { method: "POST", body: { message } });
@@ -51,6 +64,10 @@ export async function fetchAttachment(token, id) {
 }
 
 export const staffLogin = (token) => request("/staff/login", { token });
+
+// Bản gốc của tin đã che dữ liệu cá nhân: cần thêm mật khẩu xem bản gốc (chỉ người được giao mới có)
+export const revealMessage = (token, revealToken, id) =>
+  request(`/staff/messages/${id}/reveal`, { method: "POST", token, headers: { "X-Reveal-Token": revealToken } });
 
 // status: bot | open | closed (bỏ trống là tất cả); unread: chỉ ticket chưa đọc; q: từ khóa tìm kiếm
 export function listTickets(token, { status, unread, q, limit = 20, offset = 0 } = {}) {

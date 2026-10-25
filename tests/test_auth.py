@@ -21,17 +21,23 @@ def test_register_login_logout(new_client):
 def test_duplicate_email_ignores_case(new_client):
     register(new_client(), "an@shop.vn")
     res = new_client().post(
-        "/api/auth/register", json={"email": "AN@SHOP.VN", "full_name": "Khác", "password": PASSWORD}
+        "/api/auth/register",
+        json={"email": "AN@SHOP.VN", "full_name": "Khác", "phone": "0911111111", "password": PASSWORD,
+              "accept_privacy": True},
     )
     assert res.status_code == 409
 
 
 def test_rejects_invalid_input(new_client):
     client = new_client()
-    base = {"email": "a@shop.vn", "full_name": "Khách", "password": PASSWORD}
+    base = {"email": "a@shop.vn", "full_name": "Khách", "phone": "0911111111", "password": PASSWORD,
+            "accept_privacy": True}
     assert client.post("/api/auth/register", json={**base, "password": "123"}).status_code == 422
     assert client.post("/api/auth/register", json={**base, "email": "khong-phai-email"}).status_code == 422
-    assert client.post("/api/auth/register", json={**base, "phone": "abc"}).status_code == 422
+    for phone in ("abc", "0211234567", "12345678901"):  # số bàn, số lạ không nhận được OTP
+        assert client.post("/api/auth/register", json={**base, "phone": phone}).status_code == 422
+    missing_phone = {k: v for k, v in base.items() if k != "phone"}
+    assert client.post("/api/auth/register", json=missing_phone).status_code == 422
 
 
 def test_wrong_password_and_unknown_email_look_the_same(new_client):
@@ -50,7 +56,7 @@ def test_password_and_session_token_are_stored_hashed(new_client):
     with psycopg.connect(settings.database_url) as conn:
         password_hash = conn.execute("SELECT password_hash FROM customers").fetchone()[0]
         token_hash = conn.execute("SELECT token_hash FROM customer_sessions").fetchone()[0]
-    assert password_hash.startswith("scrypt$") and PASSWORD not in password_hash
+    assert password_hash.startswith("$argon2id$") and PASSWORD not in password_hash
     assert token and token != token_hash and len(token_hash) == 64
 
 

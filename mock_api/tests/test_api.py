@@ -160,3 +160,14 @@ def test_reset_xoa_ticket():
     client.post("/v1/tickets", json={"intent": "giao_hang_cham", "slots": {"ma_don_hang": "DH10000002"}})
     client.post("/v1/test/reset")
     assert client.get("/v1/tickets/TK000001").status_code == 404
+
+
+# ---------- chỉ trả đơn của chủ đơn ----------
+
+def test_chi_tra_don_cua_chu_don():
+    mine = {"X-Customer-Phone": "0901000001"}
+    assert client.get("/v1/orders/DH10000001", headers=mine).status_code == 200
+    assert client.get("/v1/orders/tracking/ROBOT3044", headers={"X-Customer-Phone": "+84901000001"}).status_code == 200
+    # Đơn của người khác trông như không có đơn
+    assert client.get("/v1/orders/DH10000002", headers=mine).status_code == 404
+    assert client.get("/v1/orders/tracking/BUPBE2038", headers=mine).status_code == 404

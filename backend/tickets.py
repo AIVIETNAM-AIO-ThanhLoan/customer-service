@@ -9,11 +9,17 @@ Trạng thái (cột status):
 - open   : cần nhân viên, hoặc nhân viên đang xử lý. Khi nhân viên đã trả lời (bot_paused),
            bot im lặng và mọi tin của khách chỉ đi tới nhân viên.
 - closed : nhân viên đã đóng. Tin nhắn mới của khách mở lại chính cuộc trò chuyện này.
+
+Dữ liệu cá nhân trong tin của khách (số điện thoại, email, số thẻ...) được che trước khi lưu: cột text chỉ có
+bản đã che, là bản mà nhân viên, ô tìm kiếm và bot nhìn thấy. Bản gốc (đã cắt số thẻ còn 4 số cuối) được mã hóa
+vào cột text_encrypted; chỉ người có STAFF_REVEAL_TOKEN mới xem được, và mỗi lần xem được ghi vào nhật ký kiểm toán.
 """
 
+from src import crypto
 from src.db import connect
+from src.safety import mask_personal_data, redact_card_numbers
 
-_MESSAGE_COLUMNS = "id, sender, text, created_at"
+_MESSAGE_COLUMNS = "id, sender, text, created_at, (text_encrypted IS NOT NULL) AS has_original"
 
 # Hai tin cùng nội dung của nhân viên trong khoảng này là gửi trùng chứ không phải hai lần trả lời
 DUPLICATE_WINDOW_SECONDS = 3
@@ -50,12 +56,51 @@ def _lock_conversation(conn, customer_id: int) -> dict:
     return row
 
 
+def protect_text(ticket_id: int, text: str) -> tuple[str, bytes | None]:
+    """(bản đã che để lưu vào text, bản gốc đã mã hóa hoặc None nếu tin không có dữ liệu cá nhân hay chưa có khóa)."""
+    masked = mask_personal_data(text)
+    if masked == text or not crypto.enabled():
+        return masked, None
+    return masked, crypto.encrypt(redact_card_numbers(text), f"ticket:{ticket_id}")
+
+
 def _insert_message(conn, ticket_id: int, sender: str, text: str) -> dict:
+    # Tin của bot và nhân viên không che: bot trả lời bằng mẫu cố định, nhân viên có thể cần ghi số hotline
+    encrypted = None
+    if sender == "customer":
+        text, encrypted = protect_text(ticket_id, text)
     return conn.execute(
-        f"INSERT INTO ticket_messages (ticket_id, sender, text) VALUES (%s, %s, %s) "
+        f"INSERT INTO ticket_messages (ticket_id, sender, text, text_encrypted) VALUES (%s, %s, %s, %s) "
         f"RETURNING {_MESSAGE_COLUMNS}",
-        (ticket_id, sender, text),
+        (ticket_id, sender, text, encrypted),
     ).fetchone()
+
+
+def reveal_message(message_id: int) -> dict | None:
+    """Bản gốc của một tin (số thẻ vẫn chỉ còn 4 số cuối). None nếu không có tin hoặc tin không có bản gốc."""
+    with connect() as conn:
+        row = conn.execute(
+            "SELECT id, ticket_id, text_encrypted FROM ticket_messages WHERE id = %s AND text_encrypted IS NOT NULL",
+            (message_id,),
+        ).fetchone()
+    if row is None:
+        return None
+    return {
+        "id": row["id"],
+        "ticket_id": row["ticket_id"],
+        "text": crypto.decrypt(row["text_encrypted"], f"ticket:{row['ticket_id']}"),
+    }
+
+
+def recent_customer_messages(customer_id: int, seconds: int = 60) -> int:
+    """Số tin khách đã gửi trong khoảng vừa qua, để giới hạn tần suất chat."""
+    with connect() as conn:
+        return conn.execute(
+            "SELECT count(*) AS n FROM ticket_messages m JOIN tickets t ON t.id = m.ticket_id "
+            "WHERE t.customer_id = %s AND m.sender = 'customer' "
+            "AND m.created_at > now() - make_interval(secs => %s)",
+            (customer_id, seconds),
+        ).fetchone()["n"]
 
 
 def is_bot_paused(customer_id: int) -> bool:

@@ -8,6 +8,7 @@ import {
   markTicketRead,
   reopenTicket,
   replyTicket,
+  revealMessage,
   staffLogin,
 } from "./api.js";
 import "./staff.css";
@@ -109,6 +110,22 @@ export default function Staff() {
   const [reply, setReply] = useState("");
   const [error, setError] = useState("");
   const threadEnd = useRef(null);
+  // Bản gốc đã xem (id tin -> nội dung). Chỉ giữ trong bộ nhớ của trang, tải lại trang là mất
+  const [originals, setOriginals] = useState({});
+  const revealTokenRef = useRef("");
+
+  async function showOriginal(id) {
+    const revealToken = revealTokenRef.current || window.prompt("Mật khẩu xem bản gốc (mỗi lần xem đều được ghi lại):");
+    if (!revealToken) return;
+    try {
+      const res = await revealMessage(token, revealToken, id);
+      revealTokenRef.current = revealToken;
+      setOriginals((o) => ({ ...o, [id]: res.text }));
+    } catch (err) {
+      revealTokenRef.current = "";
+      window.alert(err.message);
+    }
+  }
   const sendingRef = useRef(false);
   const [sending, setSending] = useState(false);
 
@@ -500,7 +517,13 @@ export default function Staff() {
                       {m.attachments.map((att) => (
                         <AttachmentImage key={att.id} token={token} att={att} />
                       ))}
-                      {m.text && <p>{m.text}</p>}
+                      {m.text && <p>{originals[m.id] ?? m.text}</p>}
+                      {m.has_original && !(m.id in originals) && (
+                        <button type="button" className="st-reveal" onClick={() => showOriginal(m.id)}>
+                          Xem bản gốc
+                        </button>
+                      )}
+                      {m.id in originals && <span className="st-reveal-note">Bản gốc (số thẻ chỉ còn 4 số cuối)</span>}
                     </div>
                   </div>
                 ))}

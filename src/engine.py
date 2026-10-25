@@ -38,6 +38,13 @@ HUMAN_REQUEST_REASON = "Khách yêu cầu gặp nhân viên (bot không gọi đ
 
 ESCALATE_SOURCE = "ESCALATE_TO_HUMAN"
 
+# Bot chỉ tra đơn của chính khách: hệ thống đơn hàng đối chiếu số điện thoại đã xác minh của tài khoản với đơn
+VERIFY_TO_LOOK_UP = (
+    "Để bảo vệ thông tin đơn hàng, mình chỉ tra đơn đặt bằng số điện thoại của tài khoản bạn. "
+    "Bạn thêm số điện thoại ở menu ⋯ > Đổi số điện thoại giúp mình nhé, "
+    "hoặc {hint}."
+)
+
 
 @dataclass
 class _Turn:
@@ -46,6 +53,7 @@ class _Turn:
     query: str
     start: float
     customer_id: int | None = None
+    owner_phone: str | None = None  # số đã xác minh của tài khoản; None thì không tra đơn
 
 
 class ChatbotEngine:
@@ -57,7 +65,11 @@ class ChatbotEngine:
         self.logger = QueryLogger()
 
     def process_query(
-        self, query: str, history: list[dict] | None = None, customer_id: int | None = None
+        self,
+        query: str,
+        history: list[dict] | None = None,
+        customer_id: int | None = None,
+        owner_phone: str | None = None,
     ) -> dict:
         """
         Trả về {response, source, confidence, latency_ms, reason}.
@@ -65,8 +77,9 @@ class ChatbotEngine:
 
         history: các tin gần nhất của cuộc trò chuyện (cũ đến mới, không gồm câu đang hỏi), chỉ đưa cho LLM
         router để hiểu câu hỏi nối tiếp. customer_id chỉ dùng để gắn dòng log với khách.
+        owner_phone: số điện thoại đã xác minh của tài khoản, để chỉ tra đơn của chính khách.
         """
-        turn = _Turn(query, time.time(), customer_id)
+        turn = _Turn(query, time.time(), customer_id, owner_phone)
 
         # 0. Dữ liệu cá nhân, vi phạm chính sách hoặc chửi bậy: chuyển nhân viên, không gọi API
         risk = check_risk(query)
@@ -108,7 +121,11 @@ class ChatbotEngine:
         return route.kind == ERROR and bool(HUMAN_REQUEST.search(fold_vi(query)))
 
     def answer_order_during_handoff(
-        self, query: str, history: list[dict] | None = None, customer_id: int | None = None
+        self,
+        query: str,
+        history: list[dict] | None = None,
+        customer_id: int | None = None,
+        owner_phone: str | None = None,
     ) -> dict | None:
         """
         Lúc nhân viên đang xử lý, bot vẫn tự trả lời việc nó làm chắc chắn đúng: tra đơn bằng mã đơn hoặc mã
@@ -119,9 +136,9 @@ class ChatbotEngine:
         """
         if not (ORDER_CODE.search(query) or TRACKING_CODE.search(query)):
             return None  # không có mã thì không tốn một lần gọi LLM
-        if check_risk(query):
+        if check_risk(query) or owner_phone is None:
             return None
-        turn = _Turn(query, time.time(), customer_id)
+        turn = _Turn(query, time.time(), customer_id, owner_phone)
         route = self.faq_router.route(query, history)  # để biết khách có đang đòi gặp người hay khiếu nại không
         return self._answer_order(turn, route, handoff=True)
 
@@ -131,6 +148,9 @@ class ChatbotEngine:
         không phải việc của tra đơn, để luồng thường xử lý tiếp.
 
         handoff=True (nhân viên đang xử lý): chỉ trả lời khi tìm thấy đơn; mọi trường hợp khác trả None.
+
+        Chỉ trả lời đơn thuộc tài khoản: gửi kèm số điện thoại đã xác minh, hệ thống đơn hàng chỉ trả đơn đặt
+        bằng số đó. Đơn của người khác trông giống như không có đơn, để không lộ là mã đó có tồn tại.
 
         - Khách đòi gặp người hoặc khiếu nại: None, router sẽ chuyển nhân viên.
         - Hệ thống đơn hàng lỗi: với mã đơn thì chuyển nhân viên tra giúp (không báo lỗi kỹ thuật cho khách).
@@ -146,8 +166,22 @@ class ChatbotEngine:
         code = match.group(0).upper()
         router_error = route.error  # LLM lỗi nhưng tra đơn không cần LLM: vẫn ghi lỗi để thống kê
 
+        if turn.owner_phone is None:
+            if not by_code or handoff:
+                return None
+            return self._finish(
+                turn,
+                "ORDER_LOOKUP",
+                VERIFY_TO_LOOK_UP.format(hint=HUMAN_HINT),
+                route="order_lookup_unverified",
+                router_error=router_error,
+            )
+
         try:
-            order = self.orders.get_by_code(code) if by_code else self.orders.get_by_tracking(code)
+            if by_code:
+                order = self.orders.get_by_code(code, turn.owner_phone)
+            else:
+                order = self.orders.get_by_tracking(code, turn.owner_phone)
         except OrderLookupError as err:
             if not by_code or handoff:
                 return None
@@ -167,7 +201,8 @@ class ChatbotEngine:
             return self._finish(
                 turn,
                 "ORDER_LOOKUP",
-                f"Mình không tìm thấy đơn {code}. Bạn kiểm tra lại mã giúp mình nhé, hoặc {HUMAN_HINT}.",
+                f"Mình không tìm thấy đơn {code} trong các đơn đặt bằng số điện thoại của tài khoản bạn. "
+                f"Bạn kiểm tra lại mã giúp mình nhé, hoặc {HUMAN_HINT}.",
                 route="order_lookup",
                 router_error=router_error,
             )
